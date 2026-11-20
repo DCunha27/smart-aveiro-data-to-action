@@ -72,6 +72,20 @@ def test_dados_da_interface():
     assert d["passadeiras"][0]["detalhe"]["coordenadas"] and d["parques"][0]["detalhe"]["coordenadas"]
 
 
+def test_casos_para_a_interface():
+    v = cliente.get("/cases/V").json()
+    periodos = {x["periodo"]: x for x in v["detalhe"]["periodos"]}
+    assert (periodos["00–06h"]["n"], periodos["00–06h"]["pct_acima_30"], periodos["00–06h"]["pct_acima_39"]) == (7080, 59.5, 28.5)
+    assert (periodos["16–20h"]["n"], periodos["16–20h"]["pct_acima_39"]) == (66540, 8.2)
+    assert len(v["detalhe"]["noites_pct_acima_39"]) == 7
+    assert cliente.get("/cases/X").status_code == 404
+    c = cliente.get("/cases/C")
+    if c.status_code == 200:                                    # só existe depois de `python -m run.sumo_c`
+        arestas = c.json()["arestas"]
+        assert all(len(a["geometria"]) >= 2 and "acima_do_ruido" in a for a in arestas)
+        assert sum(a["fechada"] for a in arestas) >= 6
+
+
 def test_cenario_invalido():
     mau = {"nome": "x", "janela": {"tipo_dia": "util", "hora": 17},
            "alteracoes": [{"tipo": "vermelho_pedonal", "passadeiras": ["0011') or 1=1 --"], "fator": 0.5}]}

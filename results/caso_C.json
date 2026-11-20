@@ -169,6 +169,48 @@
       "banda": [
         54,
         71
+      ],
+      "ruido": 9,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Artur de Almeida Eça",
+      "geometria": [
+        [
+          -8.639536,
+          40.643783
+        ],
+        [
+          -8.639511,
+          40.643843
+        ],
+        [
+          -8.639395,
+          40.644142
+        ],
+        [
+          -8.639344,
+          40.644265
+        ],
+        [
+          -8.639283,
+          40.644411
+        ],
+        [
+          -8.639194,
+          40.644609
+        ],
+        [
+          -8.639158,
+          40.644693
+        ],
+        [
+          -8.639073,
+          40.64485
+        ],
+        [
+          -8.638941,
+          40.644999
+        ]
       ]
     },
     {
@@ -180,6 +222,36 @@
       "banda": [
         19,
         69
+      ],
+      "ruido": 22,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Batalhão de Caçadores 10",
+      "geometria": [
+        [
+          -8.653016,
+          40.640831
+        ],
+        [
+          -8.653004,
+          40.640819
+        ],
+        [
+          -8.652871,
+          40.64074
+        ],
+        [
+          -8.652708,
+          40.640657
+        ],
+        [
+          -8.652132,
+          40.6405
+        ],
+        [
+          -8.651972,
+          40.64046
+        ]
       ]
     },
     {
@@ -191,6 +263,57 @@
       "banda": [
         30,
         41
+      ],
+      "ruido": 5,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida Doutor Lourenço Peixinho",
+      "geometria": [
+        [
+          -8.65261,
+          40.641767
+        ],
+        [
+          -8.652468,
+          40.641797
+        ],
+        [
+          -8.652338,
+          40.641821
+        ],
+        [
+          -8.652155,
+          40.641852
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-1126924947",
+      "cobertura": "sem_dados",
+      "fluxo_base": 584,
+      "fluxo_cenario": 931,
+      "banda": [
+        463,
+        1299
+      ],
+      "ruido": 210,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida de Oita",
+      "geometria": [
+        [
+          -8.648335,
+          40.634906
+        ],
+        [
+          -8.648392,
+          40.634866
+        ],
+        [
+          -8.648722,
+          40.634625
+        ]
       ]
     },
     {
@@ -202,6 +325,152 @@
       "banda": [
         11,
         34
+      ],
+      "ruido": 3,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Viana do Castelo",
+      "geometria": [
+        [
+          -8.653223,
+          40.641539
+        ],
+        [
+          -8.653135,
+          40.641582
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-127003472#2",
+      "cobertura": "sem_dados",
+      "fluxo_base": 359,
+      "fluxo_cenario": 254,
+      "banda": [
+        11,
+        498
+      ],
+      "ruido": 100,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua José Joaquim Lopes de Lima",
+      "geometria": [
+        [
+          -8.648349,
+          40.636549
+        ],
+        [
+          -8.648438,
+          40.636485
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-127003496#7",
+      "cobertura": "sem_dados",
+      "fluxo_base": 30,
+      "fluxo_cenario": 138,
+      "banda": [
+        0,
+        272
+      ],
+      "ruido": 104,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Aires Barbosa",
+      "geometria": [
+        [
+          -8.648168,
+          40.633706
+        ],
+        [
+          -8.648104,
+          40.633653
+        ],
+        [
+          -8.647961,
+          40.633545
+        ],
+        [
+          -8.647713,
+          40.633375
+        ],
+        [
+          -8.647649,
+          40.633331
+        ],
+        [
+          -8.647598,
+          40.6333
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-127003498#1",
+      "cobertura": "sem_dados",
+      "fluxo_base": 163,
+      "fluxo_cenario": 48,
+      "banda": [
+        8,
+        164
+      ],
+      "ruido": 110,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de Ciudad Rodrigo",
+      "geometria": [
+        [
+          -8.64688,
+          40.633764
+        ],
+        [
+          -8.646914,
+          40.633741
+        ],
+        [
+          -8.64712,
+          40.633574
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-127003498#3",
+      "cobertura": "sem_dados",
+      "fluxo_base": 163,
+      "fluxo_cenario": 48,
+      "banda": [
+        9,
+        163
+      ],
+      "ruido": 110,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de Ciudad Rodrigo",
+      "geometria": [
+        [
+          -8.646182,
+          40.634251
+        ],
+        [
+          -8.646231,
+          40.634214
+        ],
+        [
+          -8.646473,
+          40.634045
+        ],
+        [
+          -8.646727,
+          40.633868
+        ],
+        [
+          -8.646773,
+          40.633836
+        ]
       ]
     },
     {
@@ -213,6 +482,227 @@
       "banda": [
         20,
         31
+      ],
+      "ruido": 4,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Beco do Batalhão de Caçadores 10",
+      "geometria": [
+        [
+          -8.653434,
+          40.640905
+        ],
+        [
+          -8.653195,
+          40.640839
+        ],
+        [
+          -8.653146,
+          40.640849
+        ],
+        [
+          -8.65314,
+          40.64085
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-129378667#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 296,
+      "fluxo_cenario": 34,
+      "banda": [
+        0,
+        67
+      ],
+      "ruido": 84,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Passos Manuel",
+      "geometria": [
+        [
+          -8.649525,
+          40.639515
+        ],
+        [
+          -8.649526,
+          40.639516
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-129378667#2",
+      "cobertura": "sem_dados",
+      "fluxo_base": 297,
+      "fluxo_cenario": 34,
+      "banda": [
+        0,
+        67
+      ],
+      "ruido": 84,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Passos Manuel",
+      "geometria": [
+        [
+          -8.649072,
+          40.639123
+        ],
+        [
+          -8.649429,
+          40.639418
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-129378667#3",
+      "cobertura": "sem_dados",
+      "fluxo_base": 302,
+      "fluxo_cenario": 0,
+      "banda": [
+        0,
+        0
+      ],
+      "ruido": 55,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Passos Manuel",
+      "geometria": [
+        [
+          -8.648422,
+          40.638621
+        ],
+        [
+          -8.648783,
+          40.638883
+        ],
+        [
+          -8.648957,
+          40.639027
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-135257660#4",
+      "cobertura": "sem_dados",
+      "fluxo_base": 435,
+      "fluxo_cenario": 496,
+      "banda": [
+        365,
+        532
+      ],
+      "ruido": 52,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Sebastião de Magalhães Lima",
+      "geometria": [
+        [
+          -8.644336,
+          40.636012
+        ],
+        [
+          -8.644384,
+          40.636048
+        ],
+        [
+          -8.645656,
+          40.636679
+        ],
+        [
+          -8.64566,
+          40.636682
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-135448687",
+      "cobertura": "sem_dados",
+      "fluxo_base": 110,
+      "fluxo_cenario": 196,
+      "banda": [
+        50,
+        328
+      ],
+      "ruido": 22,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Praceta Dom Afonso V",
+      "geometria": [
+        [
+          -8.646432,
+          40.636328
+        ],
+        [
+          -8.646434,
+          40.636329
+        ],
+        [
+          -8.647157,
+          40.63687
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-135448695#2",
+      "cobertura": "sem_dados",
+      "fluxo_base": 272,
+      "fluxo_cenario": 364,
+      "banda": [
+        294,
+        435
+      ],
+      "ruido": 62,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Dom Afonso V",
+      "geometria": [
+        [
+          -8.646461,
+          40.636237
+        ],
+        [
+          -8.646633,
+          40.636118
+        ],
+        [
+          -8.646684,
+          40.63609
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-135448695#3",
+      "cobertura": "sem_dados",
+      "fluxo_base": 378,
+      "fluxo_cenario": 466,
+      "banda": [
+        268,
+        591
+      ],
+      "ruido": 45,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Dom Afonso V",
+      "geometria": [
+        [
+          -8.645796,
+          40.636686
+        ],
+        [
+          -8.645803,
+          40.636682
+        ],
+        [
+          -8.646335,
+          40.636325
+        ]
       ]
     },
     {
@@ -224,6 +714,28 @@
       "banda": [
         5,
         8
+      ],
+      "ruido": 1,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Cais do Paraíso",
+      "geometria": [
+        [
+          -8.658339,
+          40.640014
+        ],
+        [
+          -8.657991,
+          40.640328
+        ],
+        [
+          -8.65736,
+          40.640891
+        ],
+        [
+          -8.657322,
+          40.640922
+        ]
       ]
     },
     {
@@ -235,6 +747,28 @@
       "banda": [
         235,
         361
+      ],
+      "ruido": 34,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.648366,
+          40.631717
+        ],
+        [
+          -8.648385,
+          40.631848
+        ],
+        [
+          -8.648392,
+          40.631897
+        ],
+        [
+          -8.648397,
+          40.631931
+        ]
       ]
     },
     {
@@ -246,6 +780,48 @@
       "banda": [
         50,
         71
+      ],
+      "ruido": 9,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Artur de Almeida Eça",
+      "geometria": [
+        [
+          -8.638972,
+          40.645015
+        ],
+        [
+          -8.639106,
+          40.644864
+        ],
+        [
+          -8.639193,
+          40.644703
+        ],
+        [
+          -8.63923,
+          40.644618
+        ],
+        [
+          -8.639319,
+          40.64442
+        ],
+        [
+          -8.63938,
+          40.644273
+        ],
+        [
+          -8.639431,
+          40.644151
+        ],
+        [
+          -8.639548,
+          40.643851
+        ],
+        [
+          -8.639572,
+          40.643792
+        ]
       ]
     },
     {
@@ -257,6 +833,24 @@
       "banda": [
         90,
         156
+      ],
+      "ruido": 71,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.648956,
+          40.632543
+        ],
+        [
+          -8.64908,
+          40.632507
+        ],
+        [
+          -8.649476,
+          40.63235
+        ]
       ]
     },
     {
@@ -268,6 +862,72 @@
       "banda": [
         120,
         442
+      ],
+      "ruido": 113,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua da Pega",
+      "geometria": [
+        [
+          -8.659962,
+          40.629565
+        ],
+        [
+          -8.66005,
+          40.629631
+        ],
+        [
+          -8.661223,
+          40.630514
+        ],
+        [
+          -8.661562,
+          40.630853
+        ],
+        [
+          -8.66163,
+          40.630955
+        ],
+        [
+          -8.661795,
+          40.631233
+        ],
+        [
+          -8.661836,
+          40.631351
+        ],
+        [
+          -8.661894,
+          40.631521
+        ],
+        [
+          -8.661911,
+          40.631788
+        ],
+        [
+          -8.661838,
+          40.632128
+        ],
+        [
+          -8.661438,
+          40.633085
+        ],
+        [
+          -8.661254,
+          40.633517
+        ],
+        [
+          -8.661197,
+          40.633606
+        ],
+        [
+          -8.661124,
+          40.633718
+        ],
+        [
+          -8.660407,
+          40.634832
+        ]
       ]
     },
     {
@@ -279,6 +939,24 @@
       "banda": [
         0,
         0
+      ],
+      "ruido": 48,
+      "acima_do_ruido": true,
+      "fechada": true,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.648579,
+          40.63753
+        ],
+        [
+          -8.648704,
+          40.637634
+        ],
+        [
+          -8.64917,
+          40.638007
+        ]
       ]
     },
     {
@@ -290,6 +968,28 @@
       "banda": [
         0,
         0
+      ],
+      "ruido": 34,
+      "acima_do_ruido": true,
+      "fechada": true,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.647867,
+          40.636982
+        ],
+        [
+          -8.647921,
+          40.637021
+        ],
+        [
+          -8.648314,
+          40.63732
+        ],
+        [
+          -8.648462,
+          40.637438
+        ]
       ]
     },
     {
@@ -301,6 +1001,48 @@
       "banda": [
         0,
         0
+      ],
+      "ruido": 3,
+      "acima_do_ruido": true,
+      "fechada": true,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.646785,
+          40.636095
+        ],
+        [
+          -8.646842,
+          40.636142
+        ],
+        [
+          -8.646859,
+          40.636156
+        ],
+        [
+          -8.646877,
+          40.636171
+        ],
+        [
+          -8.647272,
+          40.636503
+        ],
+        [
+          -8.647304,
+          40.636529
+        ],
+        [
+          -8.647584,
+          40.636758
+        ],
+        [
+          -8.647731,
+          40.636877
+        ],
+        [
+          -8.647748,
+          40.636891
+        ]
       ]
     },
     {
@@ -312,6 +1054,40 @@
       "banda": [
         11,
         16
+      ],
+      "ruido": 2,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Viana do Castelo",
+      "geometria": [
+        [
+          -8.653131,
+          40.641584
+        ],
+        [
+          -8.653127,
+          40.641586
+        ],
+        [
+          -8.653046,
+          40.641627
+        ],
+        [
+          -8.652955,
+          40.641671
+        ],
+        [
+          -8.65285,
+          40.641704
+        ],
+        [
+          -8.652747,
+          40.641732
+        ],
+        [
+          -8.652609,
+          40.641767
+        ]
       ]
     },
     {
@@ -323,6 +1099,32 @@
       "banda": [
         50,
         70
+      ],
+      "ruido": 8,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Artur de Almeida Eça",
+      "geometria": [
+        [
+          -8.640011,
+          40.642671
+        ],
+        [
+          -8.639981,
+          40.642741
+        ],
+        [
+          -8.639801,
+          40.643161
+        ],
+        [
+          -8.639684,
+          40.643438
+        ],
+        [
+          -8.639642,
+          40.643534
+        ]
       ]
     },
     {
@@ -334,6 +1136,213 @@
       "banda": [
         0,
         3
+      ],
+      "ruido": 0,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Artur de Almeida Eça",
+      "geometria": [
+        [
+          -8.640547,
+          40.64137
+        ],
+        [
+          -8.640532,
+          40.641419
+        ],
+        [
+          -8.640505,
+          40.641494
+        ],
+        [
+          -8.640293,
+          40.642003
+        ],
+        [
+          -8.640075,
+          40.642519
+        ],
+        [
+          -8.640063,
+          40.642547
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-34262530#3",
+      "cobertura": "sem_dados",
+      "fluxo_base": 93,
+      "fluxo_cenario": 0,
+      "banda": [
+        0,
+        0
+      ],
+      "ruido": 46,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.649261,
+          40.638081
+        ],
+        [
+          -8.649332,
+          40.63814
+        ],
+        [
+          -8.649775,
+          40.638499
+        ],
+        [
+          -8.6498,
+          40.638518
+        ],
+        [
+          -8.649999,
+          40.63868
+        ],
+        [
+          -8.650018,
+          40.638696
+        ],
+        [
+          -8.650038,
+          40.638713
+        ],
+        [
+          -8.650308,
+          40.638937
+        ],
+        [
+          -8.650325,
+          40.638957
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-34633995#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 112,
+      "fluxo_cenario": 52,
+      "banda": [
+        5,
+        97
+      ],
+      "ruido": 18,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Sebastião",
+      "geometria": [
+        [
+          -8.64873,
+          40.634405
+        ],
+        [
+          -8.64874,
+          40.634481
+        ],
+        [
+          -8.648732,
+          40.634517
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-34633995#1",
+      "cobertura": "sem_dados",
+      "fluxo_base": 98,
+      "fluxo_cenario": 42,
+      "banda": [
+        19,
+        53
+      ],
+      "ruido": 15,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Sebastião",
+      "geometria": [
+        [
+          -8.64871,
+          40.634233
+        ],
+        [
+          -8.648713,
+          40.634262
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-34634081#2",
+      "cobertura": "sem_dados",
+      "fluxo_base": 392,
+      "fluxo_cenario": 682,
+      "banda": [
+        380,
+        907
+      ],
+      "ruido": 86,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida de Oita",
+      "geometria": [
+        [
+          -8.647641,
+          40.635409
+        ],
+        [
+          -8.647868,
+          40.635245
+        ],
+        [
+          -8.647906,
+          40.635218
+        ],
+        [
+          -8.64807,
+          40.6351
+        ],
+        [
+          -8.648203,
+          40.635
+        ],
+        [
+          -8.648209,
+          40.634995
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-34634081#3",
+      "cobertura": "sem_dados",
+      "fluxo_base": 509,
+      "fluxo_cenario": 798,
+      "banda": [
+        642,
+        800
+      ],
+      "ruido": 82,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida de Oita",
+      "geometria": [
+        [
+          -8.647256,
+          40.63569
+        ],
+        [
+          -8.647512,
+          40.635501
+        ],
+        [
+          -8.647541,
+          40.63548
+        ]
       ]
     },
     {
@@ -345,6 +1354,28 @@
       "banda": [
         10,
         35
+      ],
+      "ruido": 18,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Ponte da Dobadoura",
+      "geometria": [
+        [
+          -8.657232,
+          40.64092
+        ],
+        [
+          -8.6572,
+          40.640888
+        ],
+        [
+          -8.65707,
+          40.640799
+        ],
+        [
+          -8.656967,
+          40.640758
+        ]
       ]
     },
     {
@@ -356,6 +1387,32 @@
       "banda": [
         136,
         279
+      ],
+      "ruido": 34,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.648414,
+          40.632059
+        ],
+        [
+          -8.648421,
+          40.632107
+        ],
+        [
+          -8.648458,
+          40.632387
+        ],
+        [
+          -8.648464,
+          40.632432
+        ],
+        [
+          -8.648469,
+          40.632472
+        ]
       ]
     },
     {
@@ -367,6 +1424,24 @@
       "banda": [
         161,
         204
+      ],
+      "ruido": 37,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.650896,
+          40.631786
+        ],
+        [
+          -8.651265,
+          40.631641
+        ],
+        [
+          -8.651562,
+          40.631524
+        ]
       ]
     },
     {
@@ -378,6 +1453,40 @@
       "banda": [
         26,
         58
+      ],
+      "ruido": 49,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.652552,
+          40.63113
+        ],
+        [
+          -8.652608,
+          40.631107
+        ],
+        [
+          -8.652654,
+          40.631089
+        ],
+        [
+          -8.653273,
+          40.630845
+        ],
+        [
+          -8.653448,
+          40.630783
+        ],
+        [
+          -8.653835,
+          40.630657
+        ],
+        [
+          -8.653927,
+          40.630633
+        ]
       ]
     },
     {
@@ -389,6 +1498,36 @@
       "banda": [
         124,
         286
+      ],
+      "ruido": 72,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.649631,
+          40.632288
+        ],
+        [
+          -8.64974,
+          40.632245
+        ],
+        [
+          -8.650032,
+          40.632127
+        ],
+        [
+          -8.650496,
+          40.631945
+        ],
+        [
+          -8.650681,
+          40.631871
+        ],
+        [
+          -8.650745,
+          40.631846
+        ]
       ]
     },
     {
@@ -400,6 +1539,28 @@
       "banda": [
         104,
         135
+      ],
+      "ruido": 16,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida Doutor Lourenço Peixinho",
+      "geometria": [
+        [
+          -8.652053,
+          40.641871
+        ],
+        [
+          -8.651908,
+          40.641897
+        ],
+        [
+          -8.651795,
+          40.641921
+        ],
+        [
+          -8.651665,
+          40.641949
+        ]
       ]
     },
     {
@@ -411,6 +1572,86 @@
       "banda": [
         110,
         173
+      ],
+      "ruido": 122,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.6486,
+          40.633063
+        ],
+        [
+          -8.648565,
+          40.63284
+        ],
+        [
+          -8.64856,
+          40.632805
+        ],
+        [
+          -8.648552,
+          40.632765
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-538194727",
+      "cobertura": "sem_dados",
+      "fluxo_base": 32,
+      "fluxo_cenario": 108,
+      "banda": [
+        7,
+        202
+      ],
+      "ruido": 68,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.647804,
+          40.628045
+        ],
+        [
+          -8.647815,
+          40.628113
+        ],
+        [
+          -8.647898,
+          40.62862
+        ],
+        [
+          -8.647933,
+          40.628811
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-538194728",
+      "cobertura": "sem_dados",
+      "fluxo_base": 32,
+      "fluxo_cenario": 112,
+      "banda": [
+        7,
+        208
+      ],
+      "ruido": 71,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.647727,
+          40.627456
+        ],
+        [
+          -8.647783,
+          40.627888
+        ]
       ]
     },
     {
@@ -422,6 +1663,40 @@
       "banda": [
         111,
         185
+      ],
+      "ruido": 23,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua do Clube dos Galitos",
+      "geometria": [
+        [
+          -8.656251,
+          40.640756
+        ],
+        [
+          -8.655992,
+          40.640881
+        ],
+        [
+          -8.655827,
+          40.640956
+        ],
+        [
+          -8.655755,
+          40.640983
+        ],
+        [
+          -8.655673,
+          40.641004
+        ],
+        [
+          -8.65563,
+          40.641008
+        ],
+        [
+          -8.65554,
+          40.641018
+        ]
       ]
     },
     {
@@ -433,6 +1708,24 @@
       "banda": [
         63,
         87
+      ],
+      "ruido": 18,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua do Alavário",
+      "geometria": [
+        [
+          -8.657751,
+          40.641496
+        ],
+        [
+          -8.657578,
+          40.641296
+        ],
+        [
+          -8.657334,
+          40.641024
+        ]
       ]
     },
     {
@@ -444,6 +1737,24 @@
       "banda": [
         13,
         197
+      ],
+      "ruido": 44,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua da Liberdade",
+      "geometria": [
+        [
+          -8.656678,
+          40.640478
+        ],
+        [
+          -8.656662,
+          40.640457
+        ],
+        [
+          -8.656516,
+          40.640272
+        ]
       ]
     },
     {
@@ -455,6 +1766,28 @@
       "banda": [
         87,
         148
+      ],
+      "ruido": 25,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Batalhão de Caçadores 10",
+      "geometria": [
+        [
+          -8.653449,
+          40.641171
+        ],
+        [
+          -8.65338,
+          40.641138
+        ],
+        [
+          -8.653163,
+          40.64098
+        ],
+        [
+          -8.653122,
+          40.640939
+        ]
       ]
     },
     {
@@ -466,6 +1799,128 @@
       "banda": [
         162,
         205
+      ],
+      "ruido": 24,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Parque dos Remadores Olímpicos",
+      "geometria": [
+        [
+          -8.652843,
+          40.646595
+        ],
+        [
+          -8.653051,
+          40.646487
+        ],
+        [
+          -8.654003,
+          40.645937
+        ],
+        [
+          -8.65413,
+          40.64586
+        ],
+        [
+          -8.654267,
+          40.645779
+        ],
+        [
+          -8.654278,
+          40.645772
+        ],
+        [
+          -8.654571,
+          40.645598
+        ],
+        [
+          -8.654599,
+          40.645581
+        ],
+        [
+          -8.654623,
+          40.645567
+        ],
+        [
+          -8.655248,
+          40.645193
+        ],
+        [
+          -8.655274,
+          40.645178
+        ],
+        [
+          -8.655302,
+          40.645161
+        ],
+        [
+          -8.655928,
+          40.644794
+        ],
+        [
+          -8.655954,
+          40.644779
+        ],
+        [
+          -8.655985,
+          40.64476
+        ],
+        [
+          -8.65613,
+          40.644675
+        ],
+        [
+          -8.656609,
+          40.644392
+        ],
+        [
+          -8.656635,
+          40.644377
+        ],
+        [
+          -8.65665,
+          40.644368
+        ],
+        [
+          -8.657144,
+          40.644077
+        ],
+        [
+          -8.657292,
+          40.643989
+        ],
+        [
+          -8.657316,
+          40.643975
+        ],
+        [
+          -8.65734,
+          40.643961
+        ],
+        [
+          -8.657971,
+          40.643589
+        ],
+        [
+          -8.657994,
+          40.643575
+        ],
+        [
+          -8.658022,
+          40.643559
+        ],
+        [
+          -8.658398,
+          40.643338
+        ],
+        [
+          -8.6585,
+          40.643297
+        ],
+        [
+          -8.658543,
+          40.643283
+        ]
       ]
     },
     {
@@ -477,6 +1932,53 @@
       "banda": [
         36,
         68
+      ],
+      "ruido": 50,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.651707,
+          40.631465
+        ],
+        [
+          -8.65181,
+          40.631423
+        ],
+        [
+          -8.651883,
+          40.631395
+        ],
+        [
+          -8.652012,
+          40.631342
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-556492118",
+      "cobertura": "sem_dados",
+      "fluxo_base": 83,
+      "fluxo_cenario": 33,
+      "banda": [
+        24,
+        53
+      ],
+      "ruido": 49,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.652163,
+          40.631282
+        ],
+        [
+          -8.652405,
+          40.631188
+        ]
       ]
     },
     {
@@ -488,6 +1990,28 @@
       "banda": [
         0,
         0
+      ],
+      "ruido": 18,
+      "acima_do_ruido": true,
+      "fechada": true,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.645403,
+          40.635003
+        ],
+        [
+          -8.646607,
+          40.635951
+        ],
+        [
+          -8.646613,
+          40.635957
+        ],
+        [
+          -8.646642,
+          40.635981
+        ]
       ]
     },
     {
@@ -499,6 +2023,32 @@
       "banda": [
         194,
         354
+      ],
+      "ruido": 56,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida Araújo e Silva",
+      "geometria": [
+        [
+          -8.652455,
+          40.636169
+        ],
+        [
+          -8.652511,
+          40.636218
+        ],
+        [
+          -8.653049,
+          40.636946
+        ],
+        [
+          -8.653076,
+          40.636976
+        ],
+        [
+          -8.653086,
+          40.636987
+        ]
       ]
     },
     {
@@ -510,6 +2060,32 @@
       "banda": [
         276,
         342
+      ],
+      "ruido": 70,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Cais da Fonte Nova",
+      "geometria": [
+        [
+          -8.644168,
+          40.637679
+        ],
+        [
+          -8.644096,
+          40.637848
+        ],
+        [
+          -8.644053,
+          40.637951
+        ],
+        [
+          -8.643391,
+          40.639535
+        ],
+        [
+          -8.64333,
+          40.639683
+        ]
       ]
     },
     {
@@ -521,6 +2097,77 @@
       "banda": [
         73,
         250
+      ],
+      "ruido": 105,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua de Santiago",
+      "geometria": [
+        [
+          -8.654811,
+          40.63002
+        ],
+        [
+          -8.654743,
+          40.630065
+        ],
+        [
+          -8.654425,
+          40.630339
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "-846798136#10",
+      "cobertura": "sem_dados",
+      "fluxo_base": 32,
+      "fluxo_cenario": 102,
+      "banda": [
+        7,
+        191
+      ],
+      "ruido": 62,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.647967,
+          40.628976
+        ],
+        [
+          -8.647971,
+          40.628998
+        ],
+        [
+          -8.647975,
+          40.629026
+        ],
+        [
+          -8.648018,
+          40.629332
+        ],
+        [
+          -8.648036,
+          40.629454
+        ],
+        [
+          -8.648157,
+          40.630307
+        ],
+        [
+          -8.648161,
+          40.630333
+        ],
+        [
+          -8.648166,
+          40.63037
+        ],
+        [
+          -8.648171,
+          40.6304
+        ]
       ]
     },
     {
@@ -532,6 +2179,36 @@
       "banda": [
         49,
         170
+      ],
+      "ruido": 50,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.64819,
+          40.630529
+        ],
+        [
+          -8.648203,
+          40.630618
+        ],
+        [
+          -8.648273,
+          40.631097
+        ],
+        [
+          -8.64832,
+          40.6314
+        ],
+        [
+          -8.648342,
+          40.631553
+        ],
+        [
+          -8.648347,
+          40.631588
+        ]
       ]
     },
     {
@@ -543,6 +2220,28 @@
       "banda": [
         12,
         22
+      ],
+      "ruido": 2,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Santa Maria da Feira",
+      "geometria": [
+        [
+          -8.649395,
+          40.631615
+        ],
+        [
+          -8.649471,
+          40.632082
+        ],
+        [
+          -8.649493,
+          40.632219
+        ],
+        [
+          -8.649498,
+          40.632239
+        ]
       ]
     },
     {
@@ -554,6 +2253,28 @@
       "banda": [
         102,
         194
+      ],
+      "ruido": 20,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Batalhão de Caçadores 10",
+      "geometria": [
+        [
+          -8.653092,
+          40.640956
+        ],
+        [
+          -8.653134,
+          40.640999
+        ],
+        [
+          -8.653357,
+          40.641161
+        ],
+        [
+          -8.653429,
+          40.641195
+        ]
       ]
     },
     {
@@ -565,6 +2286,28 @@
       "banda": [
         38,
         199
+      ],
+      "ruido": 35,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida Doutor Lourenço Peixinho",
+      "geometria": [
+        [
+          -8.652167,
+          40.641894
+        ],
+        [
+          -8.652351,
+          40.641863
+        ],
+        [
+          -8.652483,
+          40.641839
+        ],
+        [
+          -8.652626,
+          40.641808
+        ]
       ]
     },
     {
@@ -576,6 +2319,181 @@
       "banda": [
         11,
         129
+      ],
+      "ruido": 8,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua de Santiago",
+      "geometria": [
+        [
+          -8.654397,
+          40.630419
+        ],
+        [
+          -8.6544,
+          40.630413
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1092110077#2",
+      "cobertura": "sem_dados",
+      "fluxo_base": 668,
+      "fluxo_cenario": 754,
+      "banda": [
+        311,
+        923
+      ],
+      "ruido": 84,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "sem nome",
+      "geometria": [
+        [
+          -8.65854,
+          40.637795
+        ],
+        [
+          -8.658538,
+          40.637796
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1116531584",
+      "cobertura": "sem_dados",
+      "fluxo_base": 480,
+      "fluxo_cenario": 200,
+      "banda": [
+        18,
+        382
+      ],
+      "ruido": 58,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Martinho",
+      "geometria": [
+        [
+          -8.648751,
+          40.636868
+        ],
+        [
+          -8.648822,
+          40.636911
+        ],
+        [
+          -8.648922,
+          40.636958
+        ],
+        [
+          -8.649066,
+          40.637025
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1126924947",
+      "cobertura": "sem_dados",
+      "fluxo_base": 86,
+      "fluxo_cenario": 29,
+      "banda": [
+        5,
+        52
+      ],
+      "ruido": 14,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida de Oita",
+      "geometria": [
+        [
+          -8.648683,
+          40.634615
+        ],
+        [
+          -8.648366,
+          40.634845
+        ],
+        [
+          -8.64831,
+          40.634884
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1126924948#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 486,
+      "fluxo_cenario": 349,
+      "banda": [
+        282,
+        405
+      ],
+      "ruido": 100,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida de Oita",
+      "geometria": [
+        [
+          -8.64712,
+          40.635729
+        ],
+        [
+          -8.646833,
+          40.635934
+        ],
+        [
+          -8.646814,
+          40.635948
+        ],
+        [
+          -8.646781,
+          40.635971
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "118248805",
+      "cobertura": "sem_dados",
+      "fluxo_base": 436,
+      "fluxo_cenario": 526,
+      "banda": [
+        343,
+        621
+      ],
+      "ruido": 77,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "sem nome",
+      "geometria": [
+        [
+          -8.643253,
+          40.630321
+        ],
+        [
+          -8.643282,
+          40.630287
+        ],
+        [
+          -8.643422,
+          40.630182
+        ],
+        [
+          -8.64375,
+          40.629951
+        ],
+        [
+          -8.643863,
+          40.629846
+        ],
+        [
+          -8.644058,
+          40.629697
+        ]
       ]
     },
     {
@@ -587,6 +2505,36 @@
       "banda": [
         28,
         275
+      ],
+      "ruido": 56,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida da Universidade",
+      "geometria": [
+        [
+          -8.654359,
+          40.630966
+        ],
+        [
+          -8.654747,
+          40.631604
+        ],
+        [
+          -8.654872,
+          40.631823
+        ],
+        [
+          -8.655211,
+          40.632389
+        ],
+        [
+          -8.655642,
+          40.633107
+        ],
+        [
+          -8.655654,
+          40.633129
+        ]
       ]
     },
     {
@@ -598,6 +2546,20 @@
       "banda": [
         43,
         202
+      ],
+      "ruido": 34,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Viana do Castelo",
+      "geometria": [
+        [
+          -8.653166,
+          40.641619
+        ],
+        [
+          -8.653254,
+          40.641575
+        ]
       ]
     },
     {
@@ -609,6 +2571,168 @@
       "banda": [
         221,
         287
+      ],
+      "ruido": 34,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua do Alavário",
+      "geometria": [
+        [
+          -8.657846,
+          40.641622
+        ],
+        [
+          -8.657905,
+          40.641686
+        ],
+        [
+          -8.658114,
+          40.641774
+        ],
+        [
+          -8.658305,
+          40.641854
+        ],
+        [
+          -8.658339,
+          40.641868
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1223767427#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 259,
+      "fluxo_cenario": 166,
+      "banda": [
+        0,
+        333
+      ],
+      "ruido": 31,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua da Banda Amizade",
+      "geometria": [
+        [
+          -8.64842,
+          40.636386
+        ],
+        [
+          -8.648027,
+          40.635926
+        ],
+        [
+          -8.647753,
+          40.635603
+        ],
+        [
+          -8.647652,
+          40.635502
+        ],
+        [
+          -8.647634,
+          40.635484
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "127003525#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 94,
+      "fluxo_cenario": 0,
+      "banda": [
+        0,
+        0
+      ],
+      "ruido": 42,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Travessa de São Martinho",
+      "geometria": [
+        [
+          -8.649559,
+          40.637317
+        ],
+        [
+          -8.649362,
+          40.637496
+        ],
+        [
+          -8.649538,
+          40.637759
+        ],
+        [
+          -8.649529,
+          40.63784
+        ],
+        [
+          -8.649347,
+          40.637954
+        ],
+        [
+          -8.649307,
+          40.637979
+        ],
+        [
+          -8.649292,
+          40.63799
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "127003526#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 30,
+      "fluxo_cenario": 138,
+      "banda": [
+        0,
+        272
+      ],
+      "ruido": 104,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Travessa da Fonte dos Amores",
+      "geometria": [
+        [
+          -8.648583,
+          40.633616
+        ],
+        [
+          -8.648571,
+          40.633622
+        ],
+        [
+          -8.648486,
+          40.633649
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "127003526#2",
+      "cobertura": "sem_dados",
+      "fluxo_base": 30,
+      "fluxo_cenario": 138,
+      "banda": [
+        0,
+        272
+      ],
+      "ruido": 104,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Travessa da Fonte dos Amores",
+      "geometria": [
+        [
+          -8.648363,
+          40.633685
+        ],
+        [
+          -8.64824,
+          40.633719
+        ]
       ]
     },
     {
@@ -620,6 +2744,28 @@
       "banda": [
         149,
         205
+      ],
+      "ruido": 76,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.64858,
+          40.632661
+        ],
+        [
+          -8.648607,
+          40.632643
+        ],
+        [
+          -8.64878,
+          40.632586
+        ],
+        [
+          -8.648872,
+          40.632565
+        ]
       ]
     },
     {
@@ -631,6 +2777,28 @@
       "banda": [
         2,
         4
+      ],
+      "ruido": 0,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Beco do Batalhão de Caçadores 10",
+      "geometria": [
+        [
+          -8.65315,
+          40.640878
+        ],
+        [
+          -8.653156,
+          40.640877
+        ],
+        [
+          -8.653194,
+          40.640869
+        ],
+        [
+          -8.653421,
+          40.640932
+        ]
       ]
     },
     {
@@ -642,6 +2810,24 @@
       "banda": [
         120,
         349
+      ],
+      "ruido": 51,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida da Universidade",
+      "geometria": [
+        [
+          -8.654211,
+          40.630755
+        ],
+        [
+          -8.654288,
+          40.630852
+        ],
+        [
+          -8.654316,
+          40.630896
+        ]
       ]
     },
     {
@@ -653,6 +2839,346 @@
       "banda": [
         60,
         85
+      ],
+      "ruido": 9,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Artur de Almeida Eça",
+      "geometria": [
+        [
+          -8.639678,
+          40.643543
+        ],
+        [
+          -8.639719,
+          40.643447
+        ],
+        [
+          -8.639837,
+          40.64317
+        ],
+        [
+          -8.640017,
+          40.64275
+        ],
+        [
+          -8.640047,
+          40.64268
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1312432759",
+      "cobertura": "sem_dados",
+      "fluxo_base": 54,
+      "fluxo_cenario": 135,
+      "banda": [
+        44,
+        166
+      ],
+      "ruido": 56,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "sem nome",
+      "geometria": [
+        [
+          -8.64887,
+          40.633436
+        ],
+        [
+          -8.648881,
+          40.633423
+        ],
+        [
+          -8.648884,
+          40.633413
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1312432760",
+      "cobertura": "sem_dados",
+      "fluxo_base": 56,
+      "fluxo_cenario": 141,
+      "banda": [
+        40,
+        226
+      ],
+      "ruido": 80,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "sem nome",
+      "geometria": [
+        [
+          -8.648736,
+          40.633292
+        ],
+        [
+          -8.648728,
+          40.633293
+        ],
+        [
+          -8.648693,
+          40.633305
+        ],
+        [
+          -8.648665,
+          40.633326
+        ],
+        [
+          -8.648662,
+          40.63333
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1341739637",
+      "cobertura": "sem_dados",
+      "fluxo_base": 439,
+      "fluxo_cenario": 527,
+      "banda": [
+        344,
+        623
+      ],
+      "ruido": 76,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "sem nome",
+      "geometria": [
+        [
+          -8.645625,
+          40.628668
+        ],
+        [
+          -8.646078,
+          40.628365
+        ],
+        [
+          -8.647269,
+          40.627506
+        ],
+        [
+          -8.647472,
+          40.627366
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1345106686",
+      "cobertura": "sem_dados",
+      "fluxo_base": 362,
+      "fluxo_cenario": 257,
+      "banda": [
+        139,
+        415
+      ],
+      "ruido": 100,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "sem nome",
+      "geometria": [
+        [
+          -8.654031,
+          40.63065
+        ],
+        [
+          -8.654059,
+          40.630673
+        ],
+        [
+          -8.654111,
+          40.630694
+        ],
+        [
+          -8.654133,
+          40.630698
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1345106687",
+      "cobertura": "sem_dados",
+      "fluxo_base": 84,
+      "fluxo_cenario": 34,
+      "banda": [
+        19,
+        67
+      ],
+      "ruido": 49,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "sem nome",
+      "geometria": [
+        [
+          -8.654246,
+          40.630692
+        ],
+        [
+          -8.654267,
+          40.630684
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1349880953#3",
+      "cobertura": "sem_dados",
+      "fluxo_base": 170,
+      "fluxo_cenario": 110,
+      "banda": [
+        28,
+        275
+      ],
+      "ruido": 54,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida da Universidade",
+      "geometria": [
+        [
+          -8.655762,
+          40.633323
+        ],
+        [
+          -8.655768,
+          40.633335
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1350349228",
+      "cobertura": "sem_dados",
+      "fluxo_base": 384,
+      "fluxo_cenario": 192,
+      "banda": [
+        94,
+        244
+      ],
+      "ruido": 98,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Praça do Milenário",
+      "geometria": [
+        [
+          -8.650427,
+          40.639255
+        ],
+        [
+          -8.650459,
+          40.639252
+        ],
+        [
+          -8.650514,
+          40.639235
+        ],
+        [
+          -8.650535,
+          40.639225
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135258440",
+      "cobertura": "sem_dados",
+      "fluxo_base": 290,
+      "fluxo_cenario": 420,
+      "banda": [
+        286,
+        496
+      ],
+      "ruido": 43,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Manuel Júlio Braga Alves",
+      "geometria": [
+        [
+          -8.644163,
+          40.6359
+        ],
+        [
+          -8.644129,
+          40.635919
+        ],
+        [
+          -8.644059,
+          40.635976
+        ],
+        [
+          -8.643991,
+          40.636093
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135258442",
+      "cobertura": "sem_dados",
+      "fluxo_base": 436,
+      "fluxo_cenario": 494,
+      "banda": [
+        367,
+        528
+      ],
+      "ruido": 52,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Manuel Júlio Braga Alves",
+      "geometria": [
+        [
+          -8.644021,
+          40.636111
+        ],
+        [
+          -8.644137,
+          40.636041
+        ],
+        [
+          -8.644259,
+          40.636002
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135318915",
+      "cobertura": "sem_dados",
+      "fluxo_base": 108,
+      "fluxo_cenario": 0,
+      "banda": [
+        0,
+        0
+      ],
+      "ruido": 34,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida Francisco Sá Carneiro",
+      "geometria": [
+        [
+          -8.643282,
+          40.634379
+        ],
+        [
+          -8.643401,
+          40.634317
+        ],
+        [
+          -8.643533,
+          40.634305
+        ],
+        [
+          -8.643683,
+          40.634317
+        ],
+        [
+          -8.643716,
+          40.634325
+        ]
       ]
     },
     {
@@ -664,6 +3190,20 @@
       "banda": [
         82,
         100
+      ],
+      "ruido": 12,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Cais de São Roque",
+      "geometria": [
+        [
+          -8.655226,
+          40.644683
+        ],
+        [
+          -8.654434,
+          40.645117
+        ]
       ]
     },
     {
@@ -675,6 +3215,28 @@
       "banda": [
         77,
         95
+      ],
+      "ruido": 11,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Viana do Castelo",
+      "geometria": [
+        [
+          -8.653424,
+          40.641389
+        ],
+        [
+          -8.653411,
+          40.6414
+        ],
+        [
+          -8.653373,
+          40.641433
+        ],
+        [
+          -8.653354,
+          40.641455
+        ]
       ]
     },
     {
@@ -686,6 +3248,100 @@
       "banda": [
         14,
         21
+      ],
+      "ruido": 2,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida Doutor Lourenço Peixinho",
+      "geometria": [
+        [
+          -8.644081,
+          40.643463
+        ],
+        [
+          -8.643976,
+          40.643495
+        ],
+        [
+          -8.643744,
+          40.643541
+        ],
+        [
+          -8.643566,
+          40.643584
+        ],
+        [
+          -8.643293,
+          40.643638
+        ],
+        [
+          -8.643228,
+          40.643636
+        ],
+        [
+          -8.643067,
+          40.643669
+        ],
+        [
+          -8.642926,
+          40.643697
+        ],
+        [
+          -8.642784,
+          40.643726
+        ],
+        [
+          -8.642657,
+          40.643752
+        ],
+        [
+          -8.642548,
+          40.643774
+        ],
+        [
+          -8.642448,
+          40.643794
+        ],
+        [
+          -8.642359,
+          40.643812
+        ],
+        [
+          -8.64228,
+          40.643828
+        ],
+        [
+          -8.642214,
+          40.643841
+        ],
+        [
+          -8.64215,
+          40.643854
+        ],
+        [
+          -8.642107,
+          40.643863
+        ],
+        [
+          -8.641483,
+          40.643992
+        ],
+        [
+          -8.641344,
+          40.644008
+        ],
+        [
+          -8.641225,
+          40.644005
+        ],
+        [
+          -8.641027,
+          40.643983
+        ],
+        [
+          -8.639428,
+          40.643602
+        ]
       ]
     },
     {
@@ -697,6 +3353,77 @@
       "banda": [
         131,
         190
+      ],
+      "ruido": 22,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida de Artur Ravara",
+      "geometria": [
+        [
+          -8.653446,
+          40.636991
+        ],
+        [
+          -8.653868,
+          40.636722
+        ],
+        [
+          -8.653992,
+          40.636642
+        ],
+        [
+          -8.654019,
+          40.636622
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135441163#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 311,
+      "fluxo_cenario": 186,
+      "banda": [
+        79,
+        244
+      ],
+      "ruido": 74,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida 5 de Outubro",
+      "geometria": [
+        [
+          -8.648854,
+          40.640209
+        ],
+        [
+          -8.648891,
+          40.640179
+        ],
+        [
+          -8.649028,
+          40.640077
+        ],
+        [
+          -8.64928,
+          40.639903
+        ],
+        [
+          -8.649525,
+          40.639751
+        ],
+        [
+          -8.649845,
+          40.639554
+        ],
+        [
+          -8.650224,
+          40.639319
+        ],
+        [
+          -8.650307,
+          40.639268
+        ]
       ]
     },
     {
@@ -708,6 +3435,251 @@
       "banda": [
         171,
         307
+      ],
+      "ruido": 33,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida de Santa Joana",
+      "geometria": [
+        [
+          -8.653105,
+          40.637087
+        ],
+        [
+          -8.653035,
+          40.63715
+        ],
+        [
+          -8.652626,
+          40.637493
+        ],
+        [
+          -8.652303,
+          40.637799
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135448687",
+      "cobertura": "sem_dados",
+      "fluxo_base": 0,
+      "fluxo_cenario": 98,
+      "banda": [
+        65,
+        106
+      ],
+      "ruido": 8,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Praceta Dom Afonso V",
+      "geometria": [
+        [
+          -8.647184,
+          40.636849
+        ],
+        [
+          -8.646461,
+          40.636309
+        ],
+        [
+          -8.646459,
+          40.636307
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135448688#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 302,
+      "fluxo_cenario": 0,
+      "banda": [
+        0,
+        0
+      ],
+      "ruido": 55,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Almeida Garrett",
+      "geometria": [
+        [
+          -8.649169,
+          40.638079
+        ],
+        [
+          -8.64914,
+          40.638102
+        ],
+        [
+          -8.648448,
+          40.638561
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135448700#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 206,
+      "fluxo_cenario": 536,
+      "banda": [
+        300,
+        715
+      ],
+      "ruido": 62,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Eça de Queiroz",
+      "geometria": [
+        [
+          -8.650734,
+          40.63779
+        ],
+        [
+          -8.651023,
+          40.638051
+        ],
+        [
+          -8.651194,
+          40.638215
+        ],
+        [
+          -8.651353,
+          40.63837
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135641870",
+      "cobertura": "sem_dados",
+      "fluxo_base": 290,
+      "fluxo_cenario": 420,
+      "banda": [
+        286,
+        496
+      ],
+      "ruido": 44,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Manuel Júlio Braga Alves",
+      "geometria": [
+        [
+          -8.64399,
+          40.636102
+        ],
+        [
+          -8.643768,
+          40.63662
+        ],
+        [
+          -8.64372,
+          40.636726
+        ],
+        [
+          -8.643713,
+          40.636836
+        ],
+        [
+          -8.643727,
+          40.636941
+        ],
+        [
+          -8.643754,
+          40.637023
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135641874#7",
+      "cobertura": "sem_dados",
+      "fluxo_base": 392,
+      "fluxo_cenario": 6,
+      "banda": [
+        0,
+        13
+      ],
+      "ruido": 47,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Martinho",
+      "geometria": [
+        [
+          -8.647254,
+          40.635761
+        ],
+        [
+          -8.647276,
+          40.635778
+        ],
+        [
+          -8.647751,
+          40.63617
+        ],
+        [
+          -8.648231,
+          40.63653
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135641874#9",
+      "cobertura": "sem_dados",
+      "fluxo_base": 480,
+      "fluxo_cenario": 202,
+      "banda": [
+        22,
+        382
+      ],
+      "ruido": 58,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Martinho",
+      "geometria": [
+        [
+          -8.648352,
+          40.636614
+        ],
+        [
+          -8.648643,
+          40.636803
+        ],
+        [
+          -8.648723,
+          40.636851
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135641880",
+      "cobertura": "sem_dados",
+      "fluxo_base": 169,
+      "fluxo_cenario": 286,
+      "banda": [
+        171,
+        299
+      ],
+      "ruido": 58,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Sebastião",
+      "geometria": [
+        [
+          -8.648686,
+          40.633599
+        ],
+        [
+          -8.64869,
+          40.633594
+        ],
+        [
+          -8.64875,
+          40.633513
+        ]
       ]
     },
     {
@@ -719,6 +3691,164 @@
       "banda": [
         168,
         195
+      ],
+      "ruido": 26,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Viela da Fonte dos Amores",
+      "geometria": [
+        [
+          -8.648272,
+          40.632071
+        ],
+        [
+          -8.648274,
+          40.632086
+        ],
+        [
+          -8.648372,
+          40.63269
+        ],
+        [
+          -8.648372,
+          40.632696
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135642366",
+      "cobertura": "sem_dados",
+      "fluxo_base": 292,
+      "fluxo_cenario": 0,
+      "banda": [
+        0,
+        0
+      ],
+      "ruido": 35,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.645378,
+          40.634921
+        ],
+        [
+          -8.645124,
+          40.634712
+        ],
+        [
+          -8.64494,
+          40.634568
+        ],
+        [
+          -8.64477,
+          40.634483
+        ],
+        [
+          -8.644647,
+          40.634446
+        ],
+        [
+          -8.644068,
+          40.634331
+        ],
+        [
+          -8.643891,
+          40.634296
+        ],
+        [
+          -8.643759,
+          40.634229
+        ],
+        [
+          -8.643677,
+          40.634155
+        ],
+        [
+          -8.643665,
+          40.634136
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135660347",
+      "cobertura": "sem_dados",
+      "fluxo_base": 439,
+      "fluxo_cenario": 526,
+      "banda": [
+        344,
+        622
+      ],
+      "ruido": 76,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "sem nome",
+      "geometria": [
+        [
+          -8.645322,
+          40.628835
+        ],
+        [
+          -8.645541,
+          40.628702
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135660357#1",
+      "cobertura": "sem_dados",
+      "fluxo_base": 32,
+      "fluxo_cenario": 112,
+      "banda": [
+        7,
+        208
+      ],
+      "ruido": 71,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.647691,
+          40.627373
+        ],
+        [
+          -8.647692,
+          40.627375
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "135660361",
+      "cobertura": "sem_dados",
+      "fluxo_base": 31,
+      "fluxo_cenario": 112,
+      "banda": [
+        7,
+        210
+      ],
+      "ruido": 72,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "sem nome",
+      "geometria": [
+        [
+          -8.647516,
+          40.627358
+        ],
+        [
+          -8.647549,
+          40.627343
+        ],
+        [
+          -8.647631,
+          40.62736
+        ]
       ]
     },
     {
@@ -730,6 +3860,28 @@
       "banda": [
         2,
         7
+      ],
+      "ruido": 1,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Cais do Paraíso",
+      "geometria": [
+        [
+          -8.65735,
+          40.640942
+        ],
+        [
+          -8.657389,
+          40.64091
+        ],
+        [
+          -8.65802,
+          40.640347
+        ],
+        [
+          -8.658368,
+          40.640033
+        ]
       ]
     },
     {
@@ -741,6 +3893,82 @@
       "banda": [
         141,
         218
+      ],
+      "ruido": 56,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.648861,
+          40.632519
+        ],
+        [
+          -8.648756,
+          40.632533
+        ],
+        [
+          -8.648647,
+          40.632526
+        ],
+        [
+          -8.648585,
+          40.632528
+        ],
+        [
+          -8.648581,
+          40.632529
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1373122574",
+      "cobertura": "sem_dados",
+      "fluxo_base": 480,
+      "fluxo_cenario": 240,
+      "banda": [
+        123,
+        313
+      ],
+      "ruido": 118,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Praça do Milenário",
+      "geometria": [
+        [
+          -8.650604,
+          40.639178
+        ],
+        [
+          -8.650615,
+          40.639169
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "1432626907",
+      "cobertura": "sem_dados",
+      "fluxo_base": 34,
+      "fluxo_cenario": 128,
+      "banda": [
+        51,
+        214
+      ],
+      "ruido": 46,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Infante Dom Henrique",
+      "geometria": [
+        [
+          -8.649433,
+          40.636813
+        ],
+        [
+          -8.649265,
+          40.636947
+        ]
       ]
     },
     {
@@ -752,6 +3980,110 @@
       "banda": [
         56,
         77
+      ],
+      "ruido": 18,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua do Alavário",
+      "geometria": [
+        [
+          -8.658362,
+          40.641561
+        ],
+        [
+          -8.658293,
+          40.641589
+        ],
+        [
+          -8.658235,
+          40.641615
+        ],
+        [
+          -8.65818,
+          40.641629
+        ],
+        [
+          -8.658138,
+          40.641638
+        ],
+        [
+          -8.658088,
+          40.641641
+        ],
+        [
+          -8.658053,
+          40.641638
+        ],
+        [
+          -8.65803,
+          40.641636
+        ],
+        [
+          -8.658002,
+          40.641627
+        ],
+        [
+          -8.657899,
+          40.641582
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "152282268",
+      "cobertura": "sem_dados",
+      "fluxo_base": 438,
+      "fluxo_cenario": 526,
+      "banda": [
+        344,
+        622
+      ],
+      "ruido": 77,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida Europa",
+      "geometria": [
+        [
+          -8.644057,
+          40.629658
+        ],
+        [
+          -8.644301,
+          40.629493
+        ],
+        [
+          -8.645081,
+          40.62896
+        ],
+        [
+          -8.645269,
+          40.628832
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "157721992",
+      "cobertura": "sem_dados",
+      "fluxo_base": 420,
+      "fluxo_cenario": 336,
+      "banda": [
+        230,
+        443
+      ],
+      "ruido": 50,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Infante Dom Henrique",
+      "geometria": [
+        [
+          -8.649085,
+          40.637102
+        ],
+        [
+          -8.648597,
+          40.637431
+        ]
       ]
     },
     {
@@ -763,6 +4095,28 @@
       "banda": [
         184,
         336
+      ],
+      "ruido": 110,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.648434,
+          40.631928
+        ],
+        [
+          -8.64843,
+          40.631894
+        ],
+        [
+          -8.648423,
+          40.631844
+        ],
+        [
+          -8.648404,
+          40.631714
+        ]
       ]
     },
     {
@@ -774,6 +4128,36 @@
       "banda": [
         81,
         212
+      ],
+      "ruido": 102,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.648385,
+          40.631585
+        ],
+        [
+          -8.648379,
+          40.631549
+        ],
+        [
+          -8.648358,
+          40.631397
+        ],
+        [
+          -8.648311,
+          40.631094
+        ],
+        [
+          -8.64824,
+          40.630615
+        ],
+        [
+          -8.648227,
+          40.630526
+        ]
       ]
     },
     {
@@ -785,6 +4169,24 @@
       "banda": [
         65,
         122
+      ],
+      "ruido": 13,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua da Liberdade",
+      "geometria": [
+        [
+          -8.655956,
+          40.639626
+        ],
+        [
+          -8.655973,
+          40.639645
+        ],
+        [
+          -8.656443,
+          40.640209
+        ]
       ]
     },
     {
@@ -796,6 +4198,24 @@
       "banda": [
         93,
         144
+      ],
+      "ruido": 52,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.649459,
+          40.632324
+        ],
+        [
+          -8.649064,
+          40.632481
+        ],
+        [
+          -8.648943,
+          40.632516
+        ]
       ]
     },
     {
@@ -807,6 +4227,109 @@
       "banda": [
         59,
         117
+      ],
+      "ruido": 7,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua da Pega",
+      "geometria": [
+        [
+          -8.660441,
+          40.634844
+        ],
+        [
+          -8.661158,
+          40.633731
+        ],
+        [
+          -8.661231,
+          40.633619
+        ],
+        [
+          -8.661289,
+          40.633528
+        ],
+        [
+          -8.661474,
+          40.633094
+        ],
+        [
+          -8.661875,
+          40.632135
+        ],
+        [
+          -8.661949,
+          40.631789
+        ],
+        [
+          -8.661932,
+          40.631517
+        ],
+        [
+          -8.661872,
+          40.631343
+        ],
+        [
+          -8.661831,
+          40.631223
+        ],
+        [
+          -8.661664,
+          40.630942
+        ],
+        [
+          -8.661594,
+          40.630837
+        ],
+        [
+          -8.661251,
+          40.630495
+        ],
+        [
+          -8.660077,
+          40.62961
+        ],
+        [
+          -8.659989,
+          40.629544
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "176509605#2",
+      "cobertura": "sem_dados",
+      "fluxo_base": 267,
+      "fluxo_cenario": 584,
+      "banda": [
+        351,
+        743
+      ],
+      "ruido": 78,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida de Santa Joana",
+      "geometria": [
+        [
+          -8.651344,
+          40.638438
+        ],
+        [
+          -8.651193,
+          40.63853
+        ],
+        [
+          -8.650652,
+          40.638858
+        ],
+        [
+          -8.650561,
+          40.638903
+        ],
+        [
+          -8.650512,
+          40.638924
+        ]
       ]
     },
     {
@@ -818,6 +4341,118 @@
       "banda": [
         6,
         11
+      ],
+      "ruido": 1,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Cais de São Roque",
+      "geometria": [
+        [
+          -8.655333,
+          40.644621
+        ],
+        [
+          -8.656007,
+          40.644203
+        ],
+        [
+          -8.656151,
+          40.644122
+        ],
+        [
+          -8.656164,
+          40.644112
+        ],
+        [
+          -8.656178,
+          40.644094
+        ],
+        [
+          -8.656176,
+          40.644068
+        ],
+        [
+          -8.65615,
+          40.644006
+        ],
+        [
+          -8.656109,
+          40.643937
+        ],
+        [
+          -8.656039,
+          40.643829
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "231909294",
+      "cobertura": "sem_dados",
+      "fluxo_base": 172,
+      "fluxo_cenario": 116,
+      "banda": [
+        74,
+        226
+      ],
+      "ruido": 55,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua da Ponte de Pau",
+      "geometria": [
+        [
+          -8.648965,
+          40.64105
+        ],
+        [
+          -8.649,
+          40.641011
+        ],
+        [
+          -8.649028,
+          40.640941
+        ],
+        [
+          -8.649001,
+          40.640856
+        ],
+        [
+          -8.648912,
+          40.640798
+        ],
+        [
+          -8.648651,
+          40.640643
+        ],
+        [
+          -8.64861,
+          40.640617
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "238044271",
+      "cobertura": "sem_dados",
+      "fluxo_base": 34,
+      "fluxo_cenario": 128,
+      "banda": [
+        51,
+        214
+      ],
+      "ruido": 46,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Infante Dom Henrique",
+      "geometria": [
+        [
+          -8.649862,
+          40.63649
+        ],
+        [
+          -8.649499,
+          40.636762
+        ]
       ]
     },
     {
@@ -829,6 +4464,36 @@
       "banda": [
         14,
         81
+      ],
+      "ruido": 8,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Batalhão de Caçadores 10",
+      "geometria": [
+        [
+          -8.65196,
+          40.640487
+        ],
+        [
+          -8.65212,
+          40.640527
+        ],
+        [
+          -8.652691,
+          40.640683
+        ],
+        [
+          -8.652849,
+          40.640764
+        ],
+        [
+          -8.652977,
+          40.640839
+        ],
+        [
+          -8.652986,
+          40.640849
+        ]
       ]
     },
     {
@@ -840,6 +4505,24 @@
       "banda": [
         0,
         0
+      ],
+      "ruido": 48,
+      "acima_do_ruido": true,
+      "fechada": true,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.649198,
+          40.637987
+        ],
+        [
+          -8.648732,
+          40.637614
+        ],
+        [
+          -8.648606,
+          40.63751
+        ]
       ]
     },
     {
@@ -851,6 +4534,28 @@
       "banda": [
         0,
         0
+      ],
+      "ruido": 56,
+      "acima_do_ruido": true,
+      "fechada": true,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.64849,
+          40.637419
+        ],
+        [
+          -8.648341,
+          40.6373
+        ],
+        [
+          -8.647947,
+          40.637
+        ],
+        [
+          -8.647893,
+          40.636961
+        ]
       ]
     },
     {
@@ -862,6 +4567,102 @@
       "banda": [
         0,
         0
+      ],
+      "ruido": 68,
+      "acima_do_ruido": true,
+      "fechada": true,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.647776,
+          40.636871
+        ],
+        [
+          -8.647759,
+          40.636857
+        ],
+        [
+          -8.647612,
+          40.636739
+        ],
+        [
+          -8.647332,
+          40.63651
+        ],
+        [
+          -8.6473,
+          40.636483
+        ],
+        [
+          -8.646905,
+          40.636152
+        ],
+        [
+          -8.646887,
+          40.636136
+        ],
+        [
+          -8.646869,
+          40.636122
+        ],
+        [
+          -8.646812,
+          40.636075
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "243526160",
+      "cobertura": "sem_dados",
+      "fluxo_base": 230,
+      "fluxo_cenario": 54,
+      "banda": [
+        0,
+        109
+      ],
+      "ruido": 109,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.643387,
+          40.634052
+        ],
+        [
+          -8.64341,
+          40.634103
+        ],
+        [
+          -8.643485,
+          40.634165
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "269505417",
+      "cobertura": "sem_dados",
+      "fluxo_base": 395,
+      "fluxo_cenario": 484,
+      "banda": [
+        111,
+        829
+      ],
+      "ruido": 47,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida Francisco Sá Carneiro",
+      "geometria": [
+        [
+          -8.643538,
+          40.634187
+        ],
+        [
+          -8.64354,
+          40.634186
+        ]
       ]
     },
     {
@@ -873,6 +4674,40 @@
       "banda": [
         37,
         197
+      ],
+      "ruido": 34,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Viana do Castelo",
+      "geometria": [
+        [
+          -8.652627,
+          40.641808
+        ],
+        [
+          -8.652766,
+          40.641773
+        ],
+        [
+          -8.652871,
+          40.641744
+        ],
+        [
+          -8.652981,
+          40.641709
+        ],
+        [
+          -8.653077,
+          40.641663
+        ],
+        [
+          -8.653158,
+          40.641622
+        ],
+        [
+          -8.653164,
+          40.64162
+        ]
       ]
     },
     {
@@ -884,6 +4719,69 @@
       "banda": [
         0,
         55
+      ],
+      "ruido": 3,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Engenheiro João Coutinho de Lima",
+      "geometria": [
+        [
+          -8.639554,
+          40.643566
+        ],
+        [
+          -8.639514,
+          40.643556
+        ],
+        [
+          -8.639353,
+          40.643519
+        ],
+        [
+          -8.638571,
+          40.643333
+        ],
+        [
+          -8.638285,
+          40.643252
+        ],
+        [
+          -8.63797,
+          40.643162
+        ],
+        [
+          -8.637521,
+          40.643014
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "33654363#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 119,
+      "fluxo_cenario": 66,
+      "banda": [
+        14,
+        88
+      ],
+      "ruido": 14,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida de Santa Joana",
+      "geometria": [
+        [
+          -8.650679,
+          40.639143
+        ],
+        [
+          -8.650834,
+          40.639033
+        ],
+        [
+          -8.651028,
+          40.638895
+        ]
       ]
     },
     {
@@ -895,6 +4793,36 @@
       "banda": [
         9,
         14
+      ],
+      "ruido": 2,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Artur de Almeida Eça",
+      "geometria": [
+        [
+          -8.640099,
+          40.642556
+        ],
+        [
+          -8.640111,
+          40.642528
+        ],
+        [
+          -8.640329,
+          40.642011
+        ],
+        [
+          -8.640541,
+          40.641502
+        ],
+        [
+          -8.640568,
+          40.641426
+        ],
+        [
+          -8.640584,
+          40.641377
+        ]
       ]
     },
     {
@@ -906,6 +4834,258 @@
       "banda": [
         277,
         399
+      ],
+      "ruido": 42,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Nó das Pirâmides",
+      "geometria": [
+        [
+          -8.65875,
+          40.642142
+        ],
+        [
+          -8.658816,
+          40.64224
+        ],
+        [
+          -8.658923,
+          40.642425
+        ],
+        [
+          -8.659071,
+          40.64265
+        ],
+        [
+          -8.659321,
+          40.642834
+        ],
+        [
+          -8.65941,
+          40.642903
+        ],
+        [
+          -8.659797,
+          40.64322
+        ],
+        [
+          -8.659931,
+          40.643321
+        ],
+        [
+          -8.660051,
+          40.643411
+        ],
+        [
+          -8.660247,
+          40.643543
+        ],
+        [
+          -8.660387,
+          40.643648
+        ],
+        [
+          -8.660406,
+          40.643664
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "34262482",
+      "cobertura": "sem_dados",
+      "fluxo_base": 384,
+      "fluxo_cenario": 192,
+      "banda": [
+        94,
+        244
+      ],
+      "ruido": 98,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Praça do Milenário",
+      "geometria": [
+        [
+          -8.650351,
+          40.639251
+        ],
+        [
+          -8.650353,
+          40.639252
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "34262530#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 124,
+      "fluxo_cenario": 0,
+      "banda": [
+        0,
+        0
+      ],
+      "ruido": 92,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.650356,
+          40.638939
+        ],
+        [
+          -8.650338,
+          40.638919
+        ],
+        [
+          -8.650066,
+          40.638693
+        ],
+        [
+          -8.650046,
+          40.638677
+        ],
+        [
+          -8.650026,
+          40.63866
+        ],
+        [
+          -8.649827,
+          40.638499
+        ],
+        [
+          -8.649802,
+          40.638479
+        ],
+        [
+          -8.649359,
+          40.63812
+        ],
+        [
+          -8.649289,
+          40.638062
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "34633995#1",
+      "cobertura": "sem_dados",
+      "fluxo_base": 324,
+      "fluxo_cenario": 440,
+      "banda": [
+        172,
+        607
+      ],
+      "ruido": 58,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Sebastião",
+      "geometria": [
+        [
+          -8.648751,
+          40.634259
+        ],
+        [
+          -8.648748,
+          40.634231
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "34633995#2",
+      "cobertura": "sem_dados",
+      "fluxo_base": 170,
+      "fluxo_cenario": 286,
+      "banda": [
+        172,
+        299
+      ],
+      "ruido": 58,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Sebastião",
+      "geometria": [
+        [
+          -8.648733,
+          40.6341
+        ],
+        [
+          -8.648675,
+          40.633643
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "34634081#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 230,
+      "fluxo_cenario": 144,
+      "banda": [
+        0,
+        287
+      ],
+      "ruido": 38,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida de Oita",
+      "geometria": [
+        [
+          -8.648183,
+          40.634974
+        ],
+        [
+          -8.648176,
+          40.634979
+        ],
+        [
+          -8.648044,
+          40.63508
+        ],
+        [
+          -8.64788,
+          40.635197
+        ],
+        [
+          -8.647842,
+          40.635224
+        ],
+        [
+          -8.647615,
+          40.635388
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "34634081#3",
+      "cobertura": "sem_dados",
+      "fluxo_base": 478,
+      "fluxo_cenario": 310,
+      "banda": [
+        268,
+        340
+      ],
+      "ruido": 66,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida de Oita",
+      "geometria": [
+        [
+          -8.647515,
+          40.635459
+        ],
+        [
+          -8.647486,
+          40.635481
+        ],
+        [
+          -8.64723,
+          40.635669
+        ]
       ]
     },
     {
@@ -917,6 +5097,225 @@
       "banda": [
         111,
         142
+      ],
+      "ruido": 17,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Nó das Pirâmides",
+      "geometria": [
+        [
+          -8.660536,
+          40.643499
+        ],
+        [
+          -8.660515,
+          40.643493
+        ],
+        [
+          -8.660364,
+          40.643454
+        ],
+        [
+          -8.66019,
+          40.643364
+        ],
+        [
+          -8.660088,
+          40.643277
+        ],
+        [
+          -8.659908,
+          40.64314
+        ],
+        [
+          -8.659519,
+          40.642821
+        ],
+        [
+          -8.659333,
+          40.642678
+        ],
+        [
+          -8.659212,
+          40.642561
+        ],
+        [
+          -8.659145,
+          40.642445
+        ],
+        [
+          -8.659119,
+          40.642273
+        ],
+        [
+          -8.659237,
+          40.642071
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "38697266",
+      "cobertura": "sem_dados",
+      "fluxo_base": 388,
+      "fluxo_cenario": 228,
+      "banda": [
+        59,
+        389
+      ],
+      "ruido": 132,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Doutor Manuel das Neves",
+      "geometria": [
+        [
+          -8.646198,
+          40.638151
+        ],
+        [
+          -8.646354,
+          40.638032
+        ],
+        [
+          -8.647007,
+          40.637541
+        ],
+        [
+          -8.647759,
+          40.63699
+        ],
+        [
+          -8.647771,
+          40.636982
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "400178754",
+      "cobertura": "sem_dados",
+      "fluxo_base": 318,
+      "fluxo_cenario": 232,
+      "banda": [
+        151,
+        312
+      ],
+      "ruido": 76,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rotunda das Pontes",
+      "geometria": [
+        [
+          -8.653713,
+          40.641169
+        ],
+        [
+          -8.653671,
+          40.64116
+        ],
+        [
+          -8.653607,
+          40.641162
+        ],
+        [
+          -8.653562,
+          40.641175
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "411775061#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 234,
+      "fluxo_cenario": 556,
+      "banda": [
+        348,
+        710
+      ],
+      "ruido": 60,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Sebastião",
+      "geometria": [
+        [
+          -8.648808,
+          40.634618
+        ],
+        [
+          -8.648857,
+          40.634662
+        ],
+        [
+          -8.64893,
+          40.634779
+        ],
+        [
+          -8.648965,
+          40.634825
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "411775061#1",
+      "cobertura": "sem_dados",
+      "fluxo_base": 234,
+      "fluxo_cenario": 576,
+      "banda": [
+        348,
+        711
+      ],
+      "ruido": 42,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Sebastião",
+      "geometria": [
+        [
+          -8.649042,
+          40.634929
+        ],
+        [
+          -8.649366,
+          40.635365
+        ],
+        [
+          -8.64945,
+          40.635476
+        ],
+        [
+          -8.649505,
+          40.635564
+        ],
+        [
+          -8.649724,
+          40.636056
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "411775061#3",
+      "cobertura": "sem_dados",
+      "fluxo_base": 282,
+      "fluxo_cenario": 704,
+      "banda": [
+        592,
+        772
+      ],
+      "ruido": 34,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Sebastião",
+      "geometria": [
+        [
+          -8.64976,
+          40.636137
+        ],
+        [
+          -8.649891,
+          40.636428
+        ]
       ]
     },
     {
@@ -928,6 +5327,53 @@
       "banda": [
         420,
         713
+      ],
+      "ruido": 66,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Sebastião",
+      "geometria": [
+        [
+          -8.649924,
+          40.636501
+        ],
+        [
+          -8.64994,
+          40.636536
+        ],
+        [
+          -8.650165,
+          40.636977
+        ],
+        [
+          -8.650377,
+          40.637329
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "411775061#6",
+      "cobertura": "sem_dados",
+      "fluxo_base": 275,
+      "fluxo_cenario": 601,
+      "banda": [
+        419,
+        714
+      ],
+      "ruido": 65,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Sebastião",
+      "geometria": [
+        [
+          -8.650413,
+          40.63739
+        ],
+        [
+          -8.650414,
+          40.637392
+        ]
       ]
     },
     {
@@ -939,6 +5385,65 @@
       "banda": [
         33,
         44
+      ],
+      "ruido": 6,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Ponte da Dobadoura",
+      "geometria": [
+        [
+          -8.656949,
+          40.640783
+        ],
+        [
+          -8.657048,
+          40.640823
+        ],
+        [
+          -8.657172,
+          40.640908
+        ],
+        [
+          -8.657203,
+          40.640938
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "42772213",
+      "cobertura": "sem_dados",
+      "fluxo_base": 210,
+      "fluxo_cenario": 312,
+      "banda": [
+        189,
+        343
+      ],
+      "ruido": 42,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "sem nome",
+      "geometria": [
+        [
+          -8.648882,
+          40.633349
+        ],
+        [
+          -8.648878,
+          40.633342
+        ],
+        [
+          -8.64886,
+          40.633321
+        ],
+        [
+          -8.648835,
+          40.633305
+        ],
+        [
+          -8.648824,
+          40.6333
+        ]
       ]
     },
     {
@@ -950,6 +5455,94 @@
       "banda": [
         353,
         481
+      ],
+      "ruido": 125,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.648507,
+          40.63247
+        ],
+        [
+          -8.648502,
+          40.632429
+        ],
+        [
+          -8.648496,
+          40.632385
+        ],
+        [
+          -8.648459,
+          40.632104
+        ],
+        [
+          -8.648452,
+          40.632056
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "42772834#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 468,
+      "fluxo_cenario": 696,
+      "banda": [
+        378,
+        943
+      ],
+      "ruido": 108,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida 5 de Outubro",
+      "geometria": [
+        [
+          -8.650221,
+          40.639135
+        ],
+        [
+          -8.6502,
+          40.639143
+        ],
+        [
+          -8.650098,
+          40.639212
+        ],
+        [
+          -8.649733,
+          40.639455
+        ],
+        [
+          -8.649645,
+          40.639504
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "42772834#4",
+      "cobertura": "sem_dados",
+      "fluxo_base": 372,
+      "fluxo_cenario": 320,
+      "banda": [
+        220,
+        369
+      ],
+      "ruido": 45,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida 5 de Outubro",
+      "geometria": [
+        [
+          -8.648668,
+          40.640175
+        ],
+        [
+          -8.648607,
+          40.640233
+        ]
       ]
     },
     {
@@ -961,6 +5554,60 @@
       "banda": [
         241,
         467
+      ],
+      "ruido": 48,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida da Universidade",
+      "geometria": [
+        [
+          -8.65574,
+          40.633098
+        ],
+        [
+          -8.655727,
+          40.633075
+        ],
+        [
+          -8.65481,
+          40.631548
+        ],
+        [
+          -8.654646,
+          40.631269
+        ],
+        [
+          -8.654598,
+          40.631187
+        ],
+        [
+          -8.654561,
+          40.631124
+        ],
+        [
+          -8.654527,
+          40.631066
+        ],
+        [
+          -8.6545,
+          40.63102
+        ],
+        [
+          -8.65448,
+          40.630986
+        ],
+        [
+          -8.65446,
+          40.630953
+        ],
+        [
+          -8.654382,
+          40.630821
+        ],
+        [
+          -8.654351,
+          40.630707
+        ]
       ]
     },
     {
@@ -972,6 +5619,48 @@
       "banda": [
         301,
         565
+      ],
+      "ruido": 57,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida da Universidade",
+      "geometria": [
+        [
+          -8.654126,
+          40.630362
+        ],
+        [
+          -8.654038,
+          40.630277
+        ],
+        [
+          -8.652701,
+          40.628023
+        ],
+        [
+          -8.652544,
+          40.627698
+        ],
+        [
+          -8.652373,
+          40.627174
+        ],
+        [
+          -8.652168,
+          40.626576
+        ],
+        [
+          -8.652079,
+          40.626331
+        ],
+        [
+          -8.651953,
+          40.625987
+        ],
+        [
+          -8.65181,
+          40.625756
+        ]
       ]
     },
     {
@@ -983,6 +5672,24 @@
       "banda": [
         207,
         280
+      ],
+      "ruido": 52,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.651545,
+          40.631498
+        ],
+        [
+          -8.651248,
+          40.631616
+        ],
+        [
+          -8.650879,
+          40.63176
+        ]
       ]
     },
     {
@@ -994,6 +5701,137 @@
       "banda": [
         110,
         154
+      ],
+      "ruido": 54,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.653915,
+          40.630605
+        ],
+        [
+          -8.653821,
+          40.630631
+        ],
+        [
+          -8.653432,
+          40.630757
+        ],
+        [
+          -8.653256,
+          40.63082
+        ],
+        [
+          -8.652637,
+          40.631063
+        ],
+        [
+          -8.652591,
+          40.631081
+        ],
+        [
+          -8.652534,
+          40.631105
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "493286528#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 170,
+      "fluxo_cenario": 110,
+      "banda": [
+        28,
+        275
+      ],
+      "ruido": 54,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida da Universidade",
+      "geometria": [
+        [
+          -8.655769,
+          40.633338
+        ],
+        [
+          -8.655877,
+          40.633549
+        ],
+        [
+          -8.655923,
+          40.633631
+        ],
+        [
+          -8.655962,
+          40.6337
+        ],
+        [
+          -8.655988,
+          40.633746
+        ],
+        [
+          -8.656018,
+          40.633798
+        ],
+        [
+          -8.656048,
+          40.633852
+        ],
+        [
+          -8.656069,
+          40.633889
+        ],
+        [
+          -8.656231,
+          40.634146
+        ],
+        [
+          -8.656263,
+          40.634254
+        ],
+        [
+          -8.656261,
+          40.63438
+        ],
+        [
+          -8.656228,
+          40.634467
+        ],
+        [
+          -8.656179,
+          40.634536
+        ],
+        [
+          -8.656098,
+          40.63462
+        ],
+        [
+          -8.656056,
+          40.634665
+        ],
+        [
+          -8.656011,
+          40.634706
+        ],
+        [
+          -8.65593,
+          40.634789
+        ],
+        [
+          -8.655795,
+          40.634926
+        ],
+        [
+          -8.655644,
+          40.635083
+        ],
+        [
+          -8.655617,
+          40.635109
+        ]
       ]
     },
     {
@@ -1005,6 +5843,36 @@
       "banda": [
         450,
         583
+      ],
+      "ruido": 74,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.650727,
+          40.63182
+        ],
+        [
+          -8.650664,
+          40.631846
+        ],
+        [
+          -8.650479,
+          40.631919
+        ],
+        [
+          -8.650015,
+          40.632101
+        ],
+        [
+          -8.649722,
+          40.632219
+        ],
+        [
+          -8.649613,
+          40.632263
+        ]
       ]
     },
     {
@@ -1016,6 +5884,28 @@
       "banda": [
         22,
         33
+      ],
+      "ruido": 4,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida Doutor Lourenço Peixinho",
+      "geometria": [
+        [
+          -8.651675,
+          40.641977
+        ],
+        [
+          -8.651805,
+          40.641948
+        ],
+        [
+          -8.651918,
+          40.641925
+        ],
+        [
+          -8.652062,
+          40.641899
+        ]
       ]
     },
     {
@@ -1027,6 +5917,48 @@
       "banda": [
         75,
         121
+      ],
+      "ruido": 14,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida de Artur Ravara",
+      "geometria": [
+        [
+          -8.654021,
+          40.63662
+        ],
+        [
+          -8.654211,
+          40.636483
+        ],
+        [
+          -8.654429,
+          40.63631
+        ],
+        [
+          -8.654444,
+          40.636295
+        ],
+        [
+          -8.654509,
+          40.636233
+        ],
+        [
+          -8.654684,
+          40.63607
+        ],
+        [
+          -8.654747,
+          40.636011
+        ],
+        [
+          -8.654779,
+          40.635984
+        ],
+        [
+          -8.6549,
+          40.635885
+        ]
       ]
     },
     {
@@ -1038,6 +5970,106 @@
       "banda": [
         129,
         384
+      ],
+      "ruido": 34,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida de Artur Ravara",
+      "geometria": [
+        [
+          -8.654808,
+          40.635815
+        ],
+        [
+          -8.654653,
+          40.635938
+        ],
+        [
+          -8.654404,
+          40.636168
+        ],
+        [
+          -8.654328,
+          40.636238
+        ],
+        [
+          -8.654111,
+          40.636416
+        ],
+        [
+          -8.653944,
+          40.636551
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "538058563",
+      "cobertura": "sem_dados",
+      "fluxo_base": 260,
+      "fluxo_cenario": 484,
+      "banda": [
+        111,
+        830
+      ],
+      "ruido": 180,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida Francisco Sá Carneiro",
+      "geometria": [
+        [
+          -8.643259,
+          40.634355
+        ],
+        [
+          -8.643478,
+          40.634223
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "538058567",
+      "cobertura": "sem_dados",
+      "fluxo_base": 152,
+      "fluxo_cenario": 4,
+      "banda": [
+        0,
+        7
+      ],
+      "ruido": 18,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.643783,
+          40.634327
+        ],
+        [
+          -8.644038,
+          40.634378
+        ],
+        [
+          -8.644625,
+          40.634494
+        ],
+        [
+          -8.64474,
+          40.634531
+        ],
+        [
+          -8.6449,
+          40.63462
+        ],
+        [
+          -8.645082,
+          40.634751
+        ],
+        [
+          -8.645324,
+          40.634959
+        ]
       ]
     },
     {
@@ -1049,6 +6081,28 @@
       "banda": [
         94,
         250
+      ],
+      "ruido": 25,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Doutor Mário Sacramento",
+      "geometria": [
+        [
+          -8.648514,
+          40.632769
+        ],
+        [
+          -8.648522,
+          40.632809
+        ],
+        [
+          -8.648527,
+          40.632843
+        ],
+        [
+          -8.648562,
+          40.633066
+        ]
       ]
     },
     {
@@ -1060,6 +6114,40 @@
       "banda": [
         526,
         826
+      ],
+      "ruido": 81,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida de Santa Joana",
+      "geometria": [
+        [
+          -8.652251,
+          40.637962
+        ],
+        [
+          -8.652497,
+          40.637762
+        ],
+        [
+          -8.652677,
+          40.63761
+        ],
+        [
+          -8.652717,
+          40.637574
+        ],
+        [
+          -8.652782,
+          40.637515
+        ],
+        [
+          -8.653118,
+          40.637209
+        ],
+        [
+          -8.653202,
+          40.637151
+        ]
       ]
     },
     {
@@ -1071,6 +6159,24 @@
       "banda": [
         242,
         302
+      ],
+      "ruido": 36,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida da Universidade",
+      "geometria": [
+        [
+          -8.653175,
+          40.629214
+        ],
+        [
+          -8.653787,
+          40.630203
+        ],
+        [
+          -8.653827,
+          40.630209
+        ]
       ]
     },
     {
@@ -1082,6 +6188,68 @@
       "banda": [
         86,
         132
+      ],
+      "ruido": 15,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida da Universidade",
+      "geometria": [
+        [
+          -8.65191,
+          40.62613
+        ],
+        [
+          -8.651996,
+          40.62635
+        ],
+        [
+          -8.652157,
+          40.626829
+        ],
+        [
+          -8.652451,
+          40.627716
+        ],
+        [
+          -8.652604,
+          40.628045
+        ],
+        [
+          -8.652731,
+          40.628246
+        ],
+        [
+          -8.652756,
+          40.628289
+        ],
+        [
+          -8.653704,
+          40.629877
+        ],
+        [
+          -8.653747,
+          40.62995
+        ],
+        [
+          -8.653789,
+          40.630018
+        ],
+        [
+          -8.653826,
+          40.630081
+        ],
+        [
+          -8.653855,
+          40.630129
+        ],
+        [
+          -8.653873,
+          40.63016
+        ],
+        [
+          -8.653879,
+          40.63017
+        ]
       ]
     },
     {
@@ -1093,6 +6261,107 @@
       "banda": [
         103,
         134
+      ],
+      "ruido": 16,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida da Universidade",
+      "geometria": [
+        [
+          -8.653919,
+          40.630237
+        ],
+        [
+          -8.653961,
+          40.630305
+        ],
+        [
+          -8.653994,
+          40.630413
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "541678017",
+      "cobertura": "sem_dados",
+      "fluxo_base": 34,
+      "fluxo_cenario": 128,
+      "banda": [
+        51,
+        213
+      ],
+      "ruido": 46,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Infante Dom Henrique",
+      "geometria": [
+        [
+          -8.649263,
+          40.636948
+        ],
+        [
+          -8.649185,
+          40.637019
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "541678027",
+      "cobertura": "sem_dados",
+      "fluxo_base": 94,
+      "fluxo_cenario": 0,
+      "banda": [
+        0,
+        0
+      ],
+      "ruido": 42,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de São Martinho",
+      "geometria": [
+        [
+          -8.64922,
+          40.637095
+        ],
+        [
+          -8.649554,
+          40.63724
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "541678034",
+      "cobertura": "sem_dados",
+      "fluxo_base": 250,
+      "fluxo_cenario": 576,
+      "banda": [
+        377,
+        714
+      ],
+      "ruido": 65,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Eça de Queiroz",
+      "geometria": [
+        [
+          -8.650459,
+          40.637473
+        ],
+        [
+          -8.650474,
+          40.637498
+        ],
+        [
+          -8.650574,
+          40.637632
+        ],
+        [
+          -8.650733,
+          40.637788
+        ]
       ]
     },
     {
@@ -1104,6 +6373,40 @@
       "banda": [
         80,
         289
+      ],
+      "ruido": 49,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua do Clube dos Galitos",
+      "geometria": [
+        [
+          -8.655546,
+          40.641047
+        ],
+        [
+          -8.655635,
+          40.641037
+        ],
+        [
+          -8.655681,
+          40.641033
+        ],
+        [
+          -8.655769,
+          40.64101
+        ],
+        [
+          -8.655845,
+          40.640982
+        ],
+        [
+          -8.656012,
+          40.640905
+        ],
+        [
+          -8.656271,
+          40.64078
+        ]
       ]
     },
     {
@@ -1115,6 +6418,24 @@
       "banda": [
         7,
         31
+      ],
+      "ruido": 18,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Ponte da Dobadoura",
+      "geometria": [
+        [
+          -8.656971,
+          40.640758
+        ],
+        [
+          -8.656904,
+          40.640717
+        ],
+        [
+          -8.656771,
+          40.64068
+        ]
       ]
     },
     {
@@ -1126,6 +6447,20 @@
       "banda": [
         79,
         138
+      ],
+      "ruido": 20,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua do Clube dos Galitos",
+      "geometria": [
+        [
+          -8.656468,
+          40.640663
+        ],
+        [
+          -8.656258,
+          40.640753
+        ]
       ]
     },
     {
@@ -1137,6 +6472,24 @@
       "banda": [
         118,
         344
+      ],
+      "ruido": 48,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Ponte da Dobadoura",
+      "geometria": [
+        [
+          -8.656402,
+          40.640733
+        ],
+        [
+          -8.65657,
+          40.640717
+        ],
+        [
+          -8.656656,
+          40.640719
+        ]
       ]
     },
     {
@@ -1148,6 +6501,28 @@
       "banda": [
         34,
         46
+      ],
+      "ruido": 6,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Ponte da Dobadoura",
+      "geometria": [
+        [
+          -8.65675,
+          40.640732
+        ],
+        [
+          -8.656792,
+          40.640742
+        ],
+        [
+          -8.656876,
+          40.640762
+        ],
+        [
+          -8.656945,
+          40.640782
+        ]
       ]
     },
     {
@@ -1159,6 +6534,24 @@
       "banda": [
         33,
         332
+      ],
+      "ruido": 23,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua do Alavário",
+      "geometria": [
+        [
+          -8.657302,
+          40.641041
+        ],
+        [
+          -8.657546,
+          40.641312
+        ],
+        [
+          -8.65772,
+          40.641512
+        ]
       ]
     },
     {
@@ -1170,6 +6563,24 @@
       "banda": [
         52,
         107
+      ],
+      "ruido": 12,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua da Liberdade",
+      "geometria": [
+        [
+          -8.656484,
+          40.640287
+        ],
+        [
+          -8.65663,
+          40.640472
+        ],
+        [
+          -8.656645,
+          40.640492
+        ]
       ]
     },
     {
@@ -1181,6 +6592,28 @@
       "banda": [
         60,
         254
+      ],
+      "ruido": 34,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Viana do Castelo",
+      "geometria": [
+        [
+          -8.653387,
+          40.641509
+        ],
+        [
+          -8.653499,
+          40.641497
+        ],
+        [
+          -8.653551,
+          40.641485
+        ],
+        [
+          -8.653554,
+          40.641484
+        ]
       ]
     },
     {
@@ -1192,6 +6625,128 @@
       "banda": [
         71,
         91
+      ],
+      "ruido": 11,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Parque dos Remadores Olímpicos",
+      "geometria": [
+        [
+          -8.658528,
+          40.643256
+        ],
+        [
+          -8.658484,
+          40.643271
+        ],
+        [
+          -8.658377,
+          40.643314
+        ],
+        [
+          -8.657999,
+          40.643536
+        ],
+        [
+          -8.657971,
+          40.643552
+        ],
+        [
+          -8.657948,
+          40.643566
+        ],
+        [
+          -8.657317,
+          40.643938
+        ],
+        [
+          -8.657293,
+          40.643952
+        ],
+        [
+          -8.657268,
+          40.643967
+        ],
+        [
+          -8.657121,
+          40.644054
+        ],
+        [
+          -8.656627,
+          40.644345
+        ],
+        [
+          -8.656612,
+          40.644354
+        ],
+        [
+          -8.656586,
+          40.644369
+        ],
+        [
+          -8.656107,
+          40.644652
+        ],
+        [
+          -8.655962,
+          40.644737
+        ],
+        [
+          -8.65593,
+          40.644756
+        ],
+        [
+          -8.655905,
+          40.644771
+        ],
+        [
+          -8.655279,
+          40.645139
+        ],
+        [
+          -8.655251,
+          40.645155
+        ],
+        [
+          -8.655225,
+          40.645171
+        ],
+        [
+          -8.6546,
+          40.645544
+        ],
+        [
+          -8.654575,
+          40.645558
+        ],
+        [
+          -8.654548,
+          40.645575
+        ],
+        [
+          -8.654254,
+          40.64575
+        ],
+        [
+          -8.654244,
+          40.645756
+        ],
+        [
+          -8.654107,
+          40.645838
+        ],
+        [
+          -8.65398,
+          40.645915
+        ],
+        [
+          -8.653029,
+          40.646464
+        ],
+        [
+          -8.652821,
+          40.646571
+        ]
       ]
     },
     {
@@ -1203,6 +6758,28 @@
       "banda": [
         175,
         232
+      ],
+      "ruido": 72,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "geometria": [
+        [
+          -8.651995,
+          40.631317
+        ],
+        [
+          -8.651866,
+          40.631369
+        ],
+        [
+          -8.651793,
+          40.631398
+        ],
+        [
+          -8.651689,
+          40.63144
+        ]
       ]
     },
     {
@@ -1214,6 +6791,61 @@
       "banda": [
         0,
         0
+      ],
+      "ruido": 35,
+      "acima_do_ruido": true,
+      "fechada": true,
+      "rua": "Avenida 25 de Abril",
+      "geometria": [
+        [
+          -8.646669,
+          40.63596
+        ],
+        [
+          -8.646641,
+          40.635937
+        ],
+        [
+          -8.646634,
+          40.635932
+        ],
+        [
+          -8.64543,
+          40.634983
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "55805248#1",
+      "cobertura": "sem_dados",
+      "fluxo_base": 271,
+      "fluxo_cenario": 322,
+      "banda": [
+        144,
+        411
+      ],
+      "ruido": 44,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Capitão Souza Pizarro",
+      "geometria": [
+        [
+          -8.654291,
+          40.638831
+        ],
+        [
+          -8.654277,
+          40.638805
+        ],
+        [
+          -8.654208,
+          40.638692
+        ],
+        [
+          -8.654153,
+          40.638602
+        ]
       ]
     },
     {
@@ -1225,6 +6857,36 @@
       "banda": [
         217,
         380
+      ],
+      "ruido": 37,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Capitão Souza Pizarro",
+      "geometria": [
+        [
+          -8.653864,
+          40.638128
+        ],
+        [
+          -8.653472,
+          40.637513
+        ],
+        [
+          -8.65344,
+          40.637432
+        ],
+        [
+          -8.653334,
+          40.637247
+        ],
+        [
+          -8.6533,
+          40.637189
+        ],
+        [
+          -8.653288,
+          40.637176
+        ]
       ]
     },
     {
@@ -1236,6 +6898,398 @@
       "banda": [
         118,
         521
+      ],
+      "ruido": 76,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida Araújo e Silva",
+      "geometria": [
+        [
+          -8.653118,
+          40.636972
+        ],
+        [
+          -8.653108,
+          40.63696
+        ],
+        [
+          -8.653081,
+          40.63693
+        ],
+        [
+          -8.652542,
+          40.636202
+        ],
+        [
+          -8.652484,
+          40.63615
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "55808454#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 292,
+      "fluxo_cenario": 347,
+      "banda": [
+        190,
+        400
+      ],
+      "ruido": 48,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Belém do Pará",
+      "geometria": [
+        [
+          -8.654972,
+          40.641065
+        ],
+        [
+          -8.654946,
+          40.641003
+        ],
+        [
+          -8.654884,
+          40.640886
+        ],
+        [
+          -8.654815,
+          40.640836
+        ],
+        [
+          -8.654726,
+          40.640811
+        ],
+        [
+          -8.654613,
+          40.640794
+        ],
+        [
+          -8.654494,
+          40.640785
+        ],
+        [
+          -8.654321,
+          40.640791
+        ],
+        [
+          -8.654224,
+          40.640762
+        ],
+        [
+          -8.654133,
+          40.640678
+        ],
+        [
+          -8.653932,
+          40.640329
+        ],
+        [
+          -8.653788,
+          40.64008
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "55814559#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 264,
+      "fluxo_cenario": 318,
+      "banda": [
+        144,
+        396
+      ],
+      "ruido": 48,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Professor Barbosa de Magalhães",
+      "geometria": [
+        [
+          -8.653409,
+          40.639179
+        ],
+        [
+          -8.653442,
+          40.639168
+        ],
+        [
+          -8.654241,
+          40.638903
+        ],
+        [
+          -8.654257,
+          40.638897
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "55814560#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 290,
+      "fluxo_cenario": 345,
+      "banda": [
+        181,
+        399
+      ],
+      "ruido": 48,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Gustavo Ferreira Pinto Bastos",
+      "geometria": [
+        [
+          -8.653788,
+          40.64008
+        ],
+        [
+          -8.65361,
+          40.639694
+        ],
+        [
+          -8.653549,
+          40.639569
+        ],
+        [
+          -8.653398,
+          40.639196
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "561021923#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 47,
+      "fluxo_cenario": 129,
+      "banda": [
+        41,
+        245
+      ],
+      "ruido": 28,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua 4ª Companhia Caçadores Especiais",
+      "geometria": [
+        [
+          -8.651565,
+          40.636597
+        ],
+        [
+          -8.651557,
+          40.636591
+        ],
+        [
+          -8.651138,
+          40.636275
+        ],
+        [
+          -8.650983,
+          40.636145
+        ],
+        [
+          -8.650639,
+          40.635847
+        ],
+        [
+          -8.650555,
+          40.635808
+        ],
+        [
+          -8.650442,
+          40.635822
+        ],
+        [
+          -8.649837,
+          40.636047
+        ],
+        [
+          -8.649772,
+          40.636071
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "694040971",
+      "cobertura": "sem_dados",
+      "fluxo_base": 361,
+      "fluxo_cenario": 174,
+      "banda": [
+        109,
+        225
+      ],
+      "ruido": 104,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Praça do Milenário",
+      "geometria": [
+        [
+          -8.650634,
+          40.639127
+        ],
+        [
+          -8.650636,
+          40.639085
+        ],
+        [
+          -8.650621,
+          40.639032
+        ],
+        [
+          -8.650592,
+          40.638991
+        ],
+        [
+          -8.650556,
+          40.638966
+        ],
+        [
+          -8.650519,
+          40.63896
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "694100497#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 540,
+      "fluxo_cenario": 704,
+      "banda": [
+        393,
+        944
+      ],
+      "ruido": 133,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Praça do Milenário",
+      "geometria": [
+        [
+          -8.650324,
+          40.63902
+        ],
+        [
+          -8.6503,
+          40.639044
+        ],
+        [
+          -8.650279,
+          40.639095
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "694100497#2",
+      "cobertura": "sem_dados",
+      "fluxo_base": 72,
+      "fluxo_cenario": 8,
+      "banda": [
+        0,
+        16
+      ],
+      "ruido": 24,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Praça do Milenário",
+      "geometria": [
+        [
+          -8.650263,
+          40.639157
+        ],
+        [
+          -8.650261,
+          40.639166
+        ],
+        [
+          -8.650293,
+          40.639217
+        ],
+        [
+          -8.650311,
+          40.639229
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "694100499#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 47,
+      "fluxo_cenario": 130,
+      "banda": [
+        41,
+        245
+      ],
+      "ruido": 29,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua de Castro Matoso",
+      "geometria": [
+        [
+          -8.652297,
+          40.636118
+        ],
+        [
+          -8.651661,
+          40.636598
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "694100500#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 154,
+      "fluxo_cenario": 210,
+      "banda": [
+        77,
+        313
+      ],
+      "ruido": 52,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida Araújo e Silva",
+      "geometria": [
+        [
+          -8.652336,
+          40.636034
+        ],
+        [
+          -8.652288,
+          40.636001
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "694100500#1",
+      "cobertura": "sem_dados",
+      "fluxo_base": 157,
+      "fluxo_cenario": 214,
+      "banda": [
+        82,
+        313
+      ],
+      "ruido": 52,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Avenida Araújo e Silva",
+      "geometria": [
+        [
+          -8.652158,
+          40.635905
+        ],
+        [
+          -8.651853,
+          40.635665
+        ],
+        [
+          -8.650177,
+          40.63437
+        ]
       ]
     },
     {
@@ -1247,6 +7301,49 @@
       "banda": [
         5,
         16
+      ],
+      "ruido": 3,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida da Universidade",
+      "geometria": [
+        [
+          -8.65428,
+          40.630967
+        ],
+        [
+          -8.654233,
+          40.631013
+        ],
+        [
+          -8.654591,
+          40.631575
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "785972280#1",
+      "cobertura": "sem_dados",
+      "fluxo_base": 816,
+      "fluxo_cenario": 691,
+      "banda": [
+        421,
+        859
+      ],
+      "ruido": 122,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "sem nome",
+      "geometria": [
+        [
+          -8.654206,
+          40.630414
+        ],
+        [
+          -8.654204,
+          40.630414
+        ]
       ]
     },
     {
@@ -1258,6 +7355,32 @@
       "banda": [
         263,
         568
+      ],
+      "ruido": 84,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Cais da Fonte Nova",
+      "geometria": [
+        [
+          -8.643366,
+          40.639692
+        ],
+        [
+          -8.643427,
+          40.639544
+        ],
+        [
+          -8.644089,
+          40.63796
+        ],
+        [
+          -8.644132,
+          40.637857
+        ],
+        [
+          -8.644205,
+          40.637688
+        ]
       ]
     },
     {
@@ -1269,6 +7392,24 @@
       "banda": [
         55,
         174
+      ],
+      "ruido": 15,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua de Santiago",
+      "geometria": [
+        [
+          -8.654453,
+          40.630358
+        ],
+        [
+          -8.654769,
+          40.630085
+        ],
+        [
+          -8.65483,
+          40.630045
+        ]
       ]
     },
     {
@@ -1280,6 +7421,69 @@
       "banda": [
         109,
         299
+      ],
+      "ruido": 34,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Conselheiro Luís Magalhães",
+      "geometria": [
+        [
+          -8.651898,
+          40.642268
+        ],
+        [
+          -8.651911,
+          40.64226
+        ],
+        [
+          -8.652028,
+          40.642195
+        ],
+        [
+          -8.652066,
+          40.642119
+        ],
+        [
+          -8.652077,
+          40.642056
+        ],
+        [
+          -8.652091,
+          40.641979
+        ],
+        [
+          -8.652107,
+          40.641945
+        ]
+      ]
+    },
+    {
+      "segmento": "",
+      "aresta_sumo": "910534361#0",
+      "cobertura": "sem_dados",
+      "fluxo_base": 290,
+      "fluxo_cenario": 420,
+      "banda": [
+        288,
+        497
+      ],
+      "ruido": 44,
+      "acima_do_ruido": true,
+      "fechada": false,
+      "rua": "Rua Manuel Júlio Braga Alves",
+      "geometria": [
+        [
+          -8.64376,
+          40.637033
+        ],
+        [
+          -8.643779,
+          40.63706
+        ],
+        [
+          -8.643865,
+          40.63718
+        ]
       ]
     },
     {
@@ -1291,6 +7495,28 @@
       "banda": [
         123,
         155
+      ],
+      "ruido": 19,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida Doutor Lourenço Peixinho",
+      "geometria": [
+        [
+          -8.650986,
+          40.642076
+        ],
+        [
+          -8.650447,
+          40.64218
+        ],
+        [
+          -8.650032,
+          40.642263
+        ],
+        [
+          -8.649864,
+          40.642297
+        ]
       ]
     },
     {
@@ -1302,6 +7528,20 @@
       "banda": [
         212,
         280
+      ],
+      "ruido": 33,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Avenida Doutor Lourenço Peixinho",
+      "geometria": [
+        [
+          -8.650352,
+          40.642278
+        ],
+        [
+          -8.651131,
+          40.642119
+        ]
       ]
     },
     {
@@ -1313,6 +7553,28 @@
       "banda": [
         26,
         38
+      ],
+      "ruido": 4,
+      "acima_do_ruido": false,
+      "fechada": false,
+      "rua": "Rua Santa Maria da Feira",
+      "geometria": [
+        [
+          -8.649535,
+          40.632234
+        ],
+        [
+          -8.64953,
+          40.632215
+        ],
+        [
+          -8.649508,
+          40.632078
+        ],
+        [
+          -8.649432,
+          40.631611
+        ]
       ]
     }
   ],
@@ -1332,6 +7594,6 @@
     "Sem tráfego de fundo nas arestas sem medição: o custo do desvio pode estar subestimado",
     "Um sentido único tende a aumentar velocidades: só é proposto com a acalmia do caso V",
     "Corridas com mais de 2% de teleportes, fora das contas: semente 1 ×1.25: 5.8%; semente 2 ×1.25: 3.4%; semente 3 ×0.8: 2.7%; semente 3 ×1.0: 2.9%; semente 3 ×1.25: 2.4%",
-    "Tempo de cálculo: 630 s, 9 pares de corridas"
+    "Tempo de cálculo: 2 s, 9 pares de corridas"
   ]
 }

@@ -112,5 +112,55 @@
     "% acima de 39 km/h por noite: [25.2, 32.8, 43.6, 27.4, 28.2, 16.0, 27.0] (desvio 8.4 pontos): uma semana não chega, por isso a linha de base é de 4 semanas",
     "Efeito mínimo detetável: entre correlação 0,8 e 0 com o troço de controlo (pressuposto)",
     "Medida-tipo compatível com autocarros e emergência: almofadas redutoras ou estreitamento; radar pedagógico primeiro"
-  ]
+  ],
+  "detalhe": {
+    "periodos": [
+      {
+        "periodo": "00–06h",
+        "n": 7080,
+        "pct_acima_30": 59.5,
+        "pct_acima_39": 28.5,
+        "v85_kmh": 45.0
+      },
+      {
+        "periodo": "06–10h",
+        "n": 32076,
+        "pct_acima_30": 38.5,
+        "pct_acima_39": 15.0,
+        "v85_kmh": 39.0
+      },
+      {
+        "periodo": "10–16h",
+        "n": 82493,
+        "pct_acima_30": 35.4,
+        "pct_acima_39": 11.3,
+        "v85_kmh": 37.0
+      },
+      {
+        "periodo": "16–20h",
+        "n": 66540,
+        "pct_acima_30": 29.0,
+        "pct_acima_39": 8.2,
+        "v85_kmh": 35.0
+      },
+      {
+        "periodo": "20–24h",
+        "n": 26866,
+        "pct_acima_30": 46.6,
+        "pct_acima_39": 15.3,
+        "v85_kmh": 39.0
+      }
+    ],
+    "noites_pct_acima_39": [
+      25.2,
+      32.8,
+      43.6,
+      27.4,
+      28.2,
+      16.0,
+      27.0
+    ],
+    "noites_media": 28.6,
+    "noites_desvio": 8.4
+  }
 }

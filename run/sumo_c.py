@@ -8,6 +8,7 @@ sem validação aprovada, o caso sai como `ilustrativo`.
 Uso:
     python -m run.sumo_c            # escreve results/caso_C.json (cerca de 10 min)
     python -m run.sumo_c --rapido   # só o nível de procura x1 (cerca de 4 min)
+    python -m run.sumo_c --reutilizar   # volta a montar o JSON com as corridas já feitas em model/runs/
 """
 from __future__ import annotations
 
@@ -35,7 +36,8 @@ SEMENTES = (1, 2, 3)
 NIVEIS = (0.8, 1.0, 1.25)                   # a âncora de nível da procura tem ±20%
 PISO_RUIDO = 0.12                           # CV entre dias úteis da contagem das 17h
 TELEPORTES_MAX = 0.02
-GEH_MINIMO_CALIBRACAO = 50                  # % de arestas de calibração com GEH < 5 (decisão da hora 12)
+DESVIO_MINIMO = 50                          # veíc/h para uma aresta sem medição entrar no mapa de desvios
+GEH_MINIMO_CALIBRACAO = 50                 # % de arestas de calibração com GEH < 5 (decisão da hora 12)
 RUA_C = "Avenida 25 de Abril"
 VALIDACAO = RAIZ / "results" / "validacao_C.json"
 
@@ -49,8 +51,14 @@ def gerar_procura(rede: Path, destino: Path, semente: int, veic_h: float) -> Non
     ])
 
 
-def simular(rede: Path, viagens: Path, pasta: Path, semente: int, escala: float = 1.0) -> dict:
-    """Uma corrida: reencaminhamento por dispositivo, contagens por aresta depois do aquecimento."""
+def simular(rede: Path, viagens: Path, pasta: Path, semente: int, escala: float = 1.0,
+            reutilizar: bool = False) -> dict:
+    """Uma corrida: reencaminhamento por dispositivo, contagens por aresta depois do aquecimento.
+
+    reutilizar: se a pasta já tiver as saídas de uma corrida anterior, lê-as em vez de simular.
+    """
+    if reutilizar and (pasta / "arestas.xml").exists() and (pasta / "estatisticas.xml").exists():
+        return ler_corrida(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "saidas.add.xml").write_text(
         f'<additional><edgeData id="ponta" file="arestas.xml" begin="{AQUECIMENTO_S}" end="{FIM_S}" '
@@ -63,6 +71,10 @@ def simular(rede: Path, viagens: Path, pasta: Path, semente: int, escala: float 
         "--statistic-output", pasta / "estatisticas.xml", "--duration-log.statistics",
         "--no-step-log", "--no-warnings",
     ])
+    return ler_corrida(pasta)
+
+
+def ler_corrida(pasta: Path) -> dict:
     horas = (FIM_S - AQUECIMENTO_S) / 3600
     fluxos = {e.get("id"): (float(e.get("entered")) + float(e.get("departed"))) / horas
               for e in ET.parse(pasta / "arestas.xml").iter("edge")}
@@ -149,7 +161,7 @@ def estado_da_validacao() -> tuple[str, str]:
 
 
 # ------------------------------------------------------------------ o caso
-def caso_c(cenario: dict | None = None, sementes=SEMENTES, niveis=NIVEIS) -> dict:
+def caso_c(cenario: dict | None = None, sementes=SEMENTES, niveis=NIVEIS, reutilizar: bool = False) -> dict:
     cenario = cenario or cenario_por_omissao()
     t0 = time.time()
     rede_base = sumolib.net.readNet(str(REDE_BASE))
@@ -162,14 +174,19 @@ def caso_c(cenario: dict | None = None, sementes=SEMENTES, niveis=NIVEIS) -> dic
 
     corridas, viagens_h, reanc = [], [], []
     for s in sementes:                       # cada semente regenera a procura
-        viagens, resumo = build_demand.calibrar(CORRIDAS / "procura", s, medidos)
+        viagens = CORRIDAS / "procura" / f"calibrada_s{s}.trips.xml"
+        if reutilizar and viagens.exists():
+            n_viagens = sum(1 for _ in ET.parse(viagens).getroot().iter("trip"))
+        else:
+            viagens, resumo = build_demand.calibrar(CORRIDAS / "procura", s, medidos)
+            n_viagens = resumo["viagens"]
         viagens_cen = pasta / f"s{s}.cenario.trips.xml"
         reanc.append(reancorar(viagens, viagens_cen, fechadas, rede_base))
-        viagens_h.append(resumo["viagens"] * 3600 / FIM_S)
+        viagens_h.append(n_viagens * 3600 / FIM_S)
         for nivel in niveis:
             corridas.append({"semente": s, "nivel": nivel,
-                             "base": simular(REDE_BASE, viagens, pasta / f"s{s}_n{nivel}_base", s, nivel),
-                             "cen": simular(rede_cen, viagens_cen, pasta / f"s{s}_n{nivel}_cen", s, nivel)})
+                             "base": simular(REDE_BASE, viagens, pasta / f"s{s}_n{nivel}_base", s, nivel, reutilizar),
+                             "cen": simular(rede_cen, viagens_cen, pasta / f"s{s}_n{nivel}_cen", s, nivel, reutilizar)})
 
     # Corrida com mais de 2% de teleportes é inválida: sai das contas.
     todas_as_corridas = corridas
@@ -224,9 +241,20 @@ def caso_c(cenario: dict | None = None, sementes=SEMENTES, niveis=NIVEIS) -> dic
         kpis.append(kpi(f"fluxo: {rua}", "veíc/h", round(fb(e)), round(fc(e)), n, medida_na_avenida,
                         "calibrado" if e in medidos else "simulado", banda=banda(e), ruido=round(ruido(e))))
 
-    arestas = [{"segmento": v["segmento"], "aresta_sumo": e, "cobertura": "calibrado",
-                "fluxo_base": round(fb(e)), "fluxo_cenario": round(fc(e)), "banda": banda(e)}
-               for e, v in sorted(medidos.items())]
+    # Arestas para o mapa: as medidas (calibradas), as fechadas, e as sem medição onde o desvio é claro.
+    def geometria(e: str) -> list:
+        return [[round(v, 6) for v in rede_base.convertXY2LonLat(x, y)] for x, y in rede_base.getEdge(e).getShape()]
+
+    def aresta(e: str) -> dict:
+        return {"segmento": medidos[e]["segmento"] if e in medidos else "", "aresta_sumo": e,
+                "cobertura": "calibrado" if e in medidos else "sem_dados",
+                "fluxo_base": round(fb(e)), "fluxo_cenario": round(fc(e)), "banda": banda(e),
+                "ruido": round(ruido(e)), "acima_do_ruido": abs(fc(e) - fb(e)) > ruido(e),
+                "fechada": e in fechadas, "rua": rede_base.getEdge(e).getName() or "sem nome", "geometria": geometria(e)}
+
+    desviadas = {e for e in vistas if not e.startswith(":") and rede_base.hasEdge(e) and e not in medidos
+                 and abs(fc(e) - fb(e)) >= DESVIO_MINIMO and abs(fc(e) - fb(e)) > ruido(e)}
+    arestas = [aresta(e) for e in sorted({e for e in medidos if rede_base.hasEdge(e)} | fechadas | desviadas)]
 
     alt = next(a for a in cenario["alteracoes"] if a["tipo"] == "sentido_unico")
     fechado = 1 - alt["sentido_corredor_mantido"]
@@ -265,7 +293,7 @@ def caso_c(cenario: dict | None = None, sementes=SEMENTES, niveis=NIVEIS) -> dic
 
 
 def main() -> None:
-    r = caso_c(niveis=(1.0,) if "--rapido" in sys.argv else NIVEIS)
+    r = caso_c(niveis=(1.0,) if "--rapido" in sys.argv else NIVEIS, reutilizar="--reutilizar" in sys.argv)
     (RAIZ / "results" / "caso_C.json").write_text(json.dumps(r, indent=2, ensure_ascii=False), encoding="utf-8")
     print(r["estado"], r["validacao"])
     for k in r["kpis"]:

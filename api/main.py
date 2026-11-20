@@ -154,6 +154,14 @@ def caso_por_omissao(caso: str, fator: float) -> dict:
     return ler(RESULTADOS / nome)
 
 
+@app.get("/cases/{caso}")
+def resultado_do_caso(caso: str, fator: float = Query(0.5, gt=0, le=1)) -> dict:
+    """JSON de resultados do cenário por omissão de cada caso (P, V, E ou C)."""
+    if caso not in ("P", "V", "E", "C"):
+        raise HTTPException(404, "casos: P, V, E, C")
+    return caso_por_omissao(caso, fator)
+
+
 @app.get("/sheet/{ident}", response_class=HTMLResponse)
 def sheet(request: Request, ident: str, caso: str | None = None,
           fator: float = Query(0.5, gt=0, le=1)) -> HTMLResponse:

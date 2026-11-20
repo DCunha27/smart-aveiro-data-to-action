@@ -3,6 +3,8 @@ import Ranking from "./Ranking.jsx";
 import Mapa from "./Mapa.jsx";
 import CasoP from "./CasoP.jsx";
 import Monitor from "./Monitor.jsx";
+import CasoV from "./CasoV.jsx";
+import CasoC from "./CasoC.jsx";
 import { obter } from "./util.js";
 
 const LISTAS = [
@@ -18,8 +20,9 @@ export default function App() {
   const [foco, setFoco] = useState(null);
 
   useEffect(() => {
-    Promise.all([obter("/diagnosis"), obter("/network"), obter("/cases/P/grid"), obter("/pilot/provas")])
-      .then(([diagnostico, rede, grelha, provas]) => setDados({ diagnostico, rede, grelha, provas }))
+    Promise.all([obter("/diagnosis"), obter("/network"), obter("/cases/P/grid"), obter("/pilot/provas"),
+      obter("/cases/V"), obter("/cases/C").catch(() => null)])   // o caso C pode ainda não estar calculado
+      .then(([diagnostico, rede, grelha, provas, casoV, casoC]) => setDados({ diagnostico, rede, grelha, provas, casoV, casoC }))
       .catch((e) => setErro(String(e)));
   }, []);
 
@@ -82,10 +85,22 @@ export default function App() {
         <Monitor provas={dados.provas} />
       </section>
 
+      <section>
+        <h2>4. Velocidade — de madrugada, seis em cada dez passagens na Av. 25 de Abril são acima do limite</h2>
+        <CasoV caso={dados.casoV} />
+      </section>
+
+      <section>
+        <h2>5. Remate — e se a Av. 25 de Abril fosse de sentido único, com ciclovia?</h2>
+        {dados.casoC ? <CasoC caso={dados.casoC} rede={dados.rede} />
+          : <p className="nota">Caso C por calcular: <code>python -m run.sumo_c</code>.</p>}
+      </section>
+
       <footer>
         <p><b>Fichas de decisão:</b> <a href="/sheet/P" target="_blank">espera pedonal</a> ·{" "}
           <a href="/sheet/V" target="_blank">velocidade na Av. 25 de Abril</a> ·{" "}
-          <a href="/sheet/E" target="_blank">estacionamento</a></p>
+          <a href="/sheet/E" target="_blank">estacionamento</a> ·{" "}
+          <a href="/sheet/C" target="_blank">sentido único</a></p>
         <p className="nota"><b>Etiquetas:</b>{" "}
           {Object.entries(dados.diagnostico.glossario).map(([k, v]) => `${k} = ${v}`).join("; ")}.
           Dados do ATCLL de 3 a 10 de novembro de 2026. É um modelo de um corredor, não um gémeo digital da cidade.</p>

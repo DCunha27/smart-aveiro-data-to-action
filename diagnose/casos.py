@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import math
 
-from ingest.common import RAIZ, V39
+from ingest.common import RAIZ, V30, V39
 
 from .ranking import CRUZAMENTOS, ESPERA_LONGA_S, ESPERA_MUITO_LONGA_S, abrir, esperas, linhas, ocupacao, ranking_parques, velocidade
 
@@ -169,6 +169,20 @@ def noites(c, rua: str = RUA_V) -> dict:
               group by 1 having count(*) > 300)""")[0]
 
 
+def periodos(c, rua: str = RUA_V) -> list[dict]:
+    """Velocidade por período do dia, fonte única, nos troços de limite 30."""
+    return linhas(c, f"""
+        select case when hour(x.ts) < 6 then '00–06h' when hour(x.ts) < 10 then '06–10h' when hour(x.ts) < 16 then '10–16h'
+                    when hour(x.ts) < 20 then '16–20h' else '20–24h' end periodo,
+               count(*) n, round(100.0 * avg((x.velocidade > {V30})::int), 1) pct_acima_30,
+               round(100.0 * avg((x.velocidade > {V39})::int), 1) pct_acima_39,
+               round(quantile_cont(x.velocidade, 0.85) * 3.6) v85_kmh
+        from crossings x join ref_segments r using (segmento)
+        join (select distinct segmento, sensor from segment_source) s on s.segmento = x.segmento and s.sensor = x.sensor
+        where r.nome = '{rua}' and r.vmax_ms between 8.3 and 8.4 and x.velocidade is not null
+        group by 1 order by 1""")
+
+
 def caso_v(cenario: dict | None = None) -> dict:
     c = abrir()
     v = velocidade(c, f"r.nome = '{RUA_V}'")[0]
@@ -209,7 +223,9 @@ def caso_v(cenario: dict | None = None) -> dict:
         "reversao": "medida física reversível: retirar se o operador de transportes ou os bombeiros reportarem impedimento",
         "via_de_aprovacao": "deliberacao",
     }
-    return resultado("V", kpis, piloto, avisos, cenario)
+    return resultado("V", kpis, piloto, avisos, cenario) | {
+        "detalhe": {"periodos": periodos(c), "noites_pct_acima_39": nt["por_noite"],
+                    "noites_media": nt["media"], "noites_desvio": nt["dp"]}}
 
 
 # ------------------------------------------------------------------ caso E

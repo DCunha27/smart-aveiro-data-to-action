@@ -4,6 +4,7 @@
   --page: #f9f9f7; --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #898781;
   --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11, 11, 11, 0.10);
   --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a;
+  --sobe: #e34948;   /* par divergente azul ↔ vermelho do mapa de desvios */
   --aviso-tinta: #7a5200; --aviso-fundo: #fdf3d8;
 }
 @media (prefers-color-scheme: dark) {
@@ -11,7 +12,7 @@
     color-scheme: dark;
     --page: #0d0d0d; --surface-1: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781;
     --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
-    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --sobe: #e66767;
     --aviso-tinta: #fab219; --aviso-fundo: #2c2613;
   }
 }
@@ -116,6 +117,19 @@ a { color: var(--series-1); }
 .regua .limiar { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text-primary); }
 .veredicto { font-size: 17px; font-weight: 600; color: var(--text-secondary); }
 .veredicto.mexeu { color: var(--text-primary); }
+
+/* Casos V e C */
+.grelha-graficos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 960px) { .grelha-graficos { grid-template-columns: 1fr; } }
+.mosaicos.dois { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 12px; }
+.legenda .linha.tracejada { width: 18px; height: 0; border-top: 2px dashed var(--text-primary); background: none; }
+.mapa.fixo { position: static; }
+.estado { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface-1); }
+.estado.aviso { background: var(--aviso-fundo); border-color: transparent; }
+.estado.aviso b { color: var(--aviso-tinta); }
+.ranking tbody tr.sem-clique { cursor: default; }
+.ranking tbody tr.sem-clique:hover { background: none; }
+code { font-size: 12.5px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
 
 footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--axis); }
 footer p { margin: 0 0 6px; }
