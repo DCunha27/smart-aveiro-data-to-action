@@ -60,8 +60,8 @@ function Cartao({ p, info, sinal, ordem }) {
 }
 
 /** Três provas do monitor de piloto. Cada uma só mostra o veredicto depois de se carregar no botão. */
-export default function Prova({ provas }) {
-  const [sinal, setSinal] = useState(0);
+export default function Prova({ provas, auto }) {
+  const [sinal, setSinal] = useState(auto ? 1 : 0);
   return (
     <div>
       <div className="linha-acoes">

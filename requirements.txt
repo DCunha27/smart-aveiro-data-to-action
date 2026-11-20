@@ -18,3 +18,6 @@ pyproj
 pyyaml
 numpy
 scipy
+python-pptx
+websocket-client
+Pillow

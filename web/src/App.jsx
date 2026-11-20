@@ -22,7 +22,11 @@ const CENAS = [
 export default function App() {
   const [dados, setDados] = useState(null);
   const [erro, setErro] = useState(null);
-  const [cena, setCena] = useState(0);
+  // O endereço guarda a cena (#cena=2), para se poder recarregar ou abrir diretamente numa cena.
+  // "&auto" mostra a cena já com a ação feita (provas corridas, sentido único ligado).
+  const inicio = new URLSearchParams(window.location.hash.slice(1));
+  const [cena, setCena] = useState(Math.min(CENAS.length - 1, Math.max(0, Number(inicio.get("cena")) || 0)));
+  const auto = inicio.has("auto");
   const [tema, setTema] = useState("escuro");
   const [ficha, setFicha] = useState(null);       // {titulo, url} da ficha aberta no painel lateral
 
@@ -35,6 +39,7 @@ export default function App() {
   }, []);
 
   useEffect(() => { document.body.dataset.tema = tema; }, [tema]);
+  useEffect(() => { window.history.replaceState(null, "", `#cena=${cena}${auto ? "&auto" : ""}`); }, [cena]);
 
   // Setas do teclado mudam de cena (menos dentro de um cursor, que usa as setas).
   useEffect(() => {
@@ -87,10 +92,10 @@ export default function App() {
           grelha={dados.grelha} casoV={dados.casoV} casoC={dados.casoC} {...comum} />}
         {atual.chave === "diagnostico" && <Diagnostico diagnostico={dados.diagnostico} rede={dados.rede} {...comum} />}
         {atual.chave === "remedio" && <Remedio grelha={dados.grelha} {...comum} />}
-        {atual.chave === "prova" && <Prova provas={dados.provas} {...comum} />}
+        {atual.chave === "prova" && <Prova provas={dados.provas} auto={auto} {...comum} />}
         {atual.chave === "velocidade" && <Velocidade caso={dados.casoV} {...comum} />}
         {atual.chave === "remate" && (dados.casoC
-          ? <Remate caso={dados.casoC} rede={dados.rede} {...comum} />
+          ? <Remate caso={dados.casoC} rede={dados.rede} auto={auto} {...comum} />
           : <p className="aguarda">Caso C por calcular: <code>python -m run.sumo_c</code>.</p>)}
       </main>
 

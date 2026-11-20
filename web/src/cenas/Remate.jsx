@@ -85,8 +85,8 @@ function MapaFluxos({ rede, arestas, modo }) {
 }
 
 /** Caso C: um interruptor entre hoje e o sentido único. A etiqueta de validação fica sempre à vista. */
-export default function Remate({ caso, rede, abrirFicha }) {
-  const [modo, setModo] = useState("base");
+export default function Remate({ caso, rede, abrirFicha, auto }) {
+  const [modo, setModo] = useState(auto ? "cenario" : "base");
   const cen = modo === "cenario";
   const k = Object.fromEntries(caso.kpis.map((x) => [x.nome, x]));
   const ruas = caso.kpis.filter((x) => x.nome.startsWith("fluxo: "));

@@ -20,3 +20,4 @@ results/*.xml
 model/osm/
 model/runs/
 results/cenarios_teste/
+apresentacao/img/_recorte_*.png
