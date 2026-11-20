@@ -5,7 +5,23 @@
   "erro": null,
   "versao_modelo": "n/a",
   "validacao": "n/a",
-  "cenario": null,
+  "cenario": {
+    "nome": "Tempo de resposta ao botão de peões ×0.33",
+    "janela": {
+      "tipo_dia": "util",
+      "hora": 17
+    },
+    "alteracoes": [
+      {
+        "tipo": "vermelho_pedonal",
+        "fator": 0.33,
+        "passadeiras": [
+          "0011",
+          "0012"
+        ]
+      }
+    ]
+  },
   "kpis": [
     {
       "nome": "peoes_dia_espera_maior_30s",

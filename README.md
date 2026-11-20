@@ -35,7 +35,9 @@ No Windows: `python -m venv .venv` e `.venv\Scripts\pip install duckdb pytz pyar
 Precisa de Node.js. Em `web/`: `npm install` e `npm run build`; a API passa a servir a interface em `http://localhost:8000/app/`.
 Para desenvolver com recarga automática: API a correr em `:8000` e `npm run dev` em `web/`.
 Tem o ranking com mapa (sem mosaicos externos: funciona sem internet), o momento interativo do caso P e o monitor de piloto.
-Sem Parquet, a API serve os JSON de `results/` (modo replay), gerados por `diagnose.ranking`, `diagnose.casos` e `diagnose.piloto`.
+Tem o diagnóstico com mapa, o momento interativo do caso P, o monitor de piloto, a velocidade (caso V) e o mapa de desvios do caso C.
+
+**Modo replay (plano B da demo):** `python -m uvicorn api.replay:app --port 8001` serve só os JSON de `results/`, sem Parquet nem SUMO; o mesmo acontece sozinho numa máquina sem os dados. Os JSON são gerados por `diagnose.ranking`, `diagnose.casos`, `diagnose.piloto` e `run.sumo_c`, e estão versionados. Em replay não funcionam o monitor com períodos à escolha (`/pilot/{caso}`) nem cenários novos; `tests/test_replay.py` cobre o resto.
 
 ## Caso C (SUMO)
 `pip install eclipse-sumo sumolib traci pyproj numpy scipy`. O caso só sai como `passou` se a validação rotativa for aprovada; senão sai como `ilustrativo`.

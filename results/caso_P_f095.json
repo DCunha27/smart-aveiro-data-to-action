@@ -1,0 +1,109 @@
+{
+  "caso": "P",
+  "metodo": "dados",
+  "estado": "ok",
+  "erro": null,
+  "versao_modelo": "n/a",
+  "validacao": "n/a",
+  "cenario": {
+    "nome": "Tempo de resposta ao botão de peões ×0.95",
+    "janela": {
+      "tipo_dia": "util",
+      "hora": 17
+    },
+    "alteracoes": [
+      {
+        "tipo": "vermelho_pedonal",
+        "fator": 0.95,
+        "passadeiras": [
+          "0011",
+          "0012"
+        ]
+      }
+    ]
+  },
+  "kpis": [
+    {
+      "nome": "peoes_dia_espera_maior_30s",
+      "unidade": "peoes/dia",
+      "base": 137,
+      "cenario": 130,
+      "banda": [
+        130,
+        222
+      ],
+      "ruido": null,
+      "n": 8109,
+      "acima_do_ruido": true,
+      "fonte": "camara",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pct_esperas_maior_45s",
+      "unidade": "%",
+      "base": 7.0,
+      "cenario": 6.4,
+      "banda": null,
+      "ruido": 0.9,
+      "n": 8109,
+      "acima_do_ruido": false,
+      "fonte": "camara",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "horas_espera_semana",
+      "unidade": "h/semana",
+      "base": 23.2,
+      "cenario": 22.1,
+      "banda": null,
+      "ruido": null,
+      "n": 8109,
+      "acima_do_ruido": true,
+      "fonte": "camara",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "atraso_medio_automovel",
+      "unidade": "s/veículo",
+      "base": 2.8,
+      "cenario": 2.9,
+      "banda": [
+        2.8,
+        3.2
+      ],
+      "ruido": null,
+      "n": 404,
+      "acima_do_ruido": true,
+      "fonte": "camara",
+      "proveniencia": "pressuposto"
+    }
+  ],
+  "arestas": [],
+  "afetados": {
+    "autocarros_veic_h": null,
+    "pesados_veic_h": null,
+    "saidas_da_caixa": []
+  },
+  "piloto": {
+    "indicador": "pct_esperas_maior_45s",
+    "valor_hoje": 7.0,
+    "alvo": 6.4,
+    "efeito_minimo_detetavel": [
+      0.9,
+      0.9
+    ],
+    "controlo": [],
+    "duracao_semanas": 4,
+    "reversao": "velocidade média de aproximação 17-18h abaixo de 14.5 km/h (hoje 15.9 ± 0.7) em duas semanas seguidas, sem queda de fluxo (hoje 404 ± 50 veíc/h)",
+    "via_de_aprovacao": "gestao"
+  },
+  "avisos": [
+    "Cenário: a espera de quem hoje espera mais de 5 s escala por 0.95, o fator aplicado ao tempo máximo de resposta ao botão de peões",
+    "Banda do primeiro KPI: 130 se os peões sem espera medida não esperam; até 222 se esperam como os medidos (nulos: 41.5%)",
+    "Modelo de mistura: 0011: 36.2% esperam, média 33.7 s, p95 90 s; 0012: 28.7% esperam, média 24.7 s, p95 69 s",
+    "Confirmado no local: semáforos em todos os vértices do cruzamento e botão de peões. Os tempos do semáforo não foram cronometrados: usam-se valores estimados a partir das esperas medidas",
+    "Verde pedonal face ao DL 163/2006 (largura ÷ 0,4 m/s): precisa da largura medida no local",
+    "Custo automóvel: Webster uniforme com 404 veíc/h medidos nas aproximações (17-18h, dias úteis), todos numa via, e 1800 veíc/h de saturação (pressuposto); modo sem campo: vermelho pedonal = 2 × espera média dos que esperam na 0011 (67 s); fase pedonal = p90 do tempo de travessia (20 s)",
+    "Grau de saturação: 0.29 hoje, 0.29 no cenário"
+  ]
+}

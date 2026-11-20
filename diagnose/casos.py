@@ -270,6 +270,16 @@ def correr(cenario: dict) -> list[dict]:
 FATORES_GRELHA = [round(1 - i * 0.05, 2) for i in range(15)]     # 1,00 … 0,30
 
 
+def cenario_p(fator: float) -> dict:
+    """JSON de cenário do caso P por omissão, para um dado fator."""
+    return {"nome": f"Tempo de resposta ao botão de peões ×{fator}", "janela": {"tipo_dia": "util", "hora": HORA_PONTA},
+            "alteracoes": [{"tipo": "vermelho_pedonal", "fator": fator, "passadeiras": list(CRUZAMENTOS[CRUZAMENTO_P])}]}
+
+
+def ficheiro_p(fator: float) -> str:
+    return f"caso_P_f{round(fator * 100):03d}.json"
+
+
 def grelha_p() -> list[dict]:
     """Caso P para uma grelha de fatores: alimenta o momento interativo sem esperar pelo servidor."""
     saida = []
@@ -290,13 +300,15 @@ def main() -> None:
     fix.mkdir(exist_ok=True)
     grava = lambda pasta, nome, d: (pasta / nome).write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
     grava(res, "caso_P_grelha.json", grelha_p())
-    for f in (0.75, 0.5, 0.33):
-        d = caso_p(f)
-        grava(res, f"caso_P_f{int(f * 100):03d}.json", d)
+    for f in FATORES_GRELHA + [0.33]:          # um ficheiro por posição do cursor: a ficha abre em modo replay
+        d = caso_p(f, cenario=cenario_p(f))
+        grava(res, ficheiro_p(f), d)
         k = d["kpis"]
+        if f not in (0.75, 0.5, 0.33):
+            continue
         print(f"P f={f}: {k[0]['base']} -> {k[0]['cenario']} peões/dia > 30 s; {k[1]['base']}% -> {k[1]['cenario']}% > 45 s; "
               f"{k[2]['base']} -> {k[2]['cenario']} h/semana; carros {k[3]['base']} -> {k[3]['cenario']} s/veíc {k[3]['banda']}")
-    grava(fix, "resultados_P.json", caso_p(0.5))
+    grava(fix, "resultados_P.json", caso_p(0.5, cenario=cenario_p(0.5)))
     for nome, d in (("V", caso_v()), ("E", caso_e())):
         grava(res, f"caso_{nome}.json", d)
         grava(fix, f"resultados_{nome}.json", d)

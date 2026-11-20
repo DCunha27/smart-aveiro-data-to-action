@@ -8,6 +8,7 @@ from __future__ import annotations
 import functools
 import hashlib
 import json
+import os
 import re
 import threading
 from pathlib import Path
@@ -38,7 +39,8 @@ fecho = threading.Lock()
 
 
 def ao_vivo() -> bool:
-    return (PARQUET / "crossings.parquet").exists()
+    """Falso em modo replay: sem Parquet, ou com AKATON_REPLAY=1 (ver api/replay.py)."""
+    return os.environ.get("AKATON_REPLAY") != "1" and (PARQUET / "crossings.parquet").exists()
 
 
 def ler(caminho: Path) -> dict:
@@ -123,11 +125,11 @@ def scenarios(cenario: dict) -> dict:
     ident = hashlib.sha1((json.dumps(cenario, sort_keys=True) + VERSAO).encode()).hexdigest()[:12]
     with fecho:
         em_cache = ident in tarefas or (CACHE / f"{ident}.json").exists()
+        if not em_cache and not ao_vivo():       # antes de registar: senão ficava "a_correr" para sempre
+            raise HTTPException(503, "modo replay: só cenários já calculados")
         if not em_cache:
             tarefas[ident] = {"id": ident, "estado": "a_correr", "erro": None, "cenario": cenario, "resultados": []}
     if not em_cache:
-        if not ao_vivo():
-            raise HTTPException(503, "modo replay: só cenários já calculados")
         threading.Thread(target=executar, args=(ident, cenario), daemon=True).start()
     return {"id": ident, "estado": obter(ident)["estado"]}
 
@@ -144,11 +146,9 @@ def caso_por_omissao(caso: str, fator: float) -> dict:
             raise HTTPException(404, "caso C por calcular: `python -m run.sumo_c`")
         return ler(RESULTADOS / "caso_C.json")
     if ao_vivo():
-        cen = {"nome": f"Vermelho pedonal ×{fator}", "janela": {"tipo_dia": "util", "hora": casos.HORA_PONTA},
-               "alteracoes": [{"tipo": "vermelho_pedonal", "fator": fator,
-                               "passadeiras": list(casos.CRUZAMENTOS[casos.CRUZAMENTO_P])}]}
-        return {"P": lambda: casos.caso_p(fator, cenario=cen), "V": casos.caso_v, "E": casos.caso_e}[caso]()
-    nome = f"caso_P_f{round(fator * 100):03d}.json" if caso == "P" else f"caso_{caso}.json"
+        return {"P": lambda: casos.caso_p(fator, cenario=casos.cenario_p(fator)),
+                "V": casos.caso_v, "E": casos.caso_e}[caso]()
+    nome = casos.ficheiro_p(fator) if caso == "P" else f"caso_{caso}.json"
     if not (RESULTADOS / nome).exists():
         raise HTTPException(404, "modo replay: resultado não pré-calculado")
     return ler(RESULTADOS / nome)
