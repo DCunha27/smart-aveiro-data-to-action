@@ -1,4 +1,4 @@
-"""Casos P, V, E e monitor de piloto contra os factos medidos e os esquemas JSON."""
+﻿"""Casos P, V, E e monitor de piloto contra os factos medidos e os esquemas JSON."""
 import json
 import sys
 from pathlib import Path
@@ -44,7 +44,7 @@ def test_caso_p_banda_e_piloto():
     assert kpis(r)["peoes_dia_espera_maior_30s"]["banda"] == [44, 75]
     assert r["piloto"]["valor_hoje"] == 7.0 and r["piloto"]["alvo"] == 0.9
     assert 0.8 <= r["piloto"]["efeito_minimo_detetavel"][0] <= 1.1        # "cerca de 1 ponto"
-    assert "14.5 km/h" in r["piloto"]["reversao"]
+    assert "14,5 km/h" in r["piloto"]["reversao"]
 
 
 def test_modelo_de_mistura():

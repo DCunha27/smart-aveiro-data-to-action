@@ -53,6 +53,9 @@ O cenário é um patch sobre o plain-XML (as arestas fechadas ficam para bicicle
 Estado: a validação rotativa não passa (ver `results/validacao_C.json`), por isso o caso C está `ilustrativo`.
 Falta: tráfego de fundo, regra de conservação na escolha das contagens, planos de semáforo reais e a janela das 8–9h.
 
+## Catálogo de alterações (M4)
+`scenarios/catalogo.yaml` liga cada tipo de alteração ao caso, à medida e ao código do RST; as fichas leem daí a medida e o código. Os códigos estão vazios (`rst: null`) e a ficha escreve "a conferir" até alguém os conferir no texto legal e os preencher com a data.
+
 Os esquemas JSON estão descritos em `contracts/ESQUEMAS.md`.
 
 ## Pastas

@@ -1,7 +1,8 @@
 """Conteúdo fixo da ficha de uma página, por caso. Os números vêm do JSON de resultados."""
 from __future__ import annotations
 
-POR_CONFERIR = "a conferir no texto legal (dono: D)"
+from scenarios import catalogo
+from scenarios.catalogo import POR_CONFERIR
 
 ETIQUETAS = {
     "medido": "contado diretamente nos sensores",
@@ -164,7 +165,10 @@ def evidencia(r: dict) -> list[str]:
 
 def contexto(r: dict) -> dict:
     """Tudo o que o template precisa para a ficha de um resultado."""
-    f = FICHAS[r["caso"]]
+    f = dict(FICHAS[r["caso"]])
+    entrada = catalogo.do_caso(r["caso"])
+    if entrada:                              # medida e RST vêm do catálogo (scenarios/catalogo.yaml)
+        f["sinal"], f["rst"] = entrada["medida"], catalogo.texto_rst(entrada)
     rotulo = lambda nome: NOMES_KPI.get(nome) or nome.replace("fluxo: ", "Veículos por hora — ")
     quadro = [dict(x, rotulo=rotulo(x["nome"])) for x in r["kpis"]
               if x["nome"] in NOMES_KPI or x["nome"].startswith("fluxo: ")]

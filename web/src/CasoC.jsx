@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
-import { cor, n } from "./util.js";
+import { cor, manterEnquadrado, n } from "./util.js";
 
 const CAIXA = [[-8.661, 40.626], [-8.639, 40.646]];
 
@@ -20,6 +20,7 @@ function MapaDesvios({ rede, arestas }) {
       bounds: CAIXA, fitBoundsOptions: { padding: 24 }, attributionControl: false, dragRotate: false,
     });
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    const desligar = manterEnquadrado(m, caixa.current, CAIXA);
     const dica = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10 });
     m.on("load", () => {
       m.addSource("rede", { type: "geojson", data: rede });
@@ -31,7 +32,7 @@ function MapaDesvios({ rede, arestas }) {
                         variacao: Math.abs(a.fluxo_cenario - a.fluxo_base) } })) },
       });
       // Tudo o que não tem resultado fica a cinzento claro: é o que o modelo não vê.
-      m.addLayer({ id: "contexto", type: "line", source: "rede", paint: { "line-color": cor("--grid"), "line-width": 1.2 } });
+      m.addLayer({ id: "contexto", type: "line", source: "rede", paint: { "line-color": cor("--mapa-contexto"), "line-width": 1.2 } });
       m.addLayer({ id: "ruido", type: "line", source: "arestas", filter: ["==", ["get", "classe"], "ruido"],
         layout: { "line-cap": "round" }, paint: { "line-color": cor("--axis"), "line-width": 2.5 } });
       // A largura cresce com a variação em veíc/h; a cor diz o sentido da variação.
@@ -54,7 +55,7 @@ function MapaDesvios({ rede, arestas }) {
         m.on("mouseleave", camada, () => { m.getCanvas().style.cursor = ""; dica.remove(); });
       }
     });
-    return () => m.remove();
+    return () => { desligar(); m.remove(); };
   }, [rede, arestas]);
 
   return (
@@ -65,7 +66,7 @@ function MapaDesvios({ rede, arestas }) {
         <span><i className="linha grossa" style={{ background: "var(--series-1)" }} /> Menos tráfego</span>
         <span><i className="linha tracejada" /> Sentido fechado</span>
         <span><i className="linha" style={{ background: "var(--axis)" }} /> Dentro do ruído</span>
-        <span><i className="linha fina" style={{ background: "var(--grid)" }} /> Sem resultado</span>
+        <span><i className="linha fina" style={{ background: "var(--mapa-contexto)" }} /> Sem resultado</span>
         <span>Largura = variação em veíc/h</span>
       </figcaption>
     </figure>

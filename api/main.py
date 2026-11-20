@@ -26,7 +26,7 @@ from ingest.common import PARQUET, RAIZ
 
 from .fichas import contexto
 
-VERSAO = "dados-1"                       # entra no hash da cache: muda quando o cálculo muda
+VERSAO = "dados-2"                       # entra no hash da cache: muda quando o cálculo muda
 RESULTADOS = RAIZ / "results"
 CACHE = RESULTADOS / "cenarios"
 ESQUEMA_CENARIO = json.loads((RAIZ / "contracts" / "cenario.schema.json").read_text(encoding="utf-8"))

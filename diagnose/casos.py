@@ -40,6 +40,11 @@ def resultado(caso: str, kpis: list, piloto: dict | None, avisos: list, cenario:
             "piloto": piloto, "avisos": avisos}
 
 
+def pt(x) -> str:
+    """Número com vírgula decimal, para texto que vai para a ficha."""
+    return str(x).replace(".", ",")
+
+
 def em_lista(ids) -> str:
     return "(" + ",".join(f"'{i}'" for i in ids) + ")"
 
@@ -149,8 +154,8 @@ def caso_p(fator: float = 0.5, passadeiras=CRUZAMENTOS[CRUZAMENTO_P], campo: dic
     piloto = {
         "indicador": "pct_esperas_maior_45s", "valor_hoje": base["pct_acima_45s"], "alvo": esc["pct_acima_45s"],
         "efeito_minimo_detetavel": [mde, mde], "controlo": [], "duracao_semanas": SEMANAS_PILOTO,
-        "reversao": f"velocidade média de aproximação 17-18h abaixo de {ap['limiar_reversao_kmh']} km/h "
-                    f"(hoje {ap['v_kmh']} ± {ap['v_dp']}) em duas semanas seguidas, sem queda de fluxo "
+        "reversao": f"velocidade média de aproximação 17-18h abaixo de {pt(ap['limiar_reversao_kmh'])} km/h "
+                    f"(hoje {pt(ap['v_kmh'])} ± {pt(ap['v_dp'])}) em duas semanas seguidas, sem queda de fluxo "
                     f"(hoje {ap['fluxo']:.0f} ± {ap['fluxo_dp']:.0f} veíc/h)",
         "via_de_aprovacao": "gestao",
     }

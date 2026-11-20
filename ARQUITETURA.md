@@ -269,3 +269,22 @@ Integrações às horas 8 e 16. Decisões com critério: hora 2 (ramo do caso P)
 ## 8. Em aberto
 
 Duração, equipa e critérios; se é permitido preparar antes; planos de semáforo e quem gere os controladores.
+
+## 9. Estado da construção (20 nov 2026)
+
+Tudo o que a secção 3 descreve está construído e testado (`python -m pytest tests`). O que os dados e o terreno mostraram, e que difere do texto acima:
+
+| Tema | No texto acima | O que ficou |
+|---|---|---|
+| Cruzamento do caso P | "Confirmar se tem semáforo e botão" | Confirmado: semáforos em todos os vértices e botão de peões. Vale o ramo "semáforo com botão": reduz-se o tempo máximo de resposta ao botão, pelo mesmo fator |
+| Tempos do semáforo | Ciclo cronometrado no local | Não há cronometragem: modo sem campo, vermelho estimado em 67 s, etiqueta `pressuposto` |
+| Caso V, efeito mínimo detetável | Entre 6 e 20 pontos | Entre 6,3 e 14,1 pontos (correlação com o controlo entre 0,8 e 0). Não foi possível reconstituir os 20 |
+| Monitor de piloto, efeito injetado | "Do tamanho do mínimo detetável" (1 ponto) | Com a semana partida ao meio o mínimo detetável é 1,65 pontos; 1 ponto só vale para 1 semana antes e 4 depois |
+| Caso C, validação | Critério: GEH < 5 em ≥ 70% e erro ≤ 30%, melhor que dois nulos | Não passa: 30% e 73% em 23 arestas retidas, sem bater os nulos. O caso sai `ilustrativo` e a ficha recomenda a opção 2 |
+| Caso C, calibração | Hora 12: ≥ 50% com GEH < 5 | 59% das 56 arestas medidas, erro mediano 26% |
+| Caso C, teleportes | Corrida com mais de 2% é inválida | 5 dos 9 pares de corridas excluídos; o valor central usa 2 corridas |
+| Duplicados | "Contados e removidos" | 6 linhas repetidas no CSV; a Av. 25 de Abril tem 215 055 travessias sem duplicados (215 057 com) |
+| `observedBy` | Dispositivo que viu a travessia | É uma lista por segmento (0, 1 ou 2 dispositivos); cada lista conta como um dispositivo |
+| Fonte única | Por segmento e sentido | Por segmento (radar se tiver ≥ 500 travessias, senão câmara), como no perfil que mediu os factos |
+
+Por fazer: tráfego de fundo, regra de conservação na escolha das contagens, planos de semáforo reais, janela das 8–9h, e os códigos do RST no catálogo (`scenarios/catalogo.yaml`), que ficam vazios até serem conferidos no texto legal.

@@ -1,0 +1,47 @@
+# Catálogo de alterações (M4): tipo de alteração do JSON de cenário -> caso, método, medida e enquadramento.
+#
+# `rst` é o código do sinal no Regulamento de Sinalização do Trânsito (DR 22-A/98, redação do DR 6/2019).
+# Fica `null` enquanto ninguém o conferir no texto legal: a ficha escreve "a conferir". NÃO preencher de memória.
+# Quando for conferido, pôr o código (ex.: rst: "X00") e a data em `rst_conferido_em`.
+
+alteracoes:
+  vermelho_pedonal:
+    caso: P
+    metodo: dados
+    medida: >-
+      Semáforos com botão de peões em todos os vértices do cruzamento: reduzir o tempo máximo de
+      resposta ao botão, sem sinal novo
+    sinais: Sinalização luminosa existente
+    rst: null
+    rst_conferido_em: null
+    via_de_aprovacao: gestao
+    parametros:
+      passadeiras: lista de passadeiras (4 dígitos) do mesmo cruzamento
+      fator: tempo novo ÷ tempo atual (0,5 = metade)
+
+  acalmia:
+    caso: V
+    metodo: dados
+    medida: >-
+      Acalmia compatível com autocarros: almofadas redutoras ou estreitamento com sinalização;
+      radar pedagógico como primeira fase
+    sinais: Sinais de perigo e de limite de velocidade associados à medida
+    rst: null
+    rst_conferido_em: null
+    via_de_aprovacao: deliberacao
+    parametros:
+      rua: nome da rua na rede de referência do ATCLL
+
+  sentido_unico:
+    caso: C
+    metodo: sumo
+    medida: >-
+      Opção 1: sentido único, com a via libertada para ciclovia ou passeio.
+      Opção 2: manter os dois sentidos com a acalmia do caso V
+    sinais: Sinais de sentido proibido e de via de sentido único
+    rst: null
+    rst_conferido_em: null
+    via_de_aprovacao: deliberacao
+    parametros:
+      segmentos: lista de URN de RoadSegment
+      sentido_corredor_mantido: valor de directionLane (0 ou 1) que continua aberto

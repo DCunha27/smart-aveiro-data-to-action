@@ -4,6 +4,7 @@
   --page: #f9f9f7; --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #898781;
   --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11, 11, 11, 0.10);
   --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a;
+  --mapa-contexto: #e1e0d9;   /* ruas sem dados, no mapa */
   --sobe: #e34948;   /* par divergente azul ↔ vermelho do mapa de desvios */
   --aviso-tinta: #7a5200; --aviso-fundo: #fdf3d8;
 }
@@ -13,6 +14,7 @@
     --page: #0d0d0d; --surface-1: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781;
     --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
     --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --sobe: #e66767;
+    --mapa-contexto: #4a4a45;   /* mais claro do que a grelha: senao as ruas sem dados somem no fundo escuro */
     --aviso-tinta: #fab219; --aviso-fundo: #2c2613;
   }
 }

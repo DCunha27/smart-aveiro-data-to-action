@@ -44,11 +44,11 @@ def test_diagnosis():
     assert len(d["parques"]) == 10
 
 
-def test_cenario_resultado_e_ficha(monkeypatch):
+def test_cenario_resultado_e_ficha(monkeypatch, tmp_path):
     # O caso C corre o SUMO durante minutos: aqui fica um resultado pendente no lugar dele.
     import api.main
     from diagnose import casos
-    monkeypatch.setattr(api.main, "CACHE", RAIZ / "results" / "cenarios_teste")
+    monkeypatch.setattr(api.main, "CACHE", tmp_path)          # cache limpa em cada corrida
     monkeypatch.setattr(api.main, "resultado_c", lambda cen: casos.resultado("C", [], None, [], cen)
                         | {"metodo": "sumo", "estado": "pendente"})
     r = cliente.post("/scenarios", json=CENARIO)
@@ -60,7 +60,7 @@ def test_cenario_resultado_e_ficha(monkeypatch):
     assert estado["resultados"][1]["estado"] == "pendente"
     assert cliente.post("/scenarios", json=CENARIO).json() == {"id": ident, "estado": "ok"}   # cache
     html = cliente.get(f"/sheet/{ident}").text
-    assert "encurtado em 50%" in html and "pelo menos 137" in html and "14.5 km/h" in html
+    assert "encurtado em 50%" in html and "pelo menos 137" in html and "14,5 km/h" in html
 
 
 def test_dados_da_interface():
