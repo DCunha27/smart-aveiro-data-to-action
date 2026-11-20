@@ -1,0 +1,46 @@
+# AKATON FC — simulador de sinalização do corredor instrumentado de Aveiro
+
+Aveiro Tech City Hackathon, Desafio #1 "Smart Aveiro: From Data to Action".
+
+## Por onde começar
+1. Ler `ARQUITETURA.md` (o que construir) e `FACTOS_DOS_DADOS.md` (números medidos no dataset).
+2. Pôr os dados em `data/raw/` (ver `data/raw/LEIA-ME.md`).
+3. `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
+4. Confirmar que os dados leem bem: `python scripts_perfil/profile8.py data/raw`
+   (demora 1 a 2 minutos; tem de dar 215 057 travessias na Av. 25 de Abril e razão câmara/radar ≈ 0,99).
+
+## M1 e M2 (construídos)
+No Windows: `python -m venv .venv` e `.venv\Scripts\pip install duckdb pytz pyarrow pytest` chegam para estes dois módulos.
+| Comando | O que faz |
+|---|---|
+| `python -m ingest.build [--desde AAAA-MM-DD --ate AAAA-MM-DD]` | M1: CSV → `data/parquet/` e `data/derived/` (cerca de 30 s) |
+| `python -m ingest.checks [--estrito]` | Testes de dados: unidades, reconciliação, disponibilidade, conservação |
+| `python -m diagnose.ranking` | M2: ranking de passadeiras, troços de limite 30 e parques → `results/diagnosis.json` |
+| `python -m diagnose.verificar` | Confronta com os números do `CLAUDE.md` |
+| `python -m pytest tests` | O mesmo, como testes |
+
+## Pastas
+| Pasta | Módulo |
+|---|---|
+| `contracts/` | Exemplos dos JSON de cenário e de resultados; aqui entram os JSON Schema, fixtures e `segment_edge.csv` |
+| `ingest/` | M1 — CSV → Parquet, contrato de dados, testes |
+| `diagnose/` | M2 — ranking de diagnóstico; casos P, V, E; monitor de piloto |
+| `model/` | M3 — rede SUMO, procura, calibração, validação |
+| `scenarios/` | M4 — catálogo YAML, compilador de cenários |
+| `run/` | M5 — runner, cache, lote |
+| `api/`, `web/` | M6 — FastAPI, ficha (Jinja), React |
+| `results/` | JSON pré-calculados para o modo replay |
+| `scripts_perfil/` | Scripts DuckDB usados para medir os factos (ponto de partida) |
+
+## Scripts de perfil
+Todos recebem a pasta dos dados como argumento: `python scripts_perfil/profileN.py data/raw`.
+| Script | O que mede |
+|---|---|
+| `profile.py`, `profile2.py` | Primeira passagem (cobertura, sensores, passadeiras, estacionamento). O `profile2.py` foi corrigido a meio; os seguintes substituem-nos |
+| `profile3.py` | Pontas horárias, ruas densas, ruído entre dias, estacionamento |
+| `profile4.py` | Localização das passadeiras críticas, distribuição de esperas |
+| `profile5.py` | Velocidade em troços de 30, disponibilidade das passadeiras, sensibilidade do estacionamento |
+| `profile6.py` | Horas de espera acima de um teto |
+| `profile7.py` | Av. 25 de Abril por período, sentidos, autocarros |
+| `profile8.py` | Teste emparelhado de unidades, caso V com fonte única, variação diária |
+| `profile9.py` | Modelo de mistura das esperas, indicador de reversão, testes placebo |

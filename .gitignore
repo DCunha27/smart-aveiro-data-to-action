@@ -1,0 +1,18 @@
+# dados do desafio (~4 GiB) e derivados: nunca versionar
+data/raw/*
+!data/raw/LEIA-ME.md
+data/parquet/*
+data/derived/*
+!data/**/.gitkeep
+*.duckdb
+# python / node / sumo
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+*.net.xml
+*.rou.xml
+results/*.xml
+.DS_Store
+.env

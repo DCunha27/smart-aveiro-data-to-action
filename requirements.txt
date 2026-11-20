@@ -1,0 +1,12 @@
+duckdb
+pytz
+polars
+pyarrow
+geopandas
+shapely
+osmnx
+fastapi
+uvicorn
+jinja2
+pytest
+eclipse-sumo

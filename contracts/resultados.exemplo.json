@@ -1,0 +1,30 @@
+{
+  "_nota": "Exemplo de FORMATO. Os valores de 'kpis' e 'piloto' abaixo sao os medidos/calculados para o caso P (ver FACTOS_DOS_DADOS.md); 'arestas' e 'afetados' estao vazios porque so o caso C os preenche.",
+  "caso": "P",
+  "metodo": "dados",
+  "estado": "ok",
+  "erro": null,
+  "versao_modelo": "n/a",
+  "validacao": "n/a",
+  "kpis": [
+    {"nome": "peoes_dia_espera_maior_30s", "unidade": "peoes/dia", "base": 137, "cenario": 44,
+     "banda": [44, 75], "ruido": null, "n": 8109, "acima_do_ruido": true,
+     "fonte": "camara", "proveniencia": "medido"},
+    {"nome": "pct_esperas_maior_45s", "unidade": "%", "base": 7.0, "cenario": 0.9,
+     "banda": null, "ruido": 1.0, "n": 8109, "acima_do_ruido": true,
+     "fonte": "camara", "proveniencia": "medido"},
+    {"nome": "horas_espera_semana", "unidade": "h/semana", "base": 23.2, "cenario": 12.6,
+     "banda": null, "ruido": null, "n": 8109, "acima_do_ruido": true,
+     "fonte": "camara", "proveniencia": "medido"}
+  ],
+  "arestas": [],
+  "afetados": {"autocarros_veic_h": null, "pesados_veic_h": null, "saidas_da_caixa": []},
+  "piloto": {
+    "indicador": "pct_esperas_maior_45s", "valor_hoje": 7.0, "alvo": 0.9,
+    "efeito_minimo_detetavel": [1.0, 1.0], "controlo": [],
+    "reversao": "velocidade media de aproximacao 17-18h abaixo de 14.5 km/h em duas semanas seguidas, sem queda de fluxo",
+    "via_de_aprovacao": "gestao"
+  },
+  "avisos": ["Fator de reducao do vermelho por confirmar com o ciclo cronometrado no local",
+             "Banda do primeiro KPI: 44 se os peoes sem espera medida nao esperam; ate 75 se esperam como os medidos (44 x 13857/8109)"]
+}

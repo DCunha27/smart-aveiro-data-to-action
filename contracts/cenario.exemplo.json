@@ -1,0 +1,8 @@
+{
+  "nome": "Vermelho pedonal -50% no cruzamento Araújo e Silva x Artur Ravara",
+  "janela": {"tipo_dia": "util", "hora": 17},
+  "alteracoes": [
+    {"tipo": "vermelho_pedonal", "passadeiras": ["0011", "0012"], "fator": 0.5},
+    {"tipo": "sentido_unico", "segmentos": ["urn:ngsi-ld:RoadSegment:10084"], "sentido_corredor_mantido": 0}
+  ]
+}

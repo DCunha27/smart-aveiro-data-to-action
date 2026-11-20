@@ -1,0 +1,2109 @@
+{
+  "periodo": {
+    "inicio": "2026-11-03 11:21:18.950000+00:00",
+    "fim": "2026-11-10 11:22:12.150000+00:00"
+  },
+  "glossario": {
+    "medido": "contado diretamente nos sensores",
+    "calibrado": "ajustado a medições",
+    "simulado": "saída de modelo",
+    "pressuposto": "valor assumido, por confirmar"
+  },
+  "passadeiras": [
+    {
+      "local": "Av. de Araújo e Silva × Av. Artur Ravara",
+      "tipo": "cruzamento",
+      "passadeiras": [
+        "0011",
+        "0012"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 137.1,
+      "n": 8109,
+      "banda": [
+        137.1,
+        234.4
+      ],
+      "nulos": 41.5,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 13857,
+        "medidas": 8109,
+        "acima_30s": 960,
+        "acima_45s": 571,
+        "nulos_pct": 41.5,
+        "pct_acima_30s": 11.8,
+        "pct_acima_45s": 7.0,
+        "horas_espera": 23.2,
+        "peoes_dia_acima_30s": 137.1,
+        "banda": [
+          137.1,
+          234.4
+        ],
+        "banda_dias_pct_acima_30s": [
+          8.4,
+          12.6
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 1448
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 1
+    },
+    {
+      "local": "Passadeira 0011 — Avenida de Araújo e Silva",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0011"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 84.7,
+      "n": 3669,
+      "banda": [
+        84.7,
+        160.6
+      ],
+      "nulos": 47.2,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 6955,
+        "medidas": 3669,
+        "acima_30s": 593,
+        "acima_45s": 375,
+        "nulos_pct": 47.2,
+        "pct_acima_30s": 16.2,
+        "pct_acima_45s": 10.2,
+        "horas_espera": 13.3,
+        "peoes_dia_acima_30s": 84.7,
+        "banda": [
+          84.7,
+          160.6
+        ],
+        "banda_dias_pct_acima_30s": [
+          8.8,
+          18.8
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 433
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 2
+    },
+    {
+      "local": "Passadeira 0012 — Avenida Artur Ravara",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0012"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 52.4,
+      "n": 4440,
+      "banda": [
+        52.4,
+        81.5
+      ],
+      "nulos": 35.7,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 6902,
+        "medidas": 4440,
+        "acima_30s": 367,
+        "acima_45s": 196,
+        "nulos_pct": 35.7,
+        "pct_acima_30s": 8.3,
+        "pct_acima_45s": 4.4,
+        "horas_espera": 9.9,
+        "peoes_dia_acima_30s": 52.4,
+        "banda": [
+          52.4,
+          81.5
+        ],
+        "banda_dias_pct_acima_30s": [
+          6.5,
+          9.8
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 1015
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 3
+    },
+    {
+      "local": "Passadeira 0009 — Rua Mário Sacramento",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0009"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 27.3,
+      "n": 1367,
+      "banda": [
+        27.3,
+        52.1
+      ],
+      "nulos": 47.6,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 2608,
+        "medidas": 1367,
+        "acima_30s": 191,
+        "acima_45s": 93,
+        "nulos_pct": 47.6,
+        "pct_acima_30s": 14.0,
+        "pct_acima_45s": 6.8,
+        "horas_espera": 4.4,
+        "peoes_dia_acima_30s": 27.3,
+        "banda": [
+          27.3,
+          52.1
+        ],
+        "banda_dias_pct_acima_30s": [
+          7.7,
+          17.2
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 520
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 4
+    },
+    {
+      "local": "Passadeira 0023 — None",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0023"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 18.3,
+      "n": 8402,
+      "banda": [
+        18.3,
+        30.0
+      ],
+      "nulos": 39.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 13776,
+        "medidas": 8402,
+        "acima_30s": 128,
+        "acima_45s": 71,
+        "nulos_pct": 39.0,
+        "pct_acima_30s": 1.5,
+        "pct_acima_45s": 0.8,
+        "horas_espera": 8.7,
+        "peoes_dia_acima_30s": 18.3,
+        "banda": [
+          18.3,
+          30.0
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          1.6
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 3587
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 5
+    },
+    {
+      "local": "Passadeira 0010 — Rua Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0010"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 6.1,
+      "n": 1764,
+      "banda": [
+        6.1,
+        9.9
+      ],
+      "nulos": 37.8,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 2837,
+        "medidas": 1764,
+        "acima_30s": 43,
+        "acima_45s": 14,
+        "nulos_pct": 37.8,
+        "pct_acima_30s": 2.4,
+        "pct_acima_45s": 0.8,
+        "horas_espera": 2.0,
+        "peoes_dia_acima_30s": 6.1,
+        "banda": [
+          6.1,
+          9.9
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          4.2
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 895
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 6
+    },
+    {
+      "local": "Passadeira 0007 — Rua Mário Sacramento",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0007"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 5.6,
+      "n": 3128,
+      "banda": [
+        5.6,
+        10.8
+      ],
+      "nulos": 48.4,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 6062,
+        "medidas": 3128,
+        "acima_30s": 39,
+        "acima_45s": 14,
+        "nulos_pct": 48.4,
+        "pct_acima_30s": 1.2,
+        "pct_acima_45s": 0.4,
+        "horas_espera": 2.1,
+        "peoes_dia_acima_30s": 5.6,
+        "banda": [
+          5.6,
+          10.8
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          1.9
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 5607
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 7
+    },
+    {
+      "local": "Passadeira 0006 — Rua Artur de Almeida Eça",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0006"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 3.3,
+      "n": 4571,
+      "banda": [
+        3.3,
+        4.8
+      ],
+      "nulos": 32.2,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 6744,
+        "medidas": 4571,
+        "acima_30s": 23,
+        "acima_45s": 10,
+        "nulos_pct": 32.2,
+        "pct_acima_30s": 0.5,
+        "pct_acima_45s": 0.2,
+        "horas_espera": 2.8,
+        "peoes_dia_acima_30s": 3.3,
+        "banda": [
+          3.3,
+          4.8
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.9
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 950
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 8
+    },
+    {
+      "local": "Passadeira 0001 — Rua de Santiago",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0001"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 2.4,
+      "n": 7756,
+      "banda": [
+        2.4,
+        3.0
+      ],
+      "nulos": 19.9,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 9687,
+        "medidas": 7756,
+        "acima_30s": 17,
+        "acima_45s": 14,
+        "nulos_pct": 19.9,
+        "pct_acima_30s": 0.2,
+        "pct_acima_45s": 0.2,
+        "horas_espera": 4.1,
+        "peoes_dia_acima_30s": 2.4,
+        "banda": [
+          2.4,
+          3.0
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.4
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 1284
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 9
+    },
+    {
+      "local": "Passadeira 0013 — Rua Cap. Sousa Pizarro",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0013"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 1.3,
+      "n": 2971,
+      "banda": [
+        1.3,
+        3.1
+      ],
+      "nulos": 58.5,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 7156,
+        "medidas": 2971,
+        "acima_30s": 9,
+        "acima_45s": 0,
+        "nulos_pct": 58.5,
+        "pct_acima_30s": 0.3,
+        "pct_acima_45s": 0.0,
+        "horas_espera": 1.1,
+        "peoes_dia_acima_30s": 1.3,
+        "banda": [
+          1.3,
+          3.1
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.9
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 689
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 10
+    },
+    {
+      "local": "Passadeira 0002 — Avenida da Universidade",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0002"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.6,
+      "n": 16646,
+      "banda": [
+        0.6,
+        1.0
+      ],
+      "nulos": 45.4,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 30465,
+        "medidas": 16646,
+        "acima_30s": 4,
+        "acima_45s": 1,
+        "nulos_pct": 45.4,
+        "pct_acima_30s": 0.0,
+        "pct_acima_45s": 0.0,
+        "horas_espera": 8.3,
+        "peoes_dia_acima_30s": 0.6,
+        "banda": [
+          0.6,
+          1.0
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.1
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 3272
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 11
+    },
+    {
+      "local": "Passadeira 0014 — Rua da Pega",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0014"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.4,
+      "n": 404,
+      "banda": [
+        0.4,
+        0.8
+      ],
+      "nulos": 49.5,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 800,
+        "medidas": 404,
+        "acima_30s": 3,
+        "acima_45s": 2,
+        "nulos_pct": 49.5,
+        "pct_acima_30s": 0.7,
+        "pct_acima_45s": 0.5,
+        "horas_espera": 0.3,
+        "peoes_dia_acima_30s": 0.4,
+        "banda": [
+          0.4,
+          0.8
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.0
+        ],
+        "dias_completos": 3,
+        "travessia_rejeitada": 313
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 12
+    },
+    {
+      "local": "Passadeira 0005 — Rua Artur de Almeida Eça",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0005"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.3,
+      "n": 2264,
+      "banda": [
+        0.3,
+        0.5
+      ],
+      "nulos": 44.4,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 4070,
+        "medidas": 2264,
+        "acima_30s": 2,
+        "acima_45s": 0,
+        "nulos_pct": 44.4,
+        "pct_acima_30s": 0.1,
+        "pct_acima_45s": 0.0,
+        "horas_espera": 1.2,
+        "peoes_dia_acima_30s": 0.3,
+        "banda": [
+          0.3,
+          0.5
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.5
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 277
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 13
+    },
+    {
+      "local": "Passadeira 0015 — Rua da Liberdade",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0015"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.3,
+      "n": 2095,
+      "banda": [
+        0.3,
+        0.4
+      ],
+      "nulos": 35.2,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 3233,
+        "medidas": 2095,
+        "acima_30s": 2,
+        "acima_45s": 1,
+        "nulos_pct": 35.2,
+        "pct_acima_30s": 0.1,
+        "pct_acima_45s": 0.0,
+        "horas_espera": 0.8,
+        "peoes_dia_acima_30s": 0.3,
+        "banda": [
+          0.3,
+          0.4
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.3
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 502
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 14
+    },
+    {
+      "local": "Passadeira 0018 — Rua Carlos Silva Melo Guimarães",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0018"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.3,
+      "n": 4183,
+      "banda": [
+        0.3,
+        0.4
+      ],
+      "nulos": 20.5,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 5261,
+        "medidas": 4183,
+        "acima_30s": 2,
+        "acima_45s": 1,
+        "nulos_pct": 20.5,
+        "pct_acima_30s": 0.0,
+        "pct_acima_45s": 0.0,
+        "horas_espera": 2.0,
+        "peoes_dia_acima_30s": 0.3,
+        "banda": [
+          0.3,
+          0.4
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.2
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 935
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 15
+    },
+    {
+      "local": "Passadeira 0024 — None",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0024"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.1,
+      "n": 1660,
+      "banda": [
+        0.1,
+        0.3
+      ],
+      "nulos": 46.9,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 3126,
+        "medidas": 1660,
+        "acima_30s": 1,
+        "acima_45s": 1,
+        "nulos_pct": 46.9,
+        "pct_acima_30s": 0.1,
+        "pct_acima_45s": 0.1,
+        "horas_espera": 0.8,
+        "peoes_dia_acima_30s": 0.1,
+        "banda": [
+          0.1,
+          0.3
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.0
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 332
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 16
+    },
+    {
+      "local": "Passadeira 0003 — Rua Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0003"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.0,
+      "n": 700,
+      "banda": [
+        0.0,
+        0.0
+      ],
+      "nulos": 60.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 1751,
+        "medidas": 700,
+        "acima_30s": 0,
+        "acima_45s": 0,
+        "nulos_pct": 60.0,
+        "pct_acima_30s": 0.0,
+        "pct_acima_45s": 0.0,
+        "horas_espera": 0.3,
+        "peoes_dia_acima_30s": 0.0,
+        "banda": [
+          0.0,
+          0.0
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.0
+        ],
+        "dias_completos": 5,
+        "travessia_rejeitada": 226
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 17
+    },
+    {
+      "local": "Passadeira 0004 — N235",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0004"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.0,
+      "n": 1285,
+      "banda": [
+        0.0,
+        0.0
+      ],
+      "nulos": 55.5,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 2886,
+        "medidas": 1285,
+        "acima_30s": 0,
+        "acima_45s": 0,
+        "nulos_pct": 55.5,
+        "pct_acima_30s": 0.0,
+        "pct_acima_45s": 0.0,
+        "horas_espera": 0.2,
+        "peoes_dia_acima_30s": 0.0,
+        "banda": [
+          0.0,
+          0.0
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.0
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 796
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 18
+    },
+    {
+      "local": "Passadeira 0008 — Rua Ciudad Rodrigo",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0008"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.0,
+      "n": 2254,
+      "banda": [
+        0.0,
+        0.0
+      ],
+      "nulos": 63.8,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 6221,
+        "medidas": 2254,
+        "acima_30s": 0,
+        "acima_45s": 0,
+        "nulos_pct": 63.8,
+        "pct_acima_30s": 0.0,
+        "pct_acima_45s": 0.0,
+        "horas_espera": 0.5,
+        "peoes_dia_acima_30s": 0.0,
+        "banda": [
+          0.0,
+          0.0
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.0
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 2154
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 19
+    },
+    {
+      "local": "Passadeira 0016 — Rua do Alavário",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0016"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.0,
+      "n": 485,
+      "banda": [
+        0.0,
+        0.0
+      ],
+      "nulos": 56.6,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 1118,
+        "medidas": 485,
+        "acima_30s": 0,
+        "acima_45s": 0,
+        "nulos_pct": 56.6,
+        "pct_acima_30s": 0.0,
+        "pct_acima_45s": 0.0,
+        "horas_espera": 0.1,
+        "peoes_dia_acima_30s": 0.0,
+        "banda": [
+          0.0,
+          0.0
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.0
+        ],
+        "dias_completos": 5,
+        "travessia_rejeitada": 252
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 20
+    },
+    {
+      "local": "Passadeira 0017 — Cais da Fonte Nova",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0017"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.0,
+      "n": 2864,
+      "banda": [
+        0.0,
+        0.0
+      ],
+      "nulos": 22.6,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 3701,
+        "medidas": 2864,
+        "acima_30s": 0,
+        "acima_45s": 0,
+        "nulos_pct": 22.6,
+        "pct_acima_30s": 0.0,
+        "pct_acima_45s": 0.0,
+        "horas_espera": 1.2,
+        "peoes_dia_acima_30s": 0.0,
+        "banda": [
+          0.0,
+          0.0
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.0,
+          0.0
+        ],
+        "dias_completos": 6,
+        "travessia_rejeitada": 441
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 21
+    },
+    {
+      "local": "Passadeira 0019 — Avenida 25 de Abril",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0019"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 33.6,
+      "n": 1423,
+      "banda": [
+        33.6,
+        48.7
+      ],
+      "nulos": 31.1,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 2066,
+        "medidas": 1423,
+        "acima_30s": 235,
+        "acima_45s": 117,
+        "nulos_pct": 31.1,
+        "pct_acima_30s": 16.5,
+        "pct_acima_45s": 8.2,
+        "horas_espera": 4.9,
+        "peoes_dia_acima_30s": 33.6,
+        "banda": [
+          33.6,
+          48.7
+        ],
+        "banda_dias_pct_acima_30s": [
+          15.6,
+          15.6
+        ],
+        "dias_completos": 1,
+        "travessia_rejeitada": 474
+      },
+      "avisos": [
+        "só 2 dias com dados (mínimo 5): fora do ranking"
+      ],
+      "no_ranking": false,
+      "posicao": null
+    },
+    {
+      "local": "Passadeira 0021 — Avenida 25 de Abril",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0021"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 4.7,
+      "n": 837,
+      "banda": [
+        4.7,
+        8.5
+      ],
+      "nulos": 44.5,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 1507,
+        "medidas": 837,
+        "acima_30s": 33,
+        "acima_45s": 11,
+        "nulos_pct": 44.5,
+        "pct_acima_30s": 3.9,
+        "pct_acima_45s": 1.3,
+        "horas_espera": 1.1,
+        "peoes_dia_acima_30s": 4.7,
+        "banda": [
+          4.7,
+          8.5
+        ],
+        "banda_dias_pct_acima_30s": [
+          3.3,
+          3.3
+        ],
+        "dias_completos": 1,
+        "travessia_rejeitada": 302
+      },
+      "avisos": [
+        "só 2 dias com dados (mínimo 5): fora do ranking"
+      ],
+      "no_ranking": false,
+      "posicao": null
+    },
+    {
+      "local": "Passadeira 0022 — Avenida de Oita",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0022"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 2.1,
+      "n": 397,
+      "banda": [
+        2.1,
+        4.9
+      ],
+      "nulos": 55.9,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 901,
+        "medidas": 397,
+        "acima_30s": 15,
+        "acima_45s": 7,
+        "nulos_pct": 55.9,
+        "pct_acima_30s": 3.8,
+        "pct_acima_45s": 1.8,
+        "horas_espera": 0.5,
+        "peoes_dia_acima_30s": 2.1,
+        "banda": [
+          2.1,
+          4.9
+        ],
+        "banda_dias_pct_acima_30s": [
+          3.8,
+          3.8
+        ],
+        "dias_completos": 1,
+        "travessia_rejeitada": 255
+      },
+      "avisos": [
+        "só 2 dias com dados (mínimo 5): fora do ranking"
+      ],
+      "no_ranking": false,
+      "posicao": null
+    },
+    {
+      "local": "Passadeira 0020 — Rua Dom Afonso V",
+      "tipo": "passadeira",
+      "passadeiras": [
+        "0020"
+      ],
+      "indicador": "peoes_dia_espera_maior_30s",
+      "unidade": "peões/dia",
+      "valor": 0.6,
+      "n": 920,
+      "banda": [
+        0.6,
+        0.8
+      ],
+      "nulos": 31.4,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 1342,
+        "medidas": 920,
+        "acima_30s": 4,
+        "acima_45s": 2,
+        "nulos_pct": 31.4,
+        "pct_acima_30s": 0.4,
+        "pct_acima_45s": 0.2,
+        "horas_espera": 0.5,
+        "peoes_dia_acima_30s": 0.6,
+        "banda": [
+          0.6,
+          0.8
+        ],
+        "banda_dias_pct_acima_30s": [
+          0.3,
+          0.3
+        ],
+        "dias_completos": 1,
+        "travessia_rejeitada": 266
+      },
+      "avisos": [
+        "só 2 dias com dados (mínimo 5): fora do ranking"
+      ],
+      "no_ranking": false,
+      "posicao": null
+    }
+  ],
+  "velocidade": [
+    {
+      "local": "Avenida 25 de Abril",
+      "tipo": "rua_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 11084.0,
+      "n": 215055,
+      "banda": [
+        28.7,
+        47.6
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "radar+camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 215055,
+        "n_com_duplicados": 215057,
+        "trocos": 8,
+        "acima_30": 77587,
+        "acima_39": 25719,
+        "pct_acima_30": 36.1,
+        "pct_acima_39": 12.0,
+        "v85_kmh": 37.0,
+        "n_madrugada": 7080,
+        "pct_acima_30_madrugada": 59.5,
+        "pct_acima_39_madrugada": 28.5,
+        "acima_39_por_noite": 289.0,
+        "acima_30_por_dia": 11084.0,
+        "dias": 7.0,
+        "n_radar": 206663,
+        "trocos_radar": 6
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 1
+    },
+    {
+      "local": "Avenida Doutor Lourenço Peixinho",
+      "tipo": "rua_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 206.0,
+      "n": 9262,
+      "banda": [
+        13.7,
+        17.0
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 9262,
+        "n_com_duplicados": 9262,
+        "trocos": 1,
+        "acima_30": 1443,
+        "acima_39": 178,
+        "pct_acima_30": 15.6,
+        "pct_acima_39": 1.9,
+        "v85_kmh": 30.0,
+        "n_madrugada": 349,
+        "pct_acima_30_madrugada": 20.3,
+        "pct_acima_39_madrugada": 2.6,
+        "acima_39_por_noite": 1.0,
+        "acima_30_por_dia": 206.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 2
+    },
+    {
+      "local": "Parque dos Remadores Olímpicos",
+      "tipo": "rua_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 163.0,
+      "n": 14823,
+      "banda": [
+        5.4,
+        8.9
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 14823,
+        "n_com_duplicados": 14823,
+        "trocos": 2,
+        "acima_30": 1140,
+        "acima_39": 115,
+        "pct_acima_30": 7.7,
+        "pct_acima_39": 0.8,
+        "v85_kmh": 26.0,
+        "n_madrugada": 331,
+        "pct_acima_30_madrugada": 3.6,
+        "pct_acima_39_madrugada": 0.0,
+        "acima_39_por_noite": 0.0,
+        "acima_30_por_dia": 163.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "posicao": 3
+    },
+    {
+      "local": "Rua de José Estévão",
+      "tipo": "rua_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 1.0,
+      "n": 45,
+      "banda": null,
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 45,
+        "n_com_duplicados": 45,
+        "trocos": 1,
+        "acima_30": 6,
+        "acima_39": 0,
+        "pct_acima_30": 13.3,
+        "pct_acima_39": 0.0,
+        "v85_kmh": 27.0,
+        "n_madrugada": 15,
+        "pct_acima_30_madrugada": 13.3,
+        "pct_acima_39_madrugada": 0.0,
+        "acima_39_por_noite": 0.0,
+        "acima_30_por_dia": 1.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [
+        "menos de 1 000 travessias"
+      ],
+      "no_ranking": false,
+      "posicao": null
+    },
+    {
+      "local": "Praça Rainha Dona Leonor",
+      "tipo": "rua_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 0.0,
+      "n": 51,
+      "banda": null,
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 51,
+        "n_com_duplicados": 51,
+        "trocos": 2,
+        "acima_30": 3,
+        "acima_39": 1,
+        "pct_acima_30": 5.9,
+        "pct_acima_39": 2.0,
+        "v85_kmh": 21.0,
+        "n_madrugada": 0,
+        "pct_acima_30_madrugada": null,
+        "pct_acima_39_madrugada": null,
+        "acima_39_por_noite": 0.0,
+        "acima_30_por_dia": 0.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [
+        "menos de 1 000 travessias"
+      ],
+      "no_ranking": false,
+      "posicao": null
+    },
+    {
+      "local": "Avenida 25 de Abril — troço 10084",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 3572.0,
+      "n": 58850,
+      "banda": [
+        39.6,
+        48.8
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "radar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 58850,
+        "n_com_duplicados": 58850,
+        "trocos": 1,
+        "acima_30": 25003,
+        "acima_39": 12156,
+        "pct_acima_30": 42.5,
+        "pct_acima_39": 20.7,
+        "v85_kmh": 42.0,
+        "n_madrugada": 1696,
+        "pct_acima_30_madrugada": 60.6,
+        "pct_acima_39_madrugada": 41.5,
+        "acima_39_por_noite": 100.0,
+        "acima_30_por_dia": 3572.0,
+        "dias": 7.0,
+        "n_radar": 58850,
+        "trocos_radar": 1
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "segmento": "urn:ngsi-ld:RoadSegment:10084",
+      "posicao": 1
+    },
+    {
+      "local": "Avenida 25 de Abril — troço 10956",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 2556.0,
+      "n": 53362,
+      "banda": [
+        26.7,
+        45.6
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "radar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 53362,
+        "n_com_duplicados": 53363,
+        "trocos": 1,
+        "acima_30": 17893,
+        "acima_39": 3887,
+        "pct_acima_30": 33.5,
+        "pct_acima_39": 7.3,
+        "v85_kmh": 35.0,
+        "n_madrugada": 2011,
+        "pct_acima_30_madrugada": 59.6,
+        "pct_acima_39_madrugada": 20.7,
+        "acima_39_por_noite": 60.0,
+        "acima_30_por_dia": 2556.0,
+        "dias": 7.0,
+        "n_radar": 53362,
+        "trocos_radar": 1
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "segmento": "urn:ngsi-ld:RoadSegment:10956",
+      "posicao": 2
+    },
+    {
+      "local": "Avenida 25 de Abril — troço 10955",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 1850.0,
+      "n": 38910,
+      "banda": [
+        24.9,
+        50.1
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "radar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 38910,
+        "n_com_duplicados": 38910,
+        "trocos": 1,
+        "acima_30": 12947,
+        "acima_39": 2680,
+        "pct_acima_30": 33.3,
+        "pct_acima_39": 6.9,
+        "v85_kmh": 35.0,
+        "n_madrugada": 1288,
+        "pct_acima_30_madrugada": 60.0,
+        "pct_acima_39_madrugada": 22.7,
+        "acima_39_por_noite": 42.0,
+        "acima_30_por_dia": 1850.0,
+        "dias": 7.0,
+        "n_radar": 38910,
+        "trocos_radar": 1
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "segmento": "urn:ngsi-ld:RoadSegment:10955",
+      "posicao": 3
+    },
+    {
+      "local": "Avenida 25 de Abril — troço 11168",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 1358.0,
+      "n": 23089,
+      "banda": [
+        37.7,
+        49.7
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "radar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 23089,
+        "n_com_duplicados": 23089,
+        "trocos": 1,
+        "acima_30": 9506,
+        "acima_39": 4426,
+        "pct_acima_30": 41.2,
+        "pct_acima_39": 19.2,
+        "v85_kmh": 41.0,
+        "n_madrugada": 801,
+        "pct_acima_30_madrugada": 57.9,
+        "pct_acima_39_madrugada": 39.6,
+        "acima_39_por_noite": 45.0,
+        "acima_30_por_dia": 1358.0,
+        "dias": 7.0,
+        "n_radar": 23089,
+        "trocos_radar": 1
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "segmento": "urn:ngsi-ld:RoadSegment:11168",
+      "posicao": 4
+    },
+    {
+      "local": "Avenida 25 de Abril — troço 11137",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 1033.0,
+      "n": 20115,
+      "banda": [
+        28.8,
+        47.0
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "radar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 20115,
+        "n_com_duplicados": 20115,
+        "trocos": 1,
+        "acima_30": 7232,
+        "acima_39": 1539,
+        "pct_acima_30": 36.0,
+        "pct_acima_39": 7.7,
+        "v85_kmh": 36.0,
+        "n_madrugada": 728,
+        "pct_acima_30_madrugada": 61.1,
+        "pct_acima_39_madrugada": 24.5,
+        "acima_39_por_noite": 25.0,
+        "acima_30_por_dia": 1033.0,
+        "dias": 7.0,
+        "n_radar": 20115,
+        "trocos_radar": 1
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "segmento": "urn:ngsi-ld:RoadSegment:11137",
+      "posicao": 5
+    },
+    {
+      "local": "Avenida 25 de Abril — troço 11173",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 598.0,
+      "n": 12337,
+      "banda": [
+        25.1,
+        49.6
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "radar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 12337,
+        "n_com_duplicados": 12338,
+        "trocos": 1,
+        "acima_30": 4183,
+        "acima_39": 760,
+        "pct_acima_30": 33.9,
+        "pct_acima_39": 6.2,
+        "v85_kmh": 35.0,
+        "n_madrugada": 441,
+        "pct_acima_30_madrugada": 65.1,
+        "pct_acima_39_madrugada": 22.4,
+        "acima_39_por_noite": 14.0,
+        "acima_30_por_dia": 598.0,
+        "dias": 7.0,
+        "n_radar": 12337,
+        "trocos_radar": 1
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "segmento": "urn:ngsi-ld:RoadSegment:11173",
+      "posicao": 6
+    },
+    {
+      "local": "Avenida Doutor Lourenço Peixinho — troço 10532",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 206.0,
+      "n": 9262,
+      "banda": [
+        13.7,
+        17.0
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 9262,
+        "n_com_duplicados": 9262,
+        "trocos": 1,
+        "acima_30": 1443,
+        "acima_39": 178,
+        "pct_acima_30": 15.6,
+        "pct_acima_39": 1.9,
+        "v85_kmh": 30.0,
+        "n_madrugada": 349,
+        "pct_acima_30_madrugada": 20.3,
+        "pct_acima_39_madrugada": 2.6,
+        "acima_39_por_noite": 1.0,
+        "acima_30_por_dia": 206.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "segmento": "urn:ngsi-ld:RoadSegment:10532",
+      "posicao": 7
+    },
+    {
+      "local": "Parque dos Remadores Olímpicos — troço 10487",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 117.0,
+      "n": 11145,
+      "banda": [
+        5.2,
+        8.5
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 11145,
+        "n_com_duplicados": 11145,
+        "trocos": 1,
+        "acima_30": 822,
+        "acima_39": 88,
+        "pct_acima_30": 7.4,
+        "pct_acima_39": 0.8,
+        "v85_kmh": 26.0,
+        "n_madrugada": 249,
+        "pct_acima_30_madrugada": 4.0,
+        "pct_acima_39_madrugada": 0.0,
+        "acima_39_por_noite": 0.0,
+        "acima_30_por_dia": 117.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "segmento": "urn:ngsi-ld:RoadSegment:10487",
+      "posicao": 8
+    },
+    {
+      "local": "Avenida 25 de Abril — troço 11167",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 81.0,
+      "n": 5756,
+      "banda": [
+        9.6,
+        9.6
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 5756,
+        "n_com_duplicados": 5756,
+        "trocos": 1,
+        "acima_30": 567,
+        "acima_39": 184,
+        "pct_acima_30": 9.9,
+        "pct_acima_39": 3.2,
+        "v85_kmh": 26.0,
+        "n_madrugada": 85,
+        "pct_acima_30_madrugada": 17.6,
+        "pct_acima_39_madrugada": 12.9,
+        "acima_39_por_noite": 2.0,
+        "acima_30_por_dia": 81.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "segmento": "urn:ngsi-ld:RoadSegment:11167",
+      "posicao": 9
+    },
+    {
+      "local": "Parque dos Remadores Olímpicos — troço 10508",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 45.0,
+      "n": 3678,
+      "banda": [
+        6.1,
+        10.6
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 3678,
+        "n_com_duplicados": 3678,
+        "trocos": 1,
+        "acima_30": 318,
+        "acima_39": 27,
+        "pct_acima_30": 8.6,
+        "pct_acima_39": 0.7,
+        "v85_kmh": 27.0,
+        "n_madrugada": 82,
+        "pct_acima_30_madrugada": 2.4,
+        "pct_acima_39_madrugada": 0.0,
+        "acima_39_por_noite": 0.0,
+        "acima_30_por_dia": 45.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "segmento": "urn:ngsi-ld:RoadSegment:10508",
+      "posicao": 10
+    },
+    {
+      "local": "Avenida 25 de Abril — troço 11172",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 37.0,
+      "n": 2636,
+      "banda": [
+        10.4,
+        10.4
+      ],
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 2636,
+        "n_com_duplicados": 2636,
+        "trocos": 1,
+        "acima_30": 256,
+        "acima_39": 87,
+        "pct_acima_30": 9.7,
+        "pct_acima_39": 3.3,
+        "v85_kmh": 26.0,
+        "n_madrugada": 30,
+        "pct_acima_30_madrugada": 16.7,
+        "pct_acima_39_madrugada": 10.0,
+        "acima_39_por_noite": 0.0,
+        "acima_30_por_dia": 37.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [],
+      "no_ranking": true,
+      "segmento": "urn:ngsi-ld:RoadSegment:11172",
+      "posicao": 11
+    },
+    {
+      "local": "Rua de José Estévão — troço 10530",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 1.0,
+      "n": 45,
+      "banda": null,
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 45,
+        "n_com_duplicados": 45,
+        "trocos": 1,
+        "acima_30": 6,
+        "acima_39": 0,
+        "pct_acima_30": 13.3,
+        "pct_acima_39": 0.0,
+        "v85_kmh": 27.0,
+        "n_madrugada": 15,
+        "pct_acima_30_madrugada": 13.3,
+        "pct_acima_39_madrugada": 0.0,
+        "acima_39_por_noite": 0.0,
+        "acima_30_por_dia": 1.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [
+        "menos de 1 000 travessias"
+      ],
+      "no_ranking": false,
+      "segmento": "urn:ngsi-ld:RoadSegment:10530",
+      "posicao": null
+    },
+    {
+      "local": "Praça Rainha Dona Leonor — troço 10598",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 0.0,
+      "n": 49,
+      "banda": null,
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 49,
+        "n_com_duplicados": 49,
+        "trocos": 1,
+        "acima_30": 3,
+        "acima_39": 1,
+        "pct_acima_30": 6.1,
+        "pct_acima_39": 2.0,
+        "v85_kmh": 21.0,
+        "n_madrugada": 0,
+        "pct_acima_30_madrugada": null,
+        "pct_acima_39_madrugada": null,
+        "acima_39_por_noite": 0.0,
+        "acima_30_por_dia": 0.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [
+        "menos de 1 000 travessias"
+      ],
+      "no_ranking": false,
+      "segmento": "urn:ngsi-ld:RoadSegment:10598",
+      "posicao": null
+    },
+    {
+      "local": "Praça Rainha Dona Leonor — troço 11048",
+      "tipo": "troco_30",
+      "indicador": "passagens_dia_acima_30kmh",
+      "unidade": "passagens/dia",
+      "valor": 0.0,
+      "n": 2,
+      "banda": null,
+      "banda_unidade": "% acima de 30 km/h, mínimo e máximo entre dias completos",
+      "nulos": 0.0,
+      "fonte": "camara",
+      "proveniencia": "medido",
+      "detalhe": {
+        "n": 2,
+        "n_com_duplicados": 2,
+        "trocos": 1,
+        "acima_30": 0,
+        "acima_39": 0,
+        "pct_acima_30": 0.0,
+        "pct_acima_39": 0.0,
+        "v85_kmh": 18.0,
+        "n_madrugada": 0,
+        "pct_acima_30_madrugada": null,
+        "pct_acima_39_madrugada": null,
+        "acima_39_por_noite": 0.0,
+        "acima_30_por_dia": 0.0,
+        "dias": 7.0,
+        "n_radar": 0,
+        "trocos_radar": 0
+      },
+      "avisos": [
+        "menos de 1 000 travessias"
+      ],
+      "no_ranking": false,
+      "segmento": "urn:ngsi-ld:RoadSegment:11048",
+      "posicao": null
+    }
+  ],
+  "parques": [
+    {
+      "local": "Parque do dispositivo 0015",
+      "tipo": "parque",
+      "indicador": "ocupacao_de_pico",
+      "unidade": "%",
+      "valor": 83.0,
+      "n": 36,
+      "banda": [
+        81.0,
+        83.0
+      ],
+      "banda_unidade": "pico mínimo e máximo nas 9 afinações de debouncing",
+      "nulos": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "dispositivo": "0015",
+        "lugares": 36,
+        "afinacoes": 9,
+        "pico_min_lugares": 29,
+        "pico_max_lugares": 30,
+        "pico_min_pct": 81.0,
+        "pico_max_pct": 83.0,
+        "lugares_acima_da_necessidade": 0
+      },
+      "no_ranking": true,
+      "avisos": [
+        "ocupação é um mínimo provável: o ruído do sensor parte estadias longas",
+        "lugares sem eventos: estado desconhecido"
+      ],
+      "posicao": 1
+    },
+    {
+      "local": "Parque do dispositivo 0022",
+      "tipo": "parque",
+      "indicador": "ocupacao_de_pico",
+      "unidade": "%",
+      "valor": 81.0,
+      "n": 16,
+      "banda": [
+        63.0,
+        81.0
+      ],
+      "banda_unidade": "pico mínimo e máximo nas 9 afinações de debouncing",
+      "nulos": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "dispositivo": "0022",
+        "lugares": 16,
+        "afinacoes": 9,
+        "pico_min_lugares": 10,
+        "pico_max_lugares": 13,
+        "pico_min_pct": 63.0,
+        "pico_max_pct": 81.0,
+        "lugares_acima_da_necessidade": 0
+      },
+      "no_ranking": true,
+      "avisos": [
+        "ocupação é um mínimo provável: o ruído do sensor parte estadias longas",
+        "lugares sem eventos: estado desconhecido"
+      ],
+      "posicao": 2
+    },
+    {
+      "local": "Parque do dispositivo 0030",
+      "tipo": "parque",
+      "indicador": "ocupacao_de_pico",
+      "unidade": "%",
+      "valor": 70.0,
+      "n": 10,
+      "banda": [
+        60.0,
+        70.0
+      ],
+      "banda_unidade": "pico mínimo e máximo nas 9 afinações de debouncing",
+      "nulos": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "dispositivo": "0030",
+        "lugares": 10,
+        "afinacoes": 9,
+        "pico_min_lugares": 6,
+        "pico_max_lugares": 7,
+        "pico_min_pct": 60.0,
+        "pico_max_pct": 70.0,
+        "lugares_acima_da_necessidade": 1
+      },
+      "no_ranking": true,
+      "avisos": [
+        "ocupação é um mínimo provável: o ruído do sensor parte estadias longas",
+        "lugares sem eventos: estado desconhecido"
+      ],
+      "posicao": 3
+    },
+    {
+      "local": "Parque do dispositivo 0004",
+      "tipo": "parque",
+      "indicador": "ocupacao_de_pico",
+      "unidade": "%",
+      "valor": 67.0,
+      "n": 49,
+      "banda": [
+        59.0,
+        67.0
+      ],
+      "banda_unidade": "pico mínimo e máximo nas 9 afinações de debouncing",
+      "nulos": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "dispositivo": "0004",
+        "lugares": 49,
+        "afinacoes": 9,
+        "pico_min_lugares": 29,
+        "pico_max_lugares": 33,
+        "pico_min_pct": 59.0,
+        "pico_max_pct": 67.0,
+        "lugares_acima_da_necessidade": 10
+      },
+      "no_ranking": true,
+      "avisos": [
+        "ocupação é um mínimo provável: o ruído do sensor parte estadias longas",
+        "lugares sem eventos: estado desconhecido"
+      ],
+      "posicao": 4
+    },
+    {
+      "local": "Parque do dispositivo 0033",
+      "tipo": "parque",
+      "indicador": "ocupacao_de_pico",
+      "unidade": "%",
+      "valor": 67.0,
+      "n": 21,
+      "banda": [
+        67.0,
+        67.0
+      ],
+      "banda_unidade": "pico mínimo e máximo nas 9 afinações de debouncing",
+      "nulos": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "dispositivo": "0033",
+        "lugares": 21,
+        "afinacoes": 9,
+        "pico_min_lugares": 14,
+        "pico_max_lugares": 14,
+        "pico_min_pct": 67.0,
+        "pico_max_pct": 67.0,
+        "lugares_acima_da_necessidade": 4
+      },
+      "no_ranking": true,
+      "avisos": [
+        "ocupação é um mínimo provável: o ruído do sensor parte estadias longas",
+        "lugares sem eventos: estado desconhecido"
+      ],
+      "posicao": 5
+    },
+    {
+      "local": "Parque do dispositivo 0003",
+      "tipo": "parque",
+      "indicador": "ocupacao_de_pico",
+      "unidade": "%",
+      "valor": 63.0,
+      "n": 30,
+      "banda": [
+        60.0,
+        63.0
+      ],
+      "banda_unidade": "pico mínimo e máximo nas 9 afinações de debouncing",
+      "nulos": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "dispositivo": "0003",
+        "lugares": 30,
+        "afinacoes": 9,
+        "pico_min_lugares": 18,
+        "pico_max_lugares": 19,
+        "pico_min_pct": 60.0,
+        "pico_max_pct": 63.0,
+        "lugares_acima_da_necessidade": 7
+      },
+      "no_ranking": true,
+      "avisos": [
+        "ocupação é um mínimo provável: o ruído do sensor parte estadias longas",
+        "lugares sem eventos: estado desconhecido"
+      ],
+      "posicao": 6
+    },
+    {
+      "local": "Parque do dispositivo 0038",
+      "tipo": "parque",
+      "indicador": "ocupacao_de_pico",
+      "unidade": "%",
+      "valor": 55.0,
+      "n": 44,
+      "banda": [
+        50.0,
+        55.0
+      ],
+      "banda_unidade": "pico mínimo e máximo nas 9 afinações de debouncing",
+      "nulos": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "dispositivo": "0038",
+        "lugares": 44,
+        "afinacoes": 9,
+        "pico_min_lugares": 22,
+        "pico_max_lugares": 24,
+        "pico_min_pct": 50.0,
+        "pico_max_pct": 55.0,
+        "lugares_acima_da_necessidade": 15
+      },
+      "no_ranking": true,
+      "avisos": [
+        "ocupação é um mínimo provável: o ruído do sensor parte estadias longas",
+        "lugares sem eventos: estado desconhecido"
+      ],
+      "posicao": 7
+    },
+    {
+      "local": "Parque do dispositivo 0035",
+      "tipo": "parque",
+      "indicador": "ocupacao_de_pico",
+      "unidade": "%",
+      "valor": 48.0,
+      "n": 25,
+      "banda": [
+        40.0,
+        48.0
+      ],
+      "banda_unidade": "pico mínimo e máximo nas 9 afinações de debouncing",
+      "nulos": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "dispositivo": "0035",
+        "lugares": 25,
+        "afinacoes": 9,
+        "pico_min_lugares": 10,
+        "pico_max_lugares": 12,
+        "pico_min_pct": 40.0,
+        "pico_max_pct": 48.0,
+        "lugares_acima_da_necessidade": 10
+      },
+      "no_ranking": true,
+      "avisos": [
+        "ocupação é um mínimo provável: o ruído do sensor parte estadias longas",
+        "lugares sem eventos: estado desconhecido"
+      ],
+      "posicao": 8
+    },
+    {
+      "local": "Parque do dispositivo 0028",
+      "tipo": "parque",
+      "indicador": "ocupacao_de_pico",
+      "unidade": "%",
+      "valor": 42.0,
+      "n": 12,
+      "banda": [
+        42.0,
+        42.0
+      ],
+      "banda_unidade": "pico mínimo e máximo nas 9 afinações de debouncing",
+      "nulos": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "dispositivo": "0028",
+        "lugares": 12,
+        "afinacoes": 9,
+        "pico_min_lugares": 5,
+        "pico_max_lugares": 5,
+        "pico_min_pct": 42.0,
+        "pico_max_pct": 42.0,
+        "lugares_acima_da_necessidade": 6
+      },
+      "no_ranking": true,
+      "avisos": [
+        "ocupação é um mínimo provável: o ruído do sensor parte estadias longas",
+        "lugares sem eventos: estado desconhecido"
+      ],
+      "posicao": 9
+    },
+    {
+      "local": "Parque do dispositivo 0001",
+      "tipo": "parque",
+      "indicador": "ocupacao_de_pico",
+      "unidade": "%",
+      "valor": 38.0,
+      "n": 21,
+      "banda": [
+        38.0,
+        38.0
+      ],
+      "banda_unidade": "pico mínimo e máximo nas 9 afinações de debouncing",
+      "nulos": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido",
+      "detalhe": {
+        "dispositivo": "0001",
+        "lugares": 21,
+        "afinacoes": 9,
+        "pico_min_lugares": 8,
+        "pico_max_lugares": 8,
+        "pico_min_pct": 38.0,
+        "pico_max_pct": 38.0,
+        "lugares_acima_da_necessidade": 11
+      },
+      "no_ranking": true,
+      "avisos": [
+        "ocupação é um mínimo provável: o ruído do sensor parte estadias longas",
+        "lugares sem eventos: estado desconhecido"
+      ],
+      "posicao": 10
+    }
+  ]
+}
