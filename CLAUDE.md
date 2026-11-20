@@ -35,5 +35,13 @@ Lê primeiro `ARQUITETURA.md` (o que construir) e `FACTOS_DOS_DADOS.md` (número
 
 ## Por confirmar com pessoas
 - Cruzamento Av. de Araújo e Silva × Av. Artur Ravara: **semáforo confirmado** (20 nov 2026, pela equipa: há semáforos em todos os vértices da interseção). **Há botão de peões** (confirmado no mesmo dia), por isso o remédio do caso P é encurtar o tempo máximo de resposta ao botão, pelo mesmo fator. O caso P segue como principal. **Não há cronometragem:** os tempos do semáforo ficam estimados (modo sem campo, etiqueta `pressuposto`); se um dia houver medições, entram em `contracts/medicoes_campo.json`.
-- Duração do hackathon, critérios do júri, se se pode preparar antes.
 - Códigos do RST e critério de 0,4 m/s do DL 163/2006: conferir no texto legal.
+
+## Formato do hackathon (Guia de Participantes 2026)
+- **Calendário:** começou online a 16 nov; checkpoint com mentores e Sumário Executivo (PDF, máx. 2 páginas) a 18 nov, 19h00; dia presencial a 20 nov na Fábrica Centro Ciência Viva de Aveiro. Trabalhar antes do dia presencial faz parte do formato.
+- **20 nov:** 16h00 avaliação intermédia (pitch de 3 min + 2 min de perguntas, a mentores e jurado do desafio; passam 3 finalistas por desafio); **17h30 submissão** da Apresentação (PPT, pelo template) e do link do repositório (opcional), via Google Drive; 18h00 finais em palco (5 min + 3 min de perguntas).
+- **Entregáveis em português**, com menção das ferramentas utilizadas (inclui as de IA).
+- **Critérios intermédios (25% cada):** enquadramento e resposta ao desafio; facilidade de adoção; viabilidade e sustentabilidade; apresentação da solução.
+- **Critérios finais:** enquadramento e resposta ao desafio 20%; facilidade de adoção 20%; viabilidade e sustentabilidade 20%; possibilidade de replicação 20%; apresentação 10%; documentação (entregáveis) 10%.
+- **Júri do desafio #1:** um investigador do Instituto de Telecomunicações e um vereador da Câmara Municipal de Aveiro. O pitch tem de falar para os dois: rigor dos dados e decisão municipal.
+- O guião de 4 minutos do `ARQUITETURA.md` não bate com estes tempos: são precisos um de 3 e um de 5 minutos.
