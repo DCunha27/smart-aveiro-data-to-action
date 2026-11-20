@@ -5,6 +5,7 @@ Com Parquet calcula ao vivo; sem Parquet serve os JSON de results/ (modo replay)
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import re
@@ -17,7 +18,9 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from diagnose import casos, piloto
-from diagnose.ranking import abrir, diagnostico
+from fastapi.staticfiles import StaticFiles
+
+from diagnose.ranking import diagnostico, rede
 from ingest.common import PARQUET, RAIZ
 
 from .fichas import contexto
@@ -26,7 +29,6 @@ VERSAO = "dados-1"                       # entra no hash da cache: muda quando o
 RESULTADOS = RAIZ / "results"
 CACHE = RESULTADOS / "cenarios"
 ESQUEMA_CENARIO = json.loads((RAIZ / "contracts" / "cenario.schema.json").read_text(encoding="utf-8"))
-DENSO = 1000                             # observações para um segmento contar como medido
 DATA = re.compile(r"^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?)?$")
 
 app = FastAPI(title="AKATON FC — do diagnóstico ao piloto", version=VERSAO)
@@ -47,25 +49,29 @@ def ler(caminho: Path) -> dict:
 @app.get("/network")
 def network() -> dict:
     """GeoJSON dos segmentos com cobertura (medido | sem_dados; calibrado só depois do SUMO)."""
-    if not ao_vivo():
-        raise HTTPException(503, "sem Parquet: correr `python -m ingest.build`")
-    linhas = abrir().execute(f"""
-        select r.segmento, r.nome, r.geometria, round(r.vmax_ms * 3.6) limite_kmh, r.oneway,
-               coalesce(s.n, 0) n, s.sensor
-        from ref_segments r left join (select segmento, any_value(sensor) sensor, sum(n) n
-                                       from segment_source group by 1) s using (segmento)""").fetchall()
-    return {"type": "FeatureCollection", "features": [
-        {"type": "Feature", "geometry": {"type": "LineString", "coordinates": json.loads(g)},
-         "properties": {"segmento": seg, "nome": nome, "limite_kmh": lim, "oneway": ow, "observacoes": n,
-                        "fonte": {"Radar": "radar", "Camera": "camara"}.get(sensor),
-                        "cobertura": "medido" if n >= DENSO else "sem_dados"}}
-        for seg, nome, g, lim, ow, n, sensor in linhas]}
+    return rede() if ao_vivo() else ler(RESULTADOS / "network.json")
+
+
+@app.get("/cases/P/grid")
+def grelha_caso_p() -> list:
+    """Caso P para reduções do vermelho de 0% a 70%: alimenta o momento interativo."""
+    ficheiro = RESULTADOS / "caso_P_grelha.json"
+    if not ficheiro.exists():
+        if not ao_vivo():
+            raise HTTPException(503, "sem Parquet nem grelha pré-calculada")
+        ficheiro.write_text(json.dumps(casos.grelha_p(), indent=2, ensure_ascii=False), encoding="utf-8")
+    return ler(ficheiro)
+
+
+@functools.lru_cache(maxsize=1)
+def diagnostico_em_memoria(carimbo: float) -> dict:
+    return json.loads(json.dumps(diagnostico(), default=str))
 
 
 @app.get("/diagnosis")
 def diagnosis() -> dict:
-    if ao_vivo():
-        return json.loads(json.dumps(diagnostico(), default=str))
+    if ao_vivo():        # recalcula só quando o Parquet muda (são alguns segundos de consultas)
+        return diagnostico_em_memoria((PARQUET / "crossings.parquet").stat().st_mtime)
     return ler(RESULTADOS / "diagnosis.json")
 
 
@@ -161,6 +167,12 @@ def periodo(texto: str) -> tuple[str, str]:
     return partes[0], partes[1]
 
 
+@app.get("/pilot/provas")
+def provas_do_piloto() -> dict:
+    """As três provas da demo: placebo P, efeito injetado P e placebo V."""
+    return piloto.provas() if ao_vivo() else ler(RESULTADOS / "piloto_provas.json")
+
+
 @app.get("/pilot/{caso}")
 def pilot(caso: str, antes: str = "2026-11-03,2026-11-07", depois: str = "2026-11-07,2026-11-11",
           injetar: str | None = Query(None, description="pontos percentuais a retirar ao período 'depois', ou 'mde'")) -> dict:
@@ -178,12 +190,18 @@ def pilot(caso: str, antes: str = "2026-11-03,2026-11-07", depois: str = "2026-1
     return piloto.monitor(caso, periodo(antes), periodo(depois), pontos)
 
 
+INTERFACE = RAIZ / "web" / "dist"
+if INTERFACE.exists():                   # interface React compilada: `npm run build` em web/
+    app.mount("/app", StaticFiles(directory=str(INTERFACE), html=True), name="app")
+
+
 @app.get("/", response_class=HTMLResponse)
 def indice() -> str:
     return """<!DOCTYPE html><html lang="pt"><meta charset="utf-8"><title>AKATON FC</title>
 <body style="font:16px/1.6 system-ui;max-width:640px;margin:40px auto;padding:0 20px">
 <h1>AKATON FC — do diagnóstico ao piloto</h1>
 <ul>
+<li><a href="/app/"><b>Interface</b></a> (ranking, mapa, momento interativo, monitor de piloto)</li>
 <li><a href="/sheet/P">Ficha do caso P</a> (espera pedonal; <a href="/sheet/P?fator=0.75">−25%</a>, <a href="/sheet/P?fator=0.5">−50%</a>)</li>
 <li><a href="/sheet/V">Ficha do caso V</a> (velocidade na Av. 25 de Abril)</li>
 <li><a href="/sheet/E">Ficha do caso E</a> (estacionamento)</li>

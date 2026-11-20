@@ -1,0 +1,83 @@
+{
+  "P_placebo": {
+    "caso": "P",
+    "indicador": "pct_esperas_maior_45s",
+    "unidade": "%",
+    "antes": {
+      "periodo": [
+        "2026-11-03",
+        "2026-11-07"
+      ],
+      "n": 5173,
+      "valor": 7.02
+    },
+    "depois": {
+      "periodo": [
+        "2026-11-07",
+        "2026-11-11"
+      ],
+      "n": 2936,
+      "valor": 7.08
+    },
+    "diferenca_pontos": 0.07,
+    "erro_padrao_pontos": 0.59,
+    "limiar_pontos": 1.16,
+    "efeito_minimo_detetavel_pontos": 1.65,
+    "efeito_injetado_pontos": null,
+    "veredicto": "nao_mexeu"
+  },
+  "P_efeito_injetado": {
+    "caso": "P",
+    "indicador": "pct_esperas_maior_45s",
+    "unidade": "%",
+    "antes": {
+      "periodo": [
+        "2026-11-03",
+        "2026-11-07"
+      ],
+      "n": 5173,
+      "valor": 7.02
+    },
+    "depois": {
+      "periodo": [
+        "2026-11-07",
+        "2026-11-11"
+      ],
+      "n": 2936,
+      "valor": 5.42
+    },
+    "diferenca_pontos": -1.6,
+    "erro_padrao_pontos": 0.59,
+    "limiar_pontos": 1.16,
+    "efeito_minimo_detetavel_pontos": 1.65,
+    "efeito_injetado_pontos": 1.65,
+    "veredicto": "mexeu"
+  },
+  "V_placebo": {
+    "caso": "V",
+    "indicador": "pct_acima_39kmh_madrugada_radar",
+    "unidade": "%",
+    "antes": {
+      "periodo": [
+        "2026-11-03",
+        "2026-11-07"
+      ],
+      "n": 2430,
+      "valor": 35.76
+    },
+    "depois": {
+      "periodo": [
+        "2026-11-07",
+        "2026-11-11"
+      ],
+      "n": 4535,
+      "valor": 25.09
+    },
+    "diferenca_pontos": -10.67,
+    "erro_padrao_pontos": 1.2,
+    "limiar_pontos": 2.36,
+    "efeito_minimo_detetavel_pontos": 3.37,
+    "efeito_injetado_pontos": null,
+    "veredicto": "mexeu"
+  }
+}

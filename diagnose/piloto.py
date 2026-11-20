@@ -80,7 +80,12 @@ def provas() -> dict:
 
 
 def main() -> None:
-    for nome, m in provas().items():
+    import json
+
+    from ingest.common import RAIZ
+    pr = provas()
+    (RAIZ / "results" / "piloto_provas.json").write_text(json.dumps(pr, indent=2, ensure_ascii=False), encoding="utf-8")
+    for nome, m in pr.items():
         print(f"{nome}: {m['antes']['valor']}% (n={m['antes']['n']}) -> {m['depois']['valor']}% (n={m['depois']['n']}); "
               f"diferença {m['diferenca_pontos']} pontos, limiar {m['limiar_pontos']}"
               + (f", injetado {m['efeito_injetado_pontos']}" if m["efeito_injetado_pontos"] else "")

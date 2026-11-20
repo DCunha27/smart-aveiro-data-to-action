@@ -250,10 +250,29 @@ def correr(cenario: dict) -> list[dict]:
     return saida
 
 
+FATORES_GRELHA = [round(1 - i * 0.05, 2) for i in range(15)]     # 1,00 … 0,30
+
+
+def grelha_p() -> list[dict]:
+    """Caso P para uma grelha de fatores: alimenta o momento interativo sem esperar pelo servidor."""
+    saida = []
+    for f in FATORES_GRELHA:
+        k = {x["nome"]: x for x in caso_p(f)["kpis"]}
+        a = k["peoes_dia_espera_maior_30s"]
+        saida.append({"fator": f, "reducao_pct": round((1 - f) * 100),
+                      "peoes_dia": a["cenario"], "peoes_dia_max": a["banda"][1],
+                      "pct_45s": k["pct_esperas_maior_45s"]["cenario"],
+                      "horas_semana": k["horas_espera_semana"]["cenario"],
+                      "atraso_carro_s": k["atraso_medio_automovel"]["cenario"],
+                      "atraso_carro_banda": k["atraso_medio_automovel"]["banda"], "n": a["n"]})
+    return saida
+
+
 def main() -> None:
     res, fix = RAIZ / "results", RAIZ / "contracts" / "fixtures"
     fix.mkdir(exist_ok=True)
     grava = lambda pasta, nome, d: (pasta / nome).write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
+    grava(res, "caso_P_grelha.json", grelha_p())
     for f in (0.75, 0.5, 0.33):
         d = caso_p(f)
         grava(res, f"caso_P_f{int(f * 100):03d}.json", d)

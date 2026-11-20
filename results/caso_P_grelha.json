@@ -1,0 +1,212 @@
+[
+  {
+    "fator": 1.0,
+    "reducao_pct": 0,
+    "peoes_dia": 137,
+    "peoes_dia_max": 234,
+    "pct_45s": 7.0,
+    "horas_semana": 23.2,
+    "atraso_carro_s": 2.8,
+    "atraso_carro_banda": [
+      2.7,
+      3.0
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.95,
+    "reducao_pct": 5,
+    "peoes_dia": 130,
+    "peoes_dia_max": 222,
+    "pct_45s": 6.4,
+    "horas_semana": 22.1,
+    "atraso_carro_s": 2.9,
+    "atraso_carro_banda": [
+      2.8,
+      3.2
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.9,
+    "reducao_pct": 10,
+    "peoes_dia": 124,
+    "peoes_dia_max": 212,
+    "pct_45s": 5.7,
+    "horas_semana": 21.1,
+    "atraso_carro_s": 3.1,
+    "atraso_carro_banda": [
+      2.9,
+      3.3
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.85,
+    "reducao_pct": 15,
+    "peoes_dia": 117,
+    "peoes_dia_max": 200,
+    "pct_45s": 5.0,
+    "horas_semana": 20.0,
+    "atraso_carro_s": 3.2,
+    "atraso_carro_banda": [
+      3.0,
+      3.4
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.8,
+    "reducao_pct": 20,
+    "peoes_dia": 109,
+    "peoes_dia_max": 186,
+    "pct_45s": 4.4,
+    "horas_semana": 19.0,
+    "atraso_carro_s": 3.3,
+    "atraso_carro_banda": [
+      3.2,
+      3.6
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.75,
+    "reducao_pct": 25,
+    "peoes_dia": 100,
+    "peoes_dia_max": 171,
+    "pct_45s": 3.8,
+    "horas_semana": 17.9,
+    "atraso_carro_s": 3.5,
+    "atraso_carro_banda": [
+      3.3,
+      3.8
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.7,
+    "reducao_pct": 30,
+    "peoes_dia": 88,
+    "peoes_dia_max": 150,
+    "pct_45s": 3.2,
+    "horas_semana": 16.8,
+    "atraso_carro_s": 3.7,
+    "atraso_carro_banda": [
+      3.5,
+      4.0
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.65,
+    "reducao_pct": 35,
+    "peoes_dia": 78,
+    "peoes_dia_max": 133,
+    "pct_45s": 2.4,
+    "horas_semana": 15.8,
+    "atraso_carro_s": 3.9,
+    "atraso_carro_banda": [
+      3.7,
+      4.2
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.6,
+    "reducao_pct": 40,
+    "peoes_dia": 66,
+    "peoes_dia_max": 113,
+    "pct_45s": 1.5,
+    "horas_semana": 14.7,
+    "atraso_carro_s": 4.1,
+    "atraso_carro_banda": [
+      3.9,
+      4.4
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.55,
+    "reducao_pct": 45,
+    "peoes_dia": 54,
+    "peoes_dia_max": 92,
+    "pct_45s": 1.1,
+    "horas_semana": 13.6,
+    "atraso_carro_s": 4.3,
+    "atraso_carro_banda": [
+      4.1,
+      4.7
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.5,
+    "reducao_pct": 50,
+    "peoes_dia": 44,
+    "peoes_dia_max": 75,
+    "pct_45s": 0.9,
+    "horas_semana": 12.6,
+    "atraso_carro_s": 4.6,
+    "atraso_carro_banda": [
+      4.4,
+      5.0
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.45,
+    "reducao_pct": 55,
+    "peoes_dia": 34,
+    "peoes_dia_max": 58,
+    "pct_45s": 0.4,
+    "horas_semana": 11.5,
+    "atraso_carro_s": 4.9,
+    "atraso_carro_banda": [
+      4.7,
+      5.3
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.4,
+    "reducao_pct": 60,
+    "peoes_dia": 17,
+    "peoes_dia_max": 29,
+    "pct_45s": 0.1,
+    "horas_semana": 10.5,
+    "atraso_carro_s": 5.3,
+    "atraso_carro_banda": [
+      5.0,
+      5.7
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.35,
+    "reducao_pct": 65,
+    "peoes_dia": 12,
+    "peoes_dia_max": 21,
+    "pct_45s": 0.0,
+    "horas_semana": 9.4,
+    "atraso_carro_s": 5.7,
+    "atraso_carro_banda": [
+      5.4,
+      6.1
+    ],
+    "n": 8109
+  },
+  {
+    "fator": 0.3,
+    "reducao_pct": 70,
+    "peoes_dia": 5,
+    "peoes_dia_max": 9,
+    "pct_45s": 0.0,
+    "horas_semana": 8.3,
+    "atraso_carro_s": 6.2,
+    "atraso_carro_banda": [
+      5.8,
+      6.7
+    ],
+    "n": 8109
+  }
+]

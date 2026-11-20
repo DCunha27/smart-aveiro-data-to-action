@@ -75,8 +75,11 @@ def ranking_passadeiras(c) -> list[dict]:
     resumo = linhas(c, "select * from crosswalk_summary")
     grupos = [(f"Passadeira {s['passadeira']} — {s['rua']}", (s["passadeira"],), "passadeira", s) for s in resumo]
     grupos += [(nome, ids, "cruzamento", None) for nome, ids in CRUZAMENTOS.items()]
+    onde_esta = {s["passadeira"]: (s["lon"], s["lat"]) for s in resumo}
     for local, ids, tipo, s in grupos:
         e = esperas(c, "passadeira in (" + ",".join(f"'{i}'" for i in ids) + ")")
+        pts = [onde_esta[i] for i in ids if onde_esta.get(i, (None,))[0] is not None]
+        e["coordenadas"] = [sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)] if pts else None
         avisos = []
         if s and not s["suficiente"]:
             avisos.append(f"só {s['dias_com_dados']} dias com dados (mínimo 5): fora do ranking")
@@ -167,10 +170,11 @@ def ocupacao(c) -> list[dict]:
                               cast(d1 as timestamptz) - interval '30 minutes', interval '1 hour')) h from lim),
         o as (select fusao_s, minimo_min, dispositivo, h, count(distinct lugar) occ
               from parking_stays join hrs on t0 <= h and t1 > h group by all),
-        cap as (select dispositivo, count(*) lugares from parking_spots group by 1),
+        cap as (select dispositivo, count(*) lugares, avg(lon) lon, avg(lat) lat from parking_spots group by 1),
         pico as (select fusao_s, minimo_min, dispositivo, max(occ) pico from o group by all)
         select dispositivo, lugares, count(*) afinacoes, min(pico) pico_min_lugares, max(pico) pico_max_lugares,
-               round(100.0 * min(pico) / lugares) pico_min_pct, round(100.0 * max(pico) / lugares) pico_max_pct
+               round(100.0 * min(pico) / lugares) pico_min_pct, round(100.0 * max(pico) / lugares) pico_max_pct,
+               [any_value(lon), any_value(lat)] coordenadas
         from pico join cap using (dispositivo) group by 1, 2 order by 1""")
 
 
@@ -201,6 +205,24 @@ def ordenar(ls: list[dict]) -> list[dict]:
     return ls
 
 
+DENSO = 1000    # observações da fonte para um segmento contar como medido
+
+
+def rede(c=None) -> dict:
+    """GeoJSON dos segmentos com cobertura (medido | sem_dados; calibrado só depois do SUMO)."""
+    ls = (c or abrir()).execute("""
+        select r.segmento, r.nome, r.geometria, round(r.vmax_ms * 3.6) limite_kmh, r.oneway,
+               coalesce(s.n, 0) n, s.sensor
+        from ref_segments r left join (select segmento, any_value(sensor) sensor, sum(n) n
+                                       from segment_source group by 1) s using (segmento)""").fetchall()
+    return {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "geometry": {"type": "LineString", "coordinates": json.loads(g)},
+         "properties": {"segmento": seg, "nome": nome, "limite_kmh": lim, "oneway": ow, "observacoes": n,
+                        "fonte": {"Radar": "radar", "Camera": "camara"}.get(sensor),
+                        "cobertura": "medido" if n >= DENSO else "sem_dados"}}
+        for seg, nome, g, lim, ow, n, sensor in ls]}
+
+
 def diagnostico() -> dict:
     c = abrir()
     ini, fim = c.execute("select min(ts), max(ts) from crossings").fetchone()
@@ -218,6 +240,7 @@ def main() -> None:
     d = diagnostico()
     destino = RAIZ / "results" / "diagnosis.json"
     destino.write_text(json.dumps(d, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    (RAIZ / "results" / "network.json").write_text(json.dumps(rede(), ensure_ascii=False), encoding="utf-8")
     for titulo, chave in (("PASSADEIRAS (peões/dia com espera > 30 s)", "passadeiras"),
                           ("LIMITE 30 (passagens/dia acima de 30 km/h)", "velocidade"),
                           ("PARQUES (pico de ocupação, %)", "parques")):

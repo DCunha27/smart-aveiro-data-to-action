@@ -47,7 +47,11 @@
           12.6
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 1448
+        "travessia_rejeitada": 1448,
+        "coordenadas": [
+          -8.653251866431543,
+          40.63691888440552
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -89,7 +93,11 @@
           18.8
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 433
+        "travessia_rejeitada": 433,
+        "coordenadas": [
+          -8.653222421793766,
+          40.63693066284256
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -131,7 +139,11 @@
           9.8
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 1015
+        "travessia_rejeitada": 1015,
+        "coordenadas": [
+          -8.653281311069321,
+          40.63690710596847
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -173,7 +185,11 @@
           17.2
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 520
+        "travessia_rejeitada": 520,
+        "coordenadas": [
+          -8.648365702588032,
+          40.63241878499652
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -215,7 +231,11 @@
           1.6
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 3587
+        "travessia_rejeitada": 3587,
+        "coordenadas": [
+          -8.648522269252416,
+          40.63759092827607
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -257,7 +277,11 @@
           4.2
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 895
+        "travessia_rejeitada": 895,
+        "coordenadas": [
+          -8.648613504712042,
+          40.63248008066289
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -299,7 +323,11 @@
           1.9
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 5607
+        "travessia_rejeitada": 5607,
+        "coordenadas": [
+          -8.648587207829241,
+          40.63277544201422
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -341,7 +369,11 @@
           0.9
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 950
+        "travessia_rejeitada": 950,
+        "coordenadas": [
+          -8.639888574259153,
+          40.64315541856227
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -383,7 +415,11 @@
           0.4
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 1284
+        "travessia_rejeitada": 1284,
+        "coordenadas": [
+          -8.654548721987178,
+          40.63037104597829
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -425,7 +461,11 @@
           0.9
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 689
+        "travessia_rejeitada": 689,
+        "coordenadas": [
+          -8.653326895191618,
+          40.63713820978077
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -467,7 +507,11 @@
           0.1
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 3272
+        "travessia_rejeitada": 3272,
+        "coordenadas": [
+          -8.653827251342861,
+          40.63031987389119
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -509,7 +553,11 @@
           0.0
         ],
         "dias_completos": 3,
-        "travessia_rejeitada": 313
+        "travessia_rejeitada": 313,
+        "coordenadas": [
+          -8.660552640735423,
+          40.63486387157255
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -551,7 +599,11 @@
           0.5
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 277
+        "travessia_rejeitada": 277,
+        "coordenadas": [
+          -8.639729577592231,
+          40.64350432639569
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -593,7 +645,11 @@
           0.3
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 502
+        "travessia_rejeitada": 502,
+        "coordenadas": [
+          -8.65670913808123,
+          40.64047056263852
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -635,7 +691,11 @@
           0.2
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 935
+        "travessia_rejeitada": 935,
+        "coordenadas": [
+          -8.643288351264813,
+          40.63994732003005
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -677,7 +737,11 @@
           0.0
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 332
+        "travessia_rejeitada": 332,
+        "coordenadas": [
+          -8.648570009656165,
+          40.6374348343378
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -719,7 +783,11 @@
           0.0
         ],
         "dias_completos": 5,
-        "travessia_rejeitada": 226
+        "travessia_rejeitada": 226,
+        "coordenadas": [
+          -8.653893669926383,
+          40.63071575102187
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -761,7 +829,11 @@
           0.0
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 796
+        "travessia_rejeitada": 796,
+        "coordenadas": [
+          -8.654257038837684,
+          40.63089001880545
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -803,7 +875,11 @@
           0.0
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 2154
+        "travessia_rejeitada": 2154,
+        "coordenadas": [
+          -8.648489940130325,
+          40.63283399227548
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -845,7 +921,11 @@
           0.0
         ],
         "dias_completos": 5,
-        "travessia_rejeitada": 252
+        "travessia_rejeitada": 252,
+        "coordenadas": [
+          -8.657601245993451,
+          40.64125082944344
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -887,7 +967,11 @@
           0.0
         ],
         "dias_completos": 6,
-        "travessia_rejeitada": 441
+        "travessia_rejeitada": 441,
+        "coordenadas": [
+          -8.643428814756321,
+          40.63954814277265
+        ]
       },
       "avisos": [],
       "no_ranking": true,
@@ -929,7 +1013,11 @@
           15.6
         ],
         "dias_completos": 1,
-        "travessia_rejeitada": 474
+        "travessia_rejeitada": 474,
+        "coordenadas": [
+          -8.646543322202445,
+          40.63604686899526
+        ]
       },
       "avisos": [
         "só 2 dias com dados (mínimo 5): fora do ranking"
@@ -973,7 +1061,11 @@
           3.3
         ],
         "dias_completos": 1,
-        "travessia_rejeitada": 302
+        "travessia_rejeitada": 302,
+        "coordenadas": [
+          -8.646809423912194,
+          40.63619026085878
+        ]
       },
       "avisos": [
         "só 2 dias com dados (mínimo 5): fora do ranking"
@@ -1017,7 +1109,11 @@
           3.8
         ],
         "dias_completos": 1,
-        "travessia_rejeitada": 255
+        "travessia_rejeitada": 255,
+        "coordenadas": [
+          -8.646844594933928,
+          40.63607292941955
+        ]
       },
       "avisos": [
         "só 2 dias com dados (mínimo 5): fora do ranking"
@@ -1061,7 +1157,11 @@
           0.3
         ],
         "dias_completos": 1,
-        "travessia_rejeitada": 266
+        "travessia_rejeitada": 266,
+        "coordenadas": [
+          -8.646599939428993,
+          40.63615558653758
+        ]
       },
       "avisos": [
         "só 2 dias com dados (mínimo 5): fora do ranking"
@@ -1808,6 +1908,10 @@
         "pico_max_lugares": 30,
         "pico_min_pct": 81.0,
         "pico_max_pct": 83.0,
+        "coordenadas": [
+          -8.656079483999997,
+          40.64457944986111
+        ],
         "lugares_acima_da_necessidade": 0
       },
       "no_ranking": true,
@@ -1840,6 +1944,10 @@
         "pico_max_lugares": 13,
         "pico_min_pct": 63.0,
         "pico_max_pct": 81.0,
+        "coordenadas": [
+          -8.643572962875,
+          40.63926777843751
+        ],
         "lugares_acima_da_necessidade": 0
       },
       "no_ranking": true,
@@ -1872,6 +1980,10 @@
         "pico_max_lugares": 7,
         "pico_min_pct": 60.0,
         "pico_max_pct": 70.0,
+        "coordenadas": [
+          -8.646326243699999,
+          40.635719364399996
+        ],
         "lugares_acima_da_necessidade": 1
       },
       "no_ranking": true,
@@ -1904,6 +2016,10 @@
         "pico_max_lugares": 33,
         "pico_min_pct": 59.0,
         "pico_max_pct": 67.0,
+        "coordenadas": [
+          -8.65790506967347,
+          40.64139008926531
+        ],
         "lugares_acima_da_necessidade": 10
       },
       "no_ranking": true,
@@ -1936,6 +2052,10 @@
         "pico_max_lugares": 14,
         "pico_min_pct": 67.0,
         "pico_max_pct": 67.0,
+        "coordenadas": [
+          -8.648370563761906,
+          40.63240824171429
+        ],
         "lugares_acima_da_necessidade": 4
       },
       "no_ranking": true,
@@ -1968,6 +2088,10 @@
         "pico_max_lugares": 19,
         "pico_min_pct": 60.0,
         "pico_max_pct": 63.0,
+        "coordenadas": [
+          -8.657640123966669,
+          40.640493314266664
+        ],
         "lugares_acima_da_necessidade": 7
       },
       "no_ranking": true,
@@ -2000,6 +2124,10 @@
         "pico_max_lugares": 24,
         "pico_min_pct": 50.0,
         "pico_max_pct": 55.0,
+        "coordenadas": [
+          -8.639652394136364,
+          40.64311229302273
+        ],
         "lugares_acima_da_necessidade": 15
       },
       "no_ranking": true,
@@ -2032,6 +2160,10 @@
         "pico_max_lugares": 12,
         "pico_min_pct": 40.0,
         "pico_max_pct": 48.0,
+        "coordenadas": [
+          -8.654791552559999,
+          40.630415920519994
+        ],
         "lugares_acima_da_necessidade": 10
       },
       "no_ranking": true,
@@ -2064,6 +2196,10 @@
         "pico_max_lugares": 5,
         "pico_min_pct": 42.0,
         "pico_max_pct": 42.0,
+        "coordenadas": [
+          -8.648692666666667,
+          40.63728158333333
+        ],
         "lugares_acima_da_necessidade": 6
       },
       "no_ranking": true,
@@ -2096,6 +2232,10 @@
         "pico_max_lugares": 8,
         "pico_min_pct": 38.0,
         "pico_max_pct": 38.0,
+        "coordenadas": [
+          -8.66073694638095,
+          40.63426996142857
+        ],
         "lugares_acima_da_necessidade": 11
       },
       "no_ranking": true,

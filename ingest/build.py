@@ -175,7 +175,10 @@ def passadeiras(c, raw: Path, onde: str, rel: dict) -> None:
                coalesce({num('traverse_time')} < {TRAVESSIA_MINIMA_S}, false) travessia_rejeitada
         from {ler_csv(raw / 'smartcrosswalk.csv')}){onde}""")
     c.execute(f"""create table crosswalk_summary as
-        select passadeira, any_value(r.roadName) rua, count(*) n, sum((espera is null)::int) nulos,
+        select passadeira, any_value(r.roadName) rua,
+               any_value(cast(json_extract(r.location, '$.coordinates[0][0][0]') as double)) lon,
+               any_value(cast(json_extract(r.location, '$.coordinates[0][0][1]') as double)) lat,
+               count(*) n, sum((espera is null)::int) nulos,
                round(100.0 * avg((espera is null)::int), 1) pct_nulos,
                sum(travessia_rejeitada::int) rejeitadas, count(distinct cast(ts as date)) dias_com_dados,
                count(distinct cast(ts as date)) >= {DIAS_MINIMOS_PASSADEIRA} suficiente
@@ -188,12 +191,13 @@ def passadeiras(c, raw: Path, onde: str, rel: dict) -> None:
 
 def estacionamento(c, raw: Path, onde: str, rel: dict) -> None:
     # recv (hora de chegada) desempata eventos do mesmo lugar no mesmo segundo: resultado determinístico.
-    c.execute(f"""create table pk as select lugar, estado, dispositivo, epoch(ts) t, epoch(recv) recv from (
+    c.execute(f"""create table pk as select lugar, estado, dispositivo, epoch(ts) t, epoch(recv) recv, lon, lat from (
         select right(entityId, 4) lugar, {txt('status')} estado, right({txt('refDevice')}, 4) dispositivo, {ts()} ts,
-               {ts('recvTime')} recv
+               {ts('recvTime')} recv, {num('location.coordinates[0]')} lon, {num('location.coordinates[1]')} lat
         from {ler_csv(raw / 'smartparking.csv')}){onde}""")
     c.execute("""create table parking_spots as
-        select lugar, any_value(dispositivo) dispositivo, count(*) n_eventos from pk group by 1""")
+        select lugar, any_value(dispositivo) dispositivo, count(*) n_eventos,
+               any_value(lon) lon, any_value(lat) lat from pk group by 1""")
     # Intervalos ocupados reconstruídos a partir da sequência de eventos de cada lugar.
     c.execute("""create table iv as select * from (
         select lugar, dispositivo, estado, t t0, lead(t) over (partition by lugar order by t, recv, estado) t1 from pk)

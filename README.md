@@ -31,6 +31,12 @@ No Windows: `python -m venv .venv` e `.venv\Scripts\pip install duckdb pytz pyar
 | `GET /sheet/{id}` | Ficha de uma página em HTML; `id` de um cenário, ou `P`, `V`, `E` (`/sheet/P?fator=0.75`) |
 | `GET /pilot/{caso}?antes=a,b&depois=c,d&injetar=mde` | Monitor de piloto para os casos P e V |
 
+## Interface React
+Precisa de Node.js. Em `web/`: `npm install` e `npm run build`; a API passa a servir a interface em `http://localhost:8000/app/`.
+Para desenvolver com recarga automática: API a correr em `:8000` e `npm run dev` em `web/`.
+Tem o ranking com mapa (sem mosaicos externos: funciona sem internet), o momento interativo do caso P e o monitor de piloto.
+Sem Parquet, a API serve os JSON de `results/` (modo replay), gerados por `diagnose.ranking`, `diagnose.casos` e `diagnose.piloto`.
+
 Os esquemas JSON estão descritos em `contracts/ESQUEMAS.md`.
 
 ## Pastas

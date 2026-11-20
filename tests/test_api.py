@@ -57,6 +57,15 @@ def test_cenario_resultado_e_ficha():
     assert "encurtado em 50%" in html and "pelo menos 137" in html and "14.5 km/h" in html
 
 
+def test_dados_da_interface():
+    g = cliente.get("/cases/P/grid").json()
+    assert [x["reducao_pct"] for x in g][:3] == [0, 5, 10]
+    assert {x["reducao_pct"]: x["peoes_dia"] for x in g}[50] == 44 and g[0]["peoes_dia"] == 137
+    assert set(cliente.get("/pilot/provas").json()) == {"P_placebo", "P_efeito_injetado", "V_placebo"}
+    d = cliente.get("/diagnosis").json()
+    assert d["passadeiras"][0]["detalhe"]["coordenadas"] and d["parques"][0]["detalhe"]["coordenadas"]
+
+
 def test_cenario_invalido():
     mau = {"nome": "x", "janela": {"tipo_dia": "util", "hora": 17},
            "alteracoes": [{"tipo": "vermelho_pedonal", "passadeiras": ["0011') or 1=1 --"], "fator": 0.5}]}
