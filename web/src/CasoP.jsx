@@ -7,7 +7,7 @@ function Dica({ active, payload }) {
   const d = payload[0].payload;
   return (
     <div className="dica">
-      <b>Vermelho {d.reducao_pct === 0 ? "como hoje" : `−${d.reducao_pct}%`}</b>
+      <b>Resposta ao botão {d.reducao_pct === 0 ? "como hoje" : `−${d.reducao_pct}%`}</b>
       <div>{n(d.peoes_dia)} peões/dia esperam mais de 30 s</div>
       <div className="nota">até {n(d.peoes_dia_max)} se os não medidos esperam igual</div>
     </div>
@@ -36,7 +36,7 @@ export default function CasoP({ grelha }) {
   return (
     <div className="caso-p">
       <div className="controlo">
-        <label htmlFor="reducao">Redução do vermelho pedonal: <b>{d.reducao_pct === 0 ? "nenhuma (hoje)" : `−${d.reducao_pct}%`}</b></label>
+        <label htmlFor="reducao">Redução do tempo de resposta ao botão de peões: <b>{d.reducao_pct === 0 ? "nenhuma (hoje)" : `−${d.reducao_pct}%`}</b></label>
         <input id="reducao" type="range" min={0} max={dados.length - 1} step={1} value={i}
           onChange={(e) => setI(Number(e.target.value))} />
         <a className="botao" href={`/sheet/P?fator=${d.fator}`} target="_blank">Abrir a ficha deste cenário</a>
@@ -53,7 +53,7 @@ export default function CasoP({ grelha }) {
 
       <figure className="grafico">
         <figcaption>
-          <b>Peões por dia que esperam mais de 30 s, conforme a redução do vermelho</b>
+          <b>Peões por dia que esperam mais de 30 s, conforme a redução do tempo de resposta ao botão</b>
           <span className="legenda">
             <span><i className="linha" style={{ background: "var(--series-1)" }} /> Só os peões com espera medida (mínimo)</span>
             <span><i className="faixa" /> Até aqui, se os não medidos esperam igual</span>
@@ -64,7 +64,7 @@ export default function CasoP({ grelha }) {
             <CartesianGrid vertical={false} stroke="var(--grid)" />
             <XAxis dataKey="reducao_pct" tickFormatter={(v) => (v === 0 ? "hoje" : `−${v}%`)} stroke="var(--axis)"
               tick={{ fill: "var(--text-muted)", fontSize: 12 }} tickLine={false}
-              label={{ value: "Redução do vermelho pedonal", position: "insideBottom", offset: -12, fill: "var(--text-secondary)", fontSize: 12 }} />
+              label={{ value: "Redução do tempo máximo de resposta ao botão", position: "insideBottom", offset: -12, fill: "var(--text-secondary)", fontSize: 12 }} />
             <YAxis stroke="var(--axis)" tick={{ fill: "var(--text-muted)", fontSize: 12 }} tickLine={false} axisLine={false} width={40} />
             <Tooltip content={<Dica />} cursor={{ stroke: "var(--axis)" }} />
             <Area dataKey="banda" stroke="none" fill="var(--series-1)" fillOpacity={0.16} isAnimationActive={false} activeDot={false} />
@@ -76,9 +76,10 @@ export default function CasoP({ grelha }) {
         </ResponsiveContainer>
       </figure>
       <p className="nota">
-        Cálculo direto sobre {n(hoje.n)} esperas medidas: a espera de quem hoje espera mais de 5 s escala com o vermelho; os
-        outros passam como hoje. O fator real depende do ciclo cronometrado no local. O atraso automóvel é a fórmula de
-        Webster com o vermelho estimado, por isso leva a etiqueta <span className="tag pressuposto">pressuposto</span>.
+        O cruzamento tem semáforos com botão de peões em todos os vértices. Cálculo direto sobre {n(hoje.n)} esperas
+        medidas: a espera de quem hoje espera mais de 5 s escala com o tempo de resposta ao botão; os outros passam como
+        hoje. Os tempos do semáforo não foram cronometrados: o atraso automóvel é a fórmula de Webster com o vermelho
+        estimado a partir das esperas, por isso leva a etiqueta <span className="tag pressuposto">pressuposto</span>.
       </p>
     </div>
   );

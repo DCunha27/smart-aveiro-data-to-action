@@ -136,14 +136,14 @@ def caso_p(fator: float = 0.5, passadeiras=CRUZAMENTOS[CRUZAMENTO_P], campo: dic
     custo, avisos_custo = custo_automovel(c, mist, fator, campo)
     kpis.append(custo)
     avisos = [
-        f"Cenário: a espera de quem hoje espera mais de {ESPERA_MINIMA_S} s escala por {fator}; "
-        "o fator real depende do ciclo cronometrado no local",
+        f"Cenário: a espera de quem hoje espera mais de {ESPERA_MINIMA_S} s escala por {fator}, o fator aplicado ao "
+        "tempo máximo de resposta ao botão de peões",
         f"Banda do primeiro KPI: {kpis[0]['banda'][0]} se os peões sem espera medida não esperam; "
         f"até {kpis[0]['banda'][1]} se esperam como os medidos (nulos: {hoje['nulos_pct']}%)",
         "Modelo de mistura: " + "; ".join(
             f"{m['passadeira']}: {m['pct_espera']}% esperam, média {m['media_s']} s, p95 {m['p95_s']:.0f} s" for m in mist),
-        "Semáforo confirmado no cruzamento (em todos os vértices). Por confirmar no local: se há botão de peões, "
-        "que decide entre encurtar o vermelho e encurtar o tempo de resposta ao botão",
+        "Confirmado no local: semáforos em todos os vértices do cruzamento e botão de peões. "
+        "Os tempos do semáforo não foram cronometrados: usam-se valores estimados a partir das esperas medidas",
         "Verde pedonal face ao DL 163/2006 (largura ÷ 0,4 m/s): precisa da largura medida no local",
     ] + avisos_custo
     piloto = {

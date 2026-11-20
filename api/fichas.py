@@ -35,19 +35,21 @@ FICHAS = {
     "P": {
         "titulo": "Espera pedonal no cruzamento Av. de Araújo e Silva × Av. Artur Ravara",
         "local": "Cruzamento Av. de Araújo e Silva × Av. Artur Ravara (passadeiras 0011 e 0012)",
-        "sinal": "Semáforos existentes em todos os vértices do cruzamento: alteração dos tempos, sem sinal novo",
+        "sinal": "Semáforos com botão de peões em todos os vértices do cruzamento: reduzir o tempo máximo de resposta "
+                 "ao botão, sem sinal novo",
         "rst": f"Sinalização luminosa; artigo aplicável do RST {POR_CONFERIR}",
         "ganha": ["Peões: menos espera longa e menos atravessamentos no vermelho"],
         "perde": ["Automobilistas nas aproximações: mais atraso por veículo (linha do quadro)",
                   "Autocarros e pesados nas aproximações: mesmo atraso; contagem por medir neste cruzamento"],
-        "verificar": ["Se há botão de peões (decide entre encurtar o vermelho e o tempo de resposta ao botão)",
-                      "Ciclo, verde e vermelho cronometrados em duas alturas"] + VERIFICAR,
+        "verificar": ["Tempo de resposta ao botão programado hoje no controlador (não foi cronometrado)"] + VERIFICAR,
         "acessibilidade": "Verde pedonal ≥ largura ÷ 0,4 m/s (DL 163/2006, " + POR_CONFERIR
                           + "): precisa da largura medida no local.",
         "custo": "Centenas de euros: reprogramação do controlador",
         "aprovacao": "Ato de gestão corrente da entidade que gere o controlador (a preencher)",
         "limites": ["Uma semana de novembro: chega para propor um piloto, não para decidir em definitivo",
-                    "Quase metade das travessias não tem espera medida"],
+                    "Quase metade das travessias não tem espera medida",
+                    "Tempos do semáforo estimados, não cronometrados: o alvo do piloto confirma-se com o valor "
+                    "programado no controlador"],
     },
     "V": {
         "titulo": "Velocidade na Av. 25 de Abril (limite 30 km/h)",
@@ -112,7 +114,8 @@ def recomendacao(r: dict) -> str:
         a = k["peoes_dia_espera_maior_30s"]
         fator = next((x["fator"] for x in (r.get("cenario") or {}).get("alteracoes", []) if x["tipo"] == "vermelho_pedonal"), None)
         corte = f" em {round((1 - fator) * 100)}%" if fator else ""
-        return (f"Fazer um piloto de {r['piloto']['duracao_semanas']} semanas com o vermelho pedonal encurtado{corte}: "
+        return (f"Fazer um piloto de {r['piloto']['duracao_semanas']} semanas com o tempo máximo de resposta ao botão "
+                f"de peões encurtado{corte}: "
                 f"os peões que esperam mais de 30 s passam de pelo menos {numero(a['base'])} para cerca de "
                 f"{numero(a['cenario'])} por dia.")
     if r["caso"] == "C":

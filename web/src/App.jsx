@@ -73,7 +73,7 @@ export default function App() {
       </section>
 
       <section>
-        <h2>2. Remédio — encurtar o vermelho pedonal no cruzamento Av. de Araújo e Silva × Av. Artur Ravara</h2>
+        <h2>2. Remédio — responder mais depressa ao botão de peões no cruzamento Av. de Araújo e Silva × Av. Artur Ravara</h2>
         <CasoP grelha={dados.grelha} />
       </section>
 

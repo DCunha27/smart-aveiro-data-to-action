@@ -34,6 +34,6 @@ Lê primeiro `ARQUITETURA.md` (o que construir) e `FACTOS_DOS_DADOS.md` (número
 5. API FastAPI, ficha em HTML (Jinja), interface React em modo replay.
 
 ## Por confirmar com pessoas
-- Cruzamento Av. de Araújo e Silva × Av. Artur Ravara: **semáforo confirmado** (20 nov 2026, pela equipa: há semáforos em todos os vértices da interseção). O caso P segue como principal. Falta saber se há botão de peões e cronometrar ciclo, verde e vermelho (`contracts/medicoes_campo.json`).
+- Cruzamento Av. de Araújo e Silva × Av. Artur Ravara: **semáforo confirmado** (20 nov 2026, pela equipa: há semáforos em todos os vértices da interseção). **Há botão de peões** (confirmado no mesmo dia), por isso o remédio do caso P é encurtar o tempo máximo de resposta ao botão, pelo mesmo fator. O caso P segue como principal. **Não há cronometragem:** os tempos do semáforo ficam estimados (modo sem campo, etiqueta `pressuposto`); se um dia houver medições, entram em `contracts/medicoes_campo.json`.
 - Duração do hackathon, critérios do júri, se se pode preparar antes.
 - Códigos do RST e critério de 0,4 m/s do DL 163/2006: conferir no texto legal.
