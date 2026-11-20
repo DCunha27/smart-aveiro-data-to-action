@@ -44,14 +44,20 @@ def test_diagnosis():
     assert len(d["parques"]) == 10
 
 
-def test_cenario_resultado_e_ficha():
+def test_cenario_resultado_e_ficha(monkeypatch):
+    # O caso C corre o SUMO durante minutos: aqui fica um resultado pendente no lugar dele.
+    import api.main
+    from diagnose import casos
+    monkeypatch.setattr(api.main, "CACHE", RAIZ / "results" / "cenarios_teste")
+    monkeypatch.setattr(api.main, "resultado_c", lambda cen: casos.resultado("C", [], None, [], cen)
+                        | {"metodo": "sumo", "estado": "pendente"})
     r = cliente.post("/scenarios", json=CENARIO)
     assert r.status_code == 202
     ident = r.json()["id"]
     estado = esperar(ident)
     assert estado["estado"] == "ok"
     assert [x["caso"] for x in estado["resultados"]] == ["P", "C"]
-    assert estado["resultados"][1]["estado"] == "pendente"          # caso C: SUMO por construir
+    assert estado["resultados"][1]["estado"] == "pendente"
     assert cliente.post("/scenarios", json=CENARIO).json() == {"id": ident, "estado": "ok"}   # cache
     html = cliente.get(f"/sheet/{ident}").text
     assert "encurtado em 50%" in html and "pelo menos 137" in html and "14.5 km/h" in html

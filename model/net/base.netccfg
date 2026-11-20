@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-20T11:20:14.547502+00:00 by Eclipse SUMO netconvert 1.28.0
+-->
+
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="C:\Users\User\Desktop\akaton-aveiro\akaton-aveiro\model\net\base.nod.xml"/>
+        <edge-files value="C:\Users\User\Desktop\akaton-aveiro\akaton-aveiro\model\net\base.edg.xml"/>
+        <connection-files value="C:\Users\User\Desktop\akaton-aveiro\akaton-aveiro\model\net\base.con.xml"/>
+        <tllogic-files value="C:\Users\User\Desktop\akaton-aveiro\akaton-aveiro\model\net\base.tll.xml"/>
+        <type-files value="C:\Users\User\Desktop\akaton-aveiro\akaton-aveiro\model\net\base.typ.xml"/>
+        <osm-files value="C:\Users\User\Desktop\akaton-aveiro\akaton-aveiro\model\osm\caixa.osm.xml"/>
+    </input>
+
+    <output>
+        <output.street-names value="true"/>
+        <output.original-names value="true"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <processing>
+        <geometry.remove value="true"/>
+        <roundabouts.guess value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.discard-simple value="true"/>
+        <tls.join value="true"/>
+        <tls.guess-signals value="true"/>
+        <tls.default-type value="static"/>
+    </tls_building>
+
+    <ramp_guessing>
+        <ramps.guess value="true"/>
+    </ramp_guessing>
+
+    <edge_removal>
+        <keep-edges.by-vclass value="passenger"/>
+        <remove-edges.isolated value="true"/>
+    </edge_removal>
+
+    <junctions>
+        <no-turnarounds.except-deadend value="true"/>
+        <junctions.join value="true"/>
+        <junctions.corner-detail value="5"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>

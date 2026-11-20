@@ -21,6 +21,9 @@ NOMES_KPI = {
     "pct_acima_30kmh": "Passagens acima de 30 km/h, todo o dia",
     "pct_acima_39kmh": "Passagens acima de 39 km/h, todo o dia",
     "v85": "Velocidade que 85% não ultrapassam",
+    "veic_h_no_sentido_fechado": "Veículos por hora no sentido que fecha",
+    "tempo_medio_de_viagem": "Tempo médio de viagem na caixa (minutos)",
+    "pct_arestas_medidas_geh_menor_5": "Arestas medidas com GEH < 5 na base (%)",
     "pico_de_ocupacao_maximo": "Pico de ocupação do parque mais cheio",
     "lugares_acima_da_necessidade": "Lugares acima da necessidade (pico ≤ 85%)",
 }
@@ -61,6 +64,22 @@ FICHAS = {
         "limites": ["O efeito da medida na velocidade não é estimado: mede-se no piloto",
                     "Sem dados de sinistralidade (a pedir à ANSR)"],
     },
+    "C": {
+        "titulo": "Circulação na Av. 25 de Abril: sentido único com ciclovia",
+        "local": "Av. 25 de Abril, troços com limite 30 km/h (dois sentidos, uma via cada)",
+        "sinal": "Opção 1: sentido único, com a via libertada para ciclovia ou passeio. "
+                 "Opção 2: manter os dois sentidos com a acalmia do caso V",
+        "rst": f"Sinais de sentido proibido e de via de sentido único; códigos do RST {POR_CONFERIR}",
+        "ganha": ["Peões e ciclistas: cerca de 1 km de via libertada"],
+        "perde": ["Automobilistas do sentido fechado: desvio por ruas paralelas",
+                  "Autocarros e pesados do sentido fechado (linha de afetados)",
+                  "Moradores das ruas que recebem o desvio"],
+        "verificar": ["Percursos dos autocarros no sentido fechado", "Acesso de emergência à Rua dos Bombeiros Voluntários"] + VERIFICAR,
+        "acessibilidade": None,
+        "custo": "Dezenas de milhares de euros: sinalização, marcação e ciclovia",
+        "aprovacao": "Deliberação e postura de trânsito",
+        "limites": ["Sem origem-destino nem viragens medidas: para onde vai o tráfego é saída de modelo"],
+    },
     "E": {
         "titulo": "Folga de estacionamento nos 10 parques instrumentados",
         "local": "264 lugares em 10 parques com sensor de lugar",
@@ -95,6 +114,11 @@ def recomendacao(r: dict) -> str:
         return (f"Fazer um piloto de {r['piloto']['duracao_semanas']} semanas com o vermelho pedonal encurtado{corte}: "
                 f"os peões que esperam mais de 30 s passam de pelo menos {numero(a['base'])} para cerca de "
                 f"{numero(a['cenario'])} por dia.")
+    if r["caso"] == "C":
+        if r["validacao"] != "passou":
+            return ("Para já, manter os dois sentidos com a acalmia do caso V (opção 2): o modelo de circulação ainda é "
+                    "ilustrativo e não chega para recomendar o sentido único.")
+        return "Comparar o sentido único com ciclovia contra manter os dois sentidos com acalmia, com os desvios abaixo."
     if r["caso"] == "V":
         return (f"Fazer um piloto de acalmia compatível com autocarros, com {r['piloto']['duracao_semanas']} semanas de "
                 f"linha de base e uma rua de controlo: de madrugada, {numero(k['pct_acima_39kmh_madrugada']['base'])}% das "
@@ -114,6 +138,12 @@ def evidencia(r: dict) -> list[str]:
                 f"uma em cada {um_em} das que os sensores mediram.",
                 f"{numero(b['base'])}% das travessias medidas têm espera acima de 45 s.",
                 f"Medido em {numero(a['n'])} travessias com espera registada, por câmara, numa semana."]
+    if r["caso"] == "C":
+        af = r["afetados"]
+        return ["A avenida tem dois sentidos, com uma via cada, e cerca de 890 veículos por hora às 17h no troço mais carregado.",
+                f"No sentido que fecharia passam, em média, {numero(af['autocarros_veic_h'])} autocarros e "
+                f"{numero(af['pesados_veic_h'])} pesados por hora entre as 17h e as 18h (medido).",
+                f"O quadro abaixo é simulado em {numero(k['tempo_medio_de_viagem']['n'])} corridas e não está validado."]
     if r["caso"] == "V":
         a, b = k["pct_acima_30kmh_madrugada"], k["pct_acima_39kmh_madrugada"]
         return [f"Entre a meia-noite e as 6h, {numero(a['base'])}% das passagens são acima do limite de 30 km/h "
@@ -131,6 +161,8 @@ def evidencia(r: dict) -> list[str]:
 def contexto(r: dict) -> dict:
     """Tudo o que o template precisa para a ficha de um resultado."""
     f = FICHAS[r["caso"]]
-    quadro = [dict(x, rotulo=NOMES_KPI[x["nome"]]) for x in r["kpis"] if x["nome"] in NOMES_KPI]
+    rotulo = lambda nome: NOMES_KPI.get(nome) or nome.replace("fluxo: ", "Veículos por hora — ")
+    quadro = [dict(x, rotulo=rotulo(x["nome"])) for x in r["kpis"]
+              if x["nome"] in NOMES_KPI or x["nome"].startswith("fluxo: ")]
     return {"r": r, "f": f, "recomendacao": recomendacao(r), "evidencia": evidencia(r), "quadro": quadro,
             "tem_cenario": any(x["cenario"] is not None for x in quadro), "etiquetas": ETIQUETAS, "n": numero, "nomes": NOMES_KPI}

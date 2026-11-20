@@ -76,16 +76,22 @@ def diagnosis() -> dict:
 
 
 # ------------------------------------------------------------------ cenários
-def pendente_c(cenario: dict) -> dict:
-    r = casos.resultado("C", [], None, ["Caso C (sentido único) precisa do modelo SUMO, ainda por construir"], cenario)
-    return r | {"metodo": "sumo", "estado": "pendente"}
+def resultado_c(cenario: dict) -> dict:
+    """Caso C: corre o SUMO (alguns minutos). Sem SUMO ou sem rede, devolve o resultado em estado de erro."""
+    try:
+        from run import sumo_c
+        return sumo_c.caso_c(cenario)
+    except Exception as e:
+        r = casos.resultado("C", [], None, ["Caso C (sentido único) precisa do SUMO e da rede: "
+                                            "`python -m model.build_network` e `python -m model.segment_edge`"], cenario)
+        return r | {"metodo": "sumo", "estado": "erro", "erro": str(e)[:500]}
 
 
 def executar(ident: str, cenario: dict) -> None:
     try:
         res = casos.correr(cenario)
         if any(a["tipo"] == "sentido_unico" for a in cenario["alteracoes"]):
-            res.append(pendente_c(cenario))
+            res.append(resultado_c(cenario))
         estado = {"id": ident, "estado": "ok", "erro": None, "cenario": cenario, "resultados": res}
         CACHE.mkdir(parents=True, exist_ok=True)
         (CACHE / f"{ident}.json").write_text(json.dumps(estado, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -133,6 +139,10 @@ def results(ident: str) -> dict:
 
 # ------------------------------------------------------------------ ficha
 def caso_por_omissao(caso: str, fator: float) -> dict:
+    if caso == "C":                      # sempre pré-calculado: `python -m run.sumo_c` demora minutos
+        if not (RESULTADOS / "caso_C.json").exists():
+            raise HTTPException(404, "caso C por calcular: `python -m run.sumo_c`")
+        return ler(RESULTADOS / "caso_C.json")
     if ao_vivo():
         cen = {"nome": f"Vermelho pedonal ×{fator}", "janela": {"tipo_dia": "util", "hora": casos.HORA_PONTA},
                "alteracoes": [{"tipo": "vermelho_pedonal", "fator": fator,
@@ -148,11 +158,12 @@ def caso_por_omissao(caso: str, fator: float) -> dict:
 def sheet(request: Request, ident: str, caso: str | None = None,
           fator: float = Query(0.5, gt=0, le=1)) -> HTMLResponse:
     """Ficha de uma página. `ident` é o id de um cenário, ou P, V ou E para a ficha por omissão."""
-    if ident in ("P", "V", "E"):
+    if ident in ("P", "V", "E", "C"):
         r = caso_por_omissao(ident, fator)
     else:
         estado = obter(ident)
-        prontos = [x for x in estado["resultados"] if x["estado"] == "ok" and (caso is None or x["caso"] == caso)]
+        prontos = [x for x in estado["resultados"]
+                   if x["estado"] in ("ok", "invalido_teleportes") and (caso is None or x["caso"] == caso)]
         if not prontos:
             raise HTTPException(409, f"cenário sem resultado pronto (estado: {estado['estado']})")
         r = prontos[0]
@@ -205,6 +216,7 @@ def indice() -> str:
 <li><a href="/sheet/P">Ficha do caso P</a> (espera pedonal; <a href="/sheet/P?fator=0.75">−25%</a>, <a href="/sheet/P?fator=0.5">−50%</a>)</li>
 <li><a href="/sheet/V">Ficha do caso V</a> (velocidade na Av. 25 de Abril)</li>
 <li><a href="/sheet/E">Ficha do caso E</a> (estacionamento)</li>
+<li><a href="/sheet/C">Ficha do caso C</a> (sentido único na Av. 25 de Abril; ilustrativo)</li>
 <li><a href="/diagnosis">Diagnóstico</a> · <a href="/network">Rede</a> · <a href="/pilot/P">Monitor P</a> ·
 <a href="/pilot/P?injetar=mde">Monitor P com efeito injetado</a> · <a href="/pilot/V">Monitor V</a></li>
 <li><a href="/docs">Documentação da API</a></li>

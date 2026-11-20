@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-20T11:20:14.544870+00:00 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <type-files value="C:\Users\User\Desktop\akaton-aveiro\akaton-aveiro\.venv\Lib\site-packages\sumo\data\typemap\osmNetconvert.typ.xml"/>
+        <osm-files value="C:\Users\User\Desktop\akaton-aveiro\akaton-aveiro\model\osm\caixa.osm.xml"/>
+    </input>
+
+    <output>
+        <plain-output-prefix value="C:\Users\User\Desktop\akaton-aveiro\akaton-aveiro\model\net\base"/>
+        <output.street-names value="true"/>
+        <output.original-names value="true"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <processing>
+        <geometry.remove value="true"/>
+        <roundabouts.guess value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.discard-simple value="true"/>
+        <tls.join value="true"/>
+        <tls.guess-signals value="true"/>
+        <tls.default-type value="static"/>
+    </tls_building>
+
+    <ramp_guessing>
+        <ramps.guess value="true"/>
+    </ramp_guessing>
+
+    <edge_removal>
+        <keep-edges.by-vclass value="passenger"/>
+        <remove-edges.isolated value="true"/>
+    </edge_removal>
+
+    <junctions>
+        <no-turnarounds.except-deadend value="true"/>
+        <junctions.join value="true"/>
+        <junctions.corner-detail value="5"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<tlLogics version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tllogic_file.xsd">
+    <tlLogic id="GS_5237682365" type="static" programID="0" offset="0">
+        <phase duration="38" state="rrrGGgrrrGGg"/>
+        <phase duration="3"  state="rrryyyrrryyy"/>
+        <phase duration="37" state="GGgrrrGGgrrr"/>
+        <phase duration="3"  state="yygrrryygrrr"/>
+        <phase duration="6"  state="rrGrrrrrGrrr"/>
+        <phase duration="3"  state="rryrrrrryrrr"/>
+    </tlLogic>
+    <tlLogic id="cluster_3596981899_4207124633_4207124634_701005198" type="static" programID="0" offset="0">
+        <phase duration="40" state="GGGgrrrGGGgrrr"/>
+        <phase duration="5"  state="yyyyrrryyyyrrr"/>
+        <phase duration="40" state="rrrrGGgrrrrGGg"/>
+        <phase duration="5"  state="rrrryyyrrrryyy"/>
+    </tlLogic>
+
+    <connection from="-135448695#2" to="-243526018#9" fromLane="0" toLane="0" tl="GS_5237682365" linkIndex="0"/>
+    <connection from="-135448695#2" to="-1126924948#3" fromLane="0" toLane="0" tl="GS_5237682365" linkIndex="1"/>
+    <connection from="-135448695#2" to="556492124#0" fromLane="0" toLane="0" tl="GS_5237682365" linkIndex="2"/>
+    <connection from="-556492124#3" to="135448695#0" fromLane="0" toLane="0" tl="GS_5237682365" linkIndex="3"/>
+    <connection from="-556492124#3" to="-243526018#9" fromLane="0" toLane="0" tl="GS_5237682365" linkIndex="4"/>
+    <connection from="-556492124#3" to="-1126924948#3" fromLane="0" toLane="0" tl="GS_5237682365" linkIndex="5"/>
+    <connection from="-55806518#3" to="135441167#0" fromLane="0" toLane="0" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="4"/>
+    <connection from="-55806518#3" to="55805247#0" fromLane="0" toLane="0" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="5"/>
+    <connection from="-55806518#3" to="135441161#2" fromLane="0" toLane="1" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="6"/>
+    <connection from="1126924948#0" to="556492124#0" fromLane="0" toLane="0" tl="GS_5237682365" linkIndex="6"/>
+    <connection from="1126924948#0" to="135448695#0" fromLane="0" toLane="0" tl="GS_5237682365" linkIndex="7"/>
+    <connection from="1126924948#0" to="-243526018#9" fromLane="1" toLane="0" tl="GS_5237682365" linkIndex="8"/>
+    <connection from="243526018#5" to="-1126924948#3" fromLane="0" toLane="0" tl="GS_5237682365" linkIndex="9"/>
+    <connection from="243526018#5" to="556492124#0" fromLane="0" toLane="0" tl="GS_5237682365" linkIndex="10"/>
+    <connection from="243526018#5" to="135448695#0" fromLane="0" toLane="0" tl="GS_5237682365" linkIndex="11"/>
+    <connection from="504776815#0" to="55806518#0" fromLane="0" toLane="0" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="7"/>
+    <connection from="504776815#0" to="135441167#0" fromLane="0" toLane="0" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="8"/>
+    <connection from="504776815#0" to="135441167#0" fromLane="1" toLane="1" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="9"/>
+    <connection from="504776815#0" to="55805247#0" fromLane="1" toLane="0" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="10"/>
+    <connection from="538590273#0" to="55805247#0" fromLane="0" toLane="0" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="0"/>
+    <connection from="538590273#0" to="135441161#2" fromLane="0" toLane="0" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="1"/>
+    <connection from="538590273#0" to="135441161#2" fromLane="1" toLane="1" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="2"/>
+    <connection from="538590273#0" to="55806518#0" fromLane="1" toLane="0" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="3"/>
+    <connection from="55805248#5" to="135441161#2" fromLane="0" toLane="0" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="11"/>
+    <connection from="55805248#5" to="55806518#0" fromLane="0" toLane="0" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="12"/>
+    <connection from="55805248#5" to="135441167#0" fromLane="0" toLane="1" tl="cluster_3596981899_4207124633_4207124634_701005198" linkIndex="13"/>
+</tlLogics>

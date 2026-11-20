@@ -16,3 +16,7 @@ dist/
 results/*.xml
 .DS_Store
 .env
+# SUMO: OSM descarregado e saidas das corridas
+model/osm/
+model/runs/
+results/cenarios_teste/

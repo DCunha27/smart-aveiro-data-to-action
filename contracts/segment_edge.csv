@@ -1,0 +1,187 @@
+segmento,aresta_sumo,sentido_corredor,metodo,confianca,distancia_m,desvio_graus,rua_osm
+urn:ngsi-ld:RoadSegment:10011,794561702#0,0,distancia+azimute,alta,1.6,0,Cais da Fonte Nova
+urn:ngsi-ld:RoadSegment:10011,-794561702#3,1,distancia+azimute,alta,1.6,0,Cais da Fonte Nova
+urn:ngsi-ld:RoadSegment:10021,541716004,0,distancia+azimute,baixa,19.6,17,Rotunda das Pontes
+urn:ngsi-ld:RoadSegment:10023,-541716009,0,distancia+azimute,alta,1.6,0,Rua Batalhão de Caçadores 10
+urn:ngsi-ld:RoadSegment:10023,1077152280#1,1,distancia+azimute,alta,1.6,0,Rua Batalhão de Caçadores 10
+urn:ngsi-ld:RoadSegment:10026,541689219,0,distancia+azimute,alta,1.6,0,Rua do Clube dos Galitos
+urn:ngsi-ld:RoadSegment:10026,-541689219,1,distancia+azimute,alta,1.6,0,Rua do Clube dos Galitos
+urn:ngsi-ld:RoadSegment:10044,34262404,0,distancia+azimute,alta,0.0,0,Nó das Pirâmides
+urn:ngsi-ld:RoadSegment:10051,556303397#0,0,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10051,-556303397#1,1,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10054,-493286526,0,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10054,493286526,1,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10055,494457224#0,0,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10055,-494457224#2,1,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10065,-34149627#6,0,distancia+azimute,alta,1.6,0,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10065,34149627#2,1,distancia+azimute,alta,1.6,0,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10084,-556492124#3,0,distancia+azimute,alta,1.3,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:10084,556492124#0,1,distancia+azimute,alta,1.9,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:10087,-158878484#3,0,distancia+azimute,alta,1.6,0,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10087,-1070029006,1,distancia+azimute,alta,1.6,0,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10091,1078551827,0,distancia+azimute,alta,3.2,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:10091,-1078551827,1,distancia+azimute,alta,1.6,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:10093,-496434096,0,distancia+azimute,alta,1.6,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:10093,496434096,1,distancia+azimute,alta,1.6,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:10102,538194726#0,0,distancia+azimute,alta,1.7,2,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10102,42772214#0,1,distancia+azimute,alta,1.7,1,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10103,42772214#0,0,distancia+azimute,alta,1.6,0,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10103,-42772214#3,1,distancia+azimute,alta,1.6,0,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10159,41403155,0,distancia+azimute,alta,1.6,0,Ponte da Dobadoura
+urn:ngsi-ld:RoadSegment:10159,-41403156,1,distancia+azimute,alta,1.6,0,Ponte da Dobadoura
+urn:ngsi-ld:RoadSegment:10160,541689229,0,distancia+azimute,alta,0.2,4,Ponte da Dobadoura
+urn:ngsi-ld:RoadSegment:10161,135430902,0,distancia+azimute,alta,0.0,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:10171,135667682#0,0,distancia+azimute,alta,0.3,5,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10172,-176451390,0,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10172,176451390,1,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10177,504776812#0,0,distancia+azimute,alta,2.4,1,Avenida de Artur Ravara
+urn:ngsi-ld:RoadSegment:10179,-55806518#3,0,distancia+azimute,alta,1.6,0,Avenida Araújo e Silva
+urn:ngsi-ld:RoadSegment:10179,55806518#0,1,distancia+azimute,alta,1.6,0,Avenida Araújo e Silva
+urn:ngsi-ld:RoadSegment:10335,-846798136#3,0,distancia+azimute,alta,1.4,1,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10335,1580315476#2,1,distancia+azimute,alta,1.8,1,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10340,-1580315476#1,0,distancia+azimute,alta,1.3,1,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10340,1580315476#0,1,distancia+azimute,alta,1.9,1,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10344,-42772214#3,0,distancia+azimute,alta,1.6,0,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10344,42772214#0,1,distancia+azimute,alta,1.6,0,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10346,1580315476#0,0,distancia+azimute,alta,1.9,1,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10346,-1580315476#1,1,distancia+azimute,alta,1.3,1,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10366,-34634081#3,0,distancia+azimute,alta,5.0,1,Avenida de Oita
+urn:ngsi-ld:RoadSegment:10366,34634081#3,1,distancia+azimute,alta,1.8,1,Avenida de Oita
+urn:ngsi-ld:RoadSegment:10368,1126924948#0,0,distancia+azimute,alta,0.6,0,Avenida de Oita
+urn:ngsi-ld:RoadSegment:10368,-1126924948#3,1,distancia+azimute,alta,5.4,0,Avenida de Oita
+urn:ngsi-ld:RoadSegment:10381,411775061#4,0,distancia+azimute,alta,0.0,0,Rua de São Sebastião
+urn:ngsi-ld:RoadSegment:10398,-538194726#2,0,distancia+azimute,alta,1.6,0,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10398,538194726#0,1,distancia+azimute,alta,1.6,0,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10399,-794561702#3,0,distancia+azimute,alta,1.6,0,Cais da Fonte Nova
+urn:ngsi-ld:RoadSegment:10399,794561702#0,1,distancia+azimute,alta,1.6,0,Cais da Fonte Nova
+urn:ngsi-ld:RoadSegment:10415,538945664#0,0,distancia+azimute,alta,0.0,0,Avenida da Universidade
+urn:ngsi-ld:RoadSegment:10419,538945663#6,0,distancia+azimute,alta,2.5,1,Avenida da Universidade
+urn:ngsi-ld:RoadSegment:10421,-493286527#1,0,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10421,493286527#0,1,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10487,542401272#0,0,distancia+azimute,alta,1.6,0,Parque dos Remadores Olímpicos
+urn:ngsi-ld:RoadSegment:10487,-542401279,1,distancia+azimute,alta,1.6,0,Parque dos Remadores Olímpicos
+urn:ngsi-ld:RoadSegment:10508,-542401279,0,distancia+azimute,alta,1.6,0,Parque dos Remadores Olímpicos
+urn:ngsi-ld:RoadSegment:10508,542401272#0,1,distancia+azimute,alta,1.6,0,Parque dos Remadores Olímpicos
+urn:ngsi-ld:RoadSegment:10528,541716005#0,0,distancia+azimute,alta,0.0,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:10529,-1209354576,0,distancia+azimute,alta,1.4,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:10529,1209354576,1,distancia+azimute,alta,2.7,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:10531,496434096,0,distancia+azimute,alta,1.6,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:10531,-496434096,1,distancia+azimute,alta,1.6,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:10532,917634353,0,distancia+azimute,alta,6.8,1,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:10539,135430907,0,distancia+azimute,media,0.0,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:10553,844878488,0,distancia+azimute,alta,0.0,0,Rua Conselheiro Luís Magalhães
+urn:ngsi-ld:RoadSegment:10555,504776814#0,0,distancia+azimute,alta,7.7,3,Avenida de Artur Ravara
+urn:ngsi-ld:RoadSegment:10566,239129036#0,0,distancia+azimute,alta,1.6,0,Rua Batalhão de Caçadores 10
+urn:ngsi-ld:RoadSegment:10566,-1077152280#0,1,distancia+azimute,alta,1.6,0,Rua Batalhão de Caçadores 10
+urn:ngsi-ld:RoadSegment:10597,135641882#0,0,distancia+azimute,alta,0.0,0,Viela da Fonte dos Amores
+urn:ngsi-ld:RoadSegment:10615,176451390,0,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10615,-176451390,1,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10616,-494457224#2,0,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10616,494457224#0,1,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10617,960101270#0,0,distancia+azimute,alta,1.6,0,Rua Santa Maria da Feira
+urn:ngsi-ld:RoadSegment:10617,-960101270#2,1,distancia+azimute,alta,1.6,0,Rua Santa Maria da Feira
+urn:ngsi-ld:RoadSegment:10647,-135664624#1,0,distancia+azimute,alta,1.8,1,Cais do Paraíso
+urn:ngsi-ld:RoadSegment:10647,135664624#0,1,distancia+azimute,alta,5.0,1,Cais do Paraíso
+urn:ngsi-ld:RoadSegment:10648,-41403156,0,distancia+azimute,alta,1.6,0,Ponte da Dobadoura
+urn:ngsi-ld:RoadSegment:10648,41403155,1,distancia+azimute,alta,1.6,0,Ponte da Dobadoura
+urn:ngsi-ld:RoadSegment:10650,541689237#0,0,distancia+azimute,alta,1.4,0,Rua do Alavário
+urn:ngsi-ld:RoadSegment:10650,-541689237#1,1,distancia+azimute,alta,1.8,0,Rua do Alavário
+urn:ngsi-ld:RoadSegment:10661,493286526,0,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10661,-493286526,1,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10662,-556303397#1,0,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10662,556303397#0,1,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10737,144458732#0,0,distancia+azimute,alta,0.0,0,Rua do Alavário
+urn:ngsi-ld:RoadSegment:10806,-34149627#1,0,distancia+azimute,alta,1.6,0,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10806,1308263032#0,1,distancia+azimute,alta,1.6,0,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10864,42772214#0,0,distancia+azimute,alta,1.7,1,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10864,538194726#0,1,distancia+azimute,alta,1.7,2,Rua Doutor Mário Sacramento
+urn:ngsi-ld:RoadSegment:10865,127003529#0,0,distancia+azimute,alta,0.1,3,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:10871,493286524#0,0,distancia+azimute,alta,0.0,0,Avenida da Universidade
+urn:ngsi-ld:RoadSegment:10913,329110997#0,0,distancia+azimute,alta,0.0,0,Rua Engenheiro João Coutinho de Lima
+urn:ngsi-ld:RoadSegment:10914,1308263032#0,0,distancia+azimute,alta,1.6,0,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10914,-34149627#1,1,distancia+azimute,alta,1.6,0,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10915,-1070029006,0,distancia+azimute,alta,1.7,1,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10915,1308263032#0,1,distancia+azimute,alta,1.7,0,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10918,55805248#5,0,distancia+azimute,alta,0.0,0,Rua Capitão Souza Pizarro
+urn:ngsi-ld:RoadSegment:10921,-541689219,0,distancia+azimute,alta,1.6,0,Rua do Clube dos Galitos
+urn:ngsi-ld:RoadSegment:10921,541689219,1,distancia+azimute,alta,1.6,0,Rua do Clube dos Galitos
+urn:ngsi-ld:RoadSegment:10922,541689235,0,distancia+azimute,alta,1.2,3,Ponte da Dobadoura
+urn:ngsi-ld:RoadSegment:10941,135441161#2,0,distancia+azimute,alta,2.7,2,Avenida de Artur Ravara
+urn:ngsi-ld:RoadSegment:10943,55806518#0,0,distancia+azimute,alta,1.6,0,Avenida Araújo e Silva
+urn:ngsi-ld:RoadSegment:10943,-55806518#3,1,distancia+azimute,alta,1.6,0,Avenida Araújo e Silva
+urn:ngsi-ld:RoadSegment:10944,135441167#0,0,distancia+azimute,alta,0.0,0,Avenida de Santa Joana
+urn:ngsi-ld:RoadSegment:10955,243526018#3,0,distancia+azimute,alta,1.8,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:10955,-243526018#4,1,distancia+azimute,alta,1.4,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:10956,-243526018#2,0,distancia+azimute,alta,1.6,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:10956,243526018#0,1,distancia+azimute,alta,1.6,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:10975,-1070029006,0,distancia+azimute,alta,1.6,0,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10975,-158878484#3,1,distancia+azimute,alta,1.6,0,Rua Artur de Almeida Eça
+urn:ngsi-ld:RoadSegment:10977,121252904#0,0,distancia+azimute,alta,0.0,0,Rua do Alavário
+urn:ngsi-ld:RoadSegment:10978,-541689237#1,0,distancia+azimute,alta,1.8,0,Rua do Alavário
+urn:ngsi-ld:RoadSegment:10978,541689237#0,1,distancia+azimute,alta,1.4,0,Rua do Alavário
+urn:ngsi-ld:RoadSegment:11003,-176509600#4,0,distancia+azimute,media,1.6,0,Rua da Pega
+urn:ngsi-ld:RoadSegment:11003,176509600#0,1,distancia+azimute,media,1.6,0,Rua da Pega
+urn:ngsi-ld:RoadSegment:11009,1078551827,0,distancia+azimute,alta,3.2,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:11009,-1078551827,1,distancia+azimute,alta,1.6,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:11011,-1078551827,0,distancia+azimute,alta,1.6,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:11011,1078551827,1,distancia+azimute,alta,3.2,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:11137,243526018#0,0,distancia+azimute,alta,1.6,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:11137,-243526018#2,1,distancia+azimute,alta,1.6,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:11167,-243526018#9,0,distancia+azimute,alta,1.4,1,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:11167,243526018#5,1,distancia+azimute,alta,1.8,1,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:11168,556492124#0,0,distancia+azimute,alta,1.9,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:11168,-556492124#3,1,distancia+azimute,alta,1.3,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:11169,-1126924948#3,0,distancia+azimute,alta,5.4,0,Avenida de Oita
+urn:ngsi-ld:RoadSegment:11169,1126924948#0,1,distancia+azimute,alta,0.6,0,Avenida de Oita
+urn:ngsi-ld:RoadSegment:11172,243526018#5,0,distancia+azimute,alta,1.8,1,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:11172,-243526018#9,1,distancia+azimute,alta,1.4,1,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:11173,-243526018#4,0,distancia+azimute,alta,1.4,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:11173,243526018#3,1,distancia+azimute,alta,1.8,0,Avenida 25 de Abril
+urn:ngsi-ld:RoadSegment:11190,-541689242,0,distancia+azimute,alta,1.6,0,Rua da Liberdade
+urn:ngsi-ld:RoadSegment:11190,541689242,1,distancia+azimute,alta,1.6,0,Rua da Liberdade
+urn:ngsi-ld:RoadSegment:11194,541689234,0,distancia+azimute,media,0.8,30,Rua do Clube dos Galitos
+urn:ngsi-ld:RoadSegment:11196,541689236#1,0,distancia+azimute,alta,2.5,7,Ponte da Dobadoura
+urn:ngsi-ld:RoadSegment:11199,541689236#1,0,distancia+azimute,alta,0.2,4,Ponte da Dobadoura
+urn:ngsi-ld:RoadSegment:11200,541689234,0,distancia+azimute,alta,0.8,4,Rua do Clube dos Galitos
+urn:ngsi-ld:RoadSegment:11203,172547684,0,distancia+azimute,alta,0.0,0,Rua da Liberdade
+urn:ngsi-ld:RoadSegment:11237,269974952,0,distancia+azimute,alta,3.2,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11237,-269974952,1,distancia+azimute,alta,1.6,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11239,-269974952,0,distancia+azimute,alta,1.6,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11239,269974952,1,distancia+azimute,alta,3.2,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11243,-269974952,0,distancia+azimute,alta,1.6,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11243,269974952,1,distancia+azimute,alta,3.2,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11251,917634354,0,distancia+azimute,alta,7.2,4,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:11285,1299122927,0,distancia+azimute,alta,0.0,0,Avenida da Universidade
+urn:ngsi-ld:RoadSegment:11307,493286527#0,0,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:11307,-493286527#1,1,distancia+azimute,alta,1.6,0,Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro
+urn:ngsi-ld:RoadSegment:11308,493286525#0,0,distancia+azimute,alta,0.0,0,Avenida da Universidade
+urn:ngsi-ld:RoadSegment:11311,-797673281,0,distancia+azimute,alta,1.6,0,Rua de Santiago
+urn:ngsi-ld:RoadSegment:11311,797673281,1,distancia+azimute,alta,1.6,0,Rua de Santiago
+urn:ngsi-ld:RoadSegment:11312,1082577672,0,distancia+azimute,alta,0.1,4,Rua de Santiago
+urn:ngsi-ld:RoadSegment:11322,1078551827,0,distancia+azimute,alta,3.2,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:11322,-1078551827,1,distancia+azimute,alta,1.6,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:11324,-1078551827,0,distancia+azimute,alta,1.6,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:11324,1078551827,1,distancia+azimute,alta,3.2,0,Avenida Doutor Lourenço Peixinho
+urn:ngsi-ld:RoadSegment:11326,797673281,0,distancia+azimute,alta,1.6,0,Rua de Santiago
+urn:ngsi-ld:RoadSegment:11326,-797673281,1,distancia+azimute,alta,1.6,0,Rua de Santiago
+urn:ngsi-ld:RoadSegment:11328,538945664#3,0,distancia+azimute,alta,0.0,0,Avenida da Universidade
+urn:ngsi-ld:RoadSegment:11353,269974952,0,distancia+azimute,alta,3.0,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11353,-269974952,1,distancia+azimute,alta,1.6,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11355,-269974952,0,distancia+azimute,alta,1.6,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11355,269974952,1,distancia+azimute,alta,3.2,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11359,-269974952,0,distancia+azimute,alta,1.6,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11359,269974952,1,distancia+azimute,alta,3.2,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11361,785972279#0,0,distancia+azimute,alta,0.0,0,Avenida da Universidade
+urn:ngsi-ld:RoadSegment:11362,1186574116#1,0,distancia+azimute,alta,0.0,0,Avenida da Universidade
+urn:ngsi-ld:RoadSegment:11372,176509600#0,0,distancia+azimute,media,1.6,0,Rua da Pega
+urn:ngsi-ld:RoadSegment:11372,-176509600#4,1,distancia+azimute,media,1.6,0,Rua da Pega
+urn:ngsi-ld:RoadSegment:11377,1209354576,0,distancia+azimute,alta,2.7,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11377,-1209354576,1,distancia+azimute,alta,1.4,0,Rua Viana do Castelo
+urn:ngsi-ld:RoadSegment:11380,135412546,0,distancia+azimute,alta,0.0,0,Cais de São Roque
+urn:ngsi-ld:RoadSegment:11381,191500370#0,0,distancia+azimute,alta,0.0,0,Cais de São Roque
+urn:ngsi-ld:RoadSegment:11392,1077152280#1,0,distancia+azimute,alta,1.6,0,Rua Batalhão de Caçadores 10
+urn:ngsi-ld:RoadSegment:11392,-541716009,1,distancia+azimute,alta,1.6,0,Rua Batalhão de Caçadores 10
+urn:ngsi-ld:RoadSegment:11394,1277822562#0,0,distancia+azimute,alta,1.6,0,Beco do Batalhão de Caçadores 10
+urn:ngsi-ld:RoadSegment:11394,-1277822562#1,1,distancia+azimute,alta,1.6,0,Beco do Batalhão de Caçadores 10
+urn:ngsi-ld:RoadSegment:11401,538590273#0,0,distancia+azimute,alta,0.0,0,Avenida de Santa Joana
+urn:ngsi-ld:RoadSegment:11410,358981122,0,distancia+azimute,alta,0.0,0,Nó das Pirâmides

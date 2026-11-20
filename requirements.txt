@@ -12,3 +12,6 @@ pytest
 eclipse-sumo
 jsonschema
 httpx
+sumolib
+traci
+pyproj
