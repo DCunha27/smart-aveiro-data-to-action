@@ -1,0 +1,211 @@
+{
+  "caso": "E",
+  "metodo": "dados",
+  "estado": "ok",
+  "erro": null,
+  "versao_modelo": "n/a",
+  "validacao": "n/a",
+  "cenario": null,
+  "kpis": [
+    {
+      "nome": "pico_de_ocupacao_maximo",
+      "unidade": "%",
+      "base": 83.0,
+      "cenario": null,
+      "banda": [
+        38.0,
+        83.0
+      ],
+      "ruido": null,
+      "n": 264,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "lugares_acima_da_necessidade",
+      "unidade": "lugares",
+      "base": 64,
+      "cenario": null,
+      "banda": null,
+      "ruido": null,
+      "n": 264,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pico_de_ocupacao_0015",
+      "unidade": "%",
+      "base": 83.0,
+      "cenario": null,
+      "banda": [
+        81.0,
+        83.0
+      ],
+      "ruido": null,
+      "n": 36,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pico_de_ocupacao_0022",
+      "unidade": "%",
+      "base": 81.0,
+      "cenario": null,
+      "banda": [
+        63.0,
+        81.0
+      ],
+      "ruido": null,
+      "n": 16,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pico_de_ocupacao_0030",
+      "unidade": "%",
+      "base": 70.0,
+      "cenario": null,
+      "banda": [
+        60.0,
+        70.0
+      ],
+      "ruido": null,
+      "n": 10,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pico_de_ocupacao_0004",
+      "unidade": "%",
+      "base": 67.0,
+      "cenario": null,
+      "banda": [
+        59.0,
+        67.0
+      ],
+      "ruido": null,
+      "n": 49,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pico_de_ocupacao_0033",
+      "unidade": "%",
+      "base": 67.0,
+      "cenario": null,
+      "banda": [
+        67.0,
+        67.0
+      ],
+      "ruido": null,
+      "n": 21,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pico_de_ocupacao_0003",
+      "unidade": "%",
+      "base": 63.0,
+      "cenario": null,
+      "banda": [
+        60.0,
+        63.0
+      ],
+      "ruido": null,
+      "n": 30,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pico_de_ocupacao_0038",
+      "unidade": "%",
+      "base": 55.0,
+      "cenario": null,
+      "banda": [
+        50.0,
+        55.0
+      ],
+      "ruido": null,
+      "n": 44,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pico_de_ocupacao_0035",
+      "unidade": "%",
+      "base": 48.0,
+      "cenario": null,
+      "banda": [
+        40.0,
+        48.0
+      ],
+      "ruido": null,
+      "n": 25,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pico_de_ocupacao_0028",
+      "unidade": "%",
+      "base": 42.0,
+      "cenario": null,
+      "banda": [
+        42.0,
+        42.0
+      ],
+      "ruido": null,
+      "n": 12,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pico_de_ocupacao_0001",
+      "unidade": "%",
+      "base": 38.0,
+      "cenario": null,
+      "banda": [
+        38.0,
+        38.0
+      ],
+      "ruido": null,
+      "n": 21,
+      "acima_do_ruido": null,
+      "fonte": "sensor_de_lugar",
+      "proveniencia": "medido"
+    }
+  ],
+  "arestas": [],
+  "afetados": {
+    "autocarros_veic_h": null,
+    "pesados_veic_h": null,
+    "saidas_da_caixa": []
+  },
+  "piloto": {
+    "indicador": "pico_de_ocupacao_maximo",
+    "valor_hoje": 83.0,
+    "alvo": null,
+    "efeito_minimo_detetavel": null,
+    "controlo": [],
+    "duracao_semanas": null,
+    "reversao": null,
+    "via_de_aprovacao": "n/a"
+  },
+  "avisos": [
+    "Regra: pico ≤ 85% no limite superior do intervalo; 64 de 264 lugares excedem a necessidade, em 8 dos 10 parques",
+    "Banda = pico mínimo e máximo nas 9 afinações de debouncing (fundir 30/60/120 s, mínimo 2/5/10 min)",
+    "A ocupação é um mínimo provável: o ruído do sensor também parte estadias longas",
+    "Uma semana de novembro: repetir no verão antes de retirar lugares. Ação: não mexer",
+    "Lugares sem eventos: estado desconhecido; não há dados de estacionamento na via"
+  ]
+}

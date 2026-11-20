@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JSON de resultados (um por caso e cenário)",
+  "type": "object",
+  "required": ["caso", "metodo", "estado", "erro", "versao_modelo", "validacao", "kpis", "arestas", "afetados", "piloto", "avisos"],
+  "properties": {
+    "_nota": {"type": "string"},
+    "caso": {"enum": ["P", "V", "C", "E"]},
+    "metodo": {"enum": ["dados", "formula", "sumo"]},
+    "estado": {"enum": ["pendente", "a_correr", "ok", "invalido_teleportes", "erro"]},
+    "erro": {"type": ["string", "null"]},
+    "versao_modelo": {"type": "string"},
+    "validacao": {"enum": ["passou", "ilustrativo", "n/a"]},
+    "cenario": {"type": ["object", "null"], "description": "O JSON de cenário que deu origem a este resultado"},
+    "kpis": {"type": "array", "items": {"$ref": "#/$defs/kpi"}},
+    "arestas": {"type": "array", "items": {"$ref": "#/$defs/aresta"}},
+    "afetados": {
+      "type": "object",
+      "required": ["autocarros_veic_h", "pesados_veic_h", "saidas_da_caixa"],
+      "properties": {
+        "autocarros_veic_h": {"type": ["number", "null"]},
+        "pesados_veic_h": {"type": ["number", "null"]},
+        "saidas_da_caixa": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "piloto": {
+      "type": ["object", "null"],
+      "required": ["indicador", "valor_hoje", "alvo", "efeito_minimo_detetavel", "controlo", "reversao", "via_de_aprovacao"],
+      "properties": {
+        "indicador": {"type": "string"},
+        "valor_hoje": {"type": ["number", "null"]},
+        "alvo": {"type": ["number", "null"]},
+        "efeito_minimo_detetavel": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "controlo": {"type": "array", "items": {"type": "string"}},
+        "reversao": {"type": ["string", "null"]},
+        "via_de_aprovacao": {"enum": ["gestao", "deliberacao", "n/a"]},
+        "duracao_semanas": {"type": ["number", "null"]}
+      }
+    },
+    "avisos": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "banda": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "kpi": {
+      "type": "object",
+      "required": ["nome", "unidade", "base", "cenario", "banda", "ruido", "n", "acima_do_ruido", "fonte", "proveniencia"],
+      "properties": {
+        "nome": {"type": "string"},
+        "unidade": {"type": "string"},
+        "base": {"type": ["number", "null"]},
+        "cenario": {"type": ["number", "null"], "description": "null quando o efeito não é estimado"},
+        "banda": {"$ref": "#/$defs/banda"},
+        "ruido": {"type": ["number", "null"]},
+        "n": {"type": ["integer", "null"]},
+        "acima_do_ruido": {"type": ["boolean", "null"]},
+        "fonte": {"enum": ["radar", "camara", "radar+camara", "sensor_de_lugar"]},
+        "proveniencia": {"enum": ["medido", "calibrado", "simulado", "pressuposto"]}
+      }
+    },
+    "aresta": {
+      "type": "object",
+      "required": ["segmento", "aresta_sumo", "cobertura", "fluxo_base", "fluxo_cenario", "banda"],
+      "properties": {
+        "segmento": {"type": "string"},
+        "aresta_sumo": {"type": ["string", "null"]},
+        "cobertura": {"enum": ["medido", "calibrado", "sem_dados"]},
+        "fluxo_base": {"type": ["number", "null"]},
+        "fluxo_cenario": {"type": ["number", "null"]},
+        "banda": {"$ref": "#/$defs/banda"}
+      }
+    }
+  }
+}

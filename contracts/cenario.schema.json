@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JSON de cenário",
+  "type": "object",
+  "required": ["nome", "janela", "alteracoes"],
+  "properties": {
+    "nome": {"type": "string"},
+    "janela": {
+      "type": "object",
+      "required": ["tipo_dia", "hora"],
+      "properties": {
+        "tipo_dia": {"enum": ["util", "sabado", "domingo"]},
+        "hora": {"type": "integer", "minimum": 0, "maximum": 23}
+      }
+    },
+    "alteracoes": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["tipo", "passadeiras", "fator"],
+            "properties": {
+              "tipo": {"const": "vermelho_pedonal"},
+              "passadeiras": {"type": "array", "items": {"type": "string", "pattern": "^[0-9]{4}$"}, "minItems": 1},
+              "fator": {"type": "number", "exclusiveMinimum": 0, "maximum": 1,
+                        "description": "Vermelho pedonal novo ÷ vermelho atual (0,5 = metade)"}
+            }
+          },
+          {
+            "type": "object",
+            "required": ["tipo", "segmentos", "sentido_corredor_mantido"],
+            "properties": {
+              "tipo": {"const": "sentido_unico"},
+              "segmentos": {"type": "array", "items": {"type": "string", "pattern": "^urn:ngsi-ld:RoadSegment:[0-9]+$"}, "minItems": 1},
+              "sentido_corredor_mantido": {"enum": [0, 1], "description": "Valor de directionLane que continua aberto"}
+            }
+          },
+          {
+            "type": "object",
+            "required": ["tipo", "rua"],
+            "properties": {"tipo": {"const": "acalmia"}, "rua": {"type": "string"}}
+          }
+        ]
+      }
+    }
+  }
+}

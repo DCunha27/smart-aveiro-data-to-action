@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "medicoes_campo.json — o que se cronometrou no local, por travessia",
+  "type": "object",
+  "required": ["travessias"],
+  "properties": {
+    "travessias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["passadeira", "semaforo", "botao", "ciclo_s", "verde_pedonal_s", "vermelho_pedonal_s", "largura_m", "hora_da_medicao"],
+        "properties": {
+          "passadeira": {"type": "string", "pattern": "^[0-9]{4}$"},
+          "semaforo": {"type": "boolean"},
+          "botao": {"type": ["boolean", "null"]},
+          "ciclo_s": {"type": ["number", "null"]},
+          "verde_pedonal_s": {"type": ["number", "null"]},
+          "vermelho_pedonal_s": {"type": ["number", "null"]},
+          "largura_m": {"type": ["number", "null"]},
+          "hora_da_medicao": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JSON de diagnóstico (GET /diagnosis)",
+  "type": "object",
+  "required": ["periodo", "glossario", "passadeiras", "velocidade", "parques"],
+  "properties": {
+    "periodo": {"type": "object", "required": ["inicio", "fim"]},
+    "glossario": {"type": "object"},
+    "passadeiras": {"type": "array", "items": {"$ref": "#/$defs/linha"}},
+    "velocidade": {"type": "array", "items": {"$ref": "#/$defs/linha"}},
+    "parques": {"type": "array", "items": {"$ref": "#/$defs/linha"}}
+  },
+  "$defs": {
+    "linha": {
+      "type": "object",
+      "required": ["local", "tipo", "indicador", "unidade", "valor", "n", "banda", "nulos", "posicao", "fonte", "proveniencia", "avisos"],
+      "properties": {
+        "local": {"type": "string"},
+        "tipo": {"enum": ["passadeira", "cruzamento", "troco_30", "rua_30", "parque"]},
+        "indicador": {"type": "string"},
+        "unidade": {"type": "string"},
+        "valor": {"type": ["number", "null"]},
+        "n": {"type": "integer"},
+        "banda": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "nulos": {"type": ["number", "null"], "description": "% de linhas sem medição"},
+        "posicao": {"type": ["integer", "null"], "description": "null = fora do ranking (ver avisos)"},
+        "fonte": {"enum": ["radar", "camara", "radar+camara", "sensor_de_lugar"]},
+        "proveniencia": {"enum": ["medido", "calibrado", "simulado", "pressuposto"]},
+        "avisos": {"type": "array", "items": {"type": "string"}},
+        "detalhe": {"type": "object"}
+      }
+    }
+  }
+}

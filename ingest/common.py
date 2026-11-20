@@ -67,9 +67,9 @@ def filtro_datas(desde: str | None, ate: str | None, col: str = "ts") -> str:
     """Cláusula WHERE para o intervalo [desde, ate[ em UTC."""
     partes = []
     if desde:
-        partes.append(f"{col} >= timestamptz '{desde}+00'")
+        partes.append(f"{col} >= cast('{desde}' as timestamptz)")   # a sessão está em UTC
     if ate:
-        partes.append(f"{col} < timestamptz '{ate}+00'")
+        partes.append(f"{col} < cast('{ate}' as timestamptz)")
     return (" where " + " and ".join(partes)) if partes else ""
 
 

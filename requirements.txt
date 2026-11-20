@@ -10,3 +10,4 @@ uvicorn
 jinja2
 pytest
 eclipse-sumo
+jsonschema

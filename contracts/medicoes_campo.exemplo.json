@@ -1,0 +1,7 @@
+{
+  "_nota": "Exemplo de FORMATO com valores inventados. O ficheiro real chama-se contracts/medicoes_campo.json e, se existir, substitui o modo sem campo do caso P.",
+  "travessias": [
+    {"passadeira": "0011", "semaforo": true, "botao": false, "ciclo_s": 90, "verde_pedonal_s": 20,
+     "vermelho_pedonal_s": 70, "largura_m": 7.0, "hora_da_medicao": "2026-11-20T17:10:00"}
+  ]
+}

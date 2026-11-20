@@ -17,7 +17,11 @@ No Windows: `python -m venv .venv` e `.venv\Scripts\pip install duckdb pytz pyar
 | `python -m ingest.checks [--estrito]` | Testes de dados: unidades, reconciliação, disponibilidade, conservação |
 | `python -m diagnose.ranking` | M2: ranking de passadeiras, troços de limite 30 e parques → `results/diagnosis.json` |
 | `python -m diagnose.verificar` | Confronta com os números do `CLAUDE.md` |
-| `python -m pytest tests` | O mesmo, como testes |
+| `python -m diagnose.casos` | Casos P, V e E → `results/caso_*.json` e `contracts/fixtures/` |
+| `python -m diagnose.piloto` | Monitor de piloto: placebo e efeito injetado |
+| `python -m pytest tests` | Números do `CLAUDE.md`, factos dos casos e esquemas JSON (precisa de `jsonschema`) |
+
+Os esquemas JSON estão descritos em `contracts/ESQUEMAS.md`.
 
 ## Pastas
 | Pasta | Módulo |

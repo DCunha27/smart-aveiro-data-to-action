@@ -1,0 +1,115 @@
+{
+  "caso": "V",
+  "metodo": "dados",
+  "estado": "ok",
+  "erro": null,
+  "versao_modelo": "n/a",
+  "validacao": "n/a",
+  "cenario": null,
+  "kpis": [
+    {
+      "nome": "pct_acima_39kmh_madrugada",
+      "unidade": "%",
+      "base": 28.5,
+      "cenario": null,
+      "banda": [
+        16.0,
+        43.6
+      ],
+      "ruido": 9.9,
+      "n": 7080,
+      "acima_do_ruido": null,
+      "fonte": "radar+camara",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "passagens_noite_acima_39kmh",
+      "unidade": "passagens/noite",
+      "base": 289.0,
+      "cenario": null,
+      "banda": null,
+      "ruido": null,
+      "n": 7080,
+      "acima_do_ruido": null,
+      "fonte": "radar+camara",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pct_acima_30kmh_madrugada",
+      "unidade": "%",
+      "base": 59.5,
+      "cenario": null,
+      "banda": null,
+      "ruido": null,
+      "n": 7080,
+      "acima_do_ruido": null,
+      "fonte": "radar+camara",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pct_acima_30kmh",
+      "unidade": "%",
+      "base": 36.1,
+      "cenario": null,
+      "banda": null,
+      "ruido": null,
+      "n": 215055,
+      "acima_do_ruido": null,
+      "fonte": "radar+camara",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "pct_acima_39kmh",
+      "unidade": "%",
+      "base": 12.0,
+      "cenario": null,
+      "banda": null,
+      "ruido": null,
+      "n": 215055,
+      "acima_do_ruido": null,
+      "fonte": "radar+camara",
+      "proveniencia": "medido"
+    },
+    {
+      "nome": "v85",
+      "unidade": "km/h",
+      "base": 37.0,
+      "cenario": null,
+      "banda": null,
+      "ruido": null,
+      "n": 215055,
+      "acima_do_ruido": null,
+      "fonte": "radar+camara",
+      "proveniencia": "medido"
+    }
+  ],
+  "arestas": [],
+  "afetados": {
+    "autocarros_veic_h": null,
+    "pesados_veic_h": null,
+    "saidas_da_caixa": []
+  },
+  "piloto": {
+    "indicador": "pct_acima_39kmh_madrugada",
+    "valor_hoje": 28.5,
+    "alvo": 18.5,
+    "efeito_minimo_detetavel": [
+      6.3,
+      14.1
+    ],
+    "controlo": [
+      "Avenida Doutor Lourenço Peixinho (troços de limite 30), em diferença de diferenças"
+    ],
+    "duracao_semanas": 4,
+    "reversao": "medida física reversível: retirar se o operador de transportes ou os bombeiros reportarem impedimento",
+    "via_de_aprovacao": "deliberacao"
+  },
+  "avisos": [
+    "8 troços de limite 30, uma fonte por troço: radar em 6 (206663 travessias), câmara nos restantes; a câmara dá valores mais baixos",
+    "Velocidades lidas em m/s nas duas fontes (razão câmara/radar 0,99 em 39 troços); âncora no terreno: cronometrar 20 veículos numa distância conhecida",
+    "O efeito da acalmia na velocidade não é estimado: fixa-se o alvo e mede-se com controlo",
+    "% acima de 39 km/h por noite: [25.2, 32.8, 43.6, 27.4, 28.2, 16.0, 27.0] (desvio 8.4 pontos): uma semana não chega, por isso a linha de base é de 4 semanas",
+    "Efeito mínimo detetável: entre correlação 0,8 e 0 com o troço de controlo (pressuposto)",
+    "Medida-tipo compatível com autocarros e emergência: almofadas redutoras ou estreitamento; radar pedagógico primeiro"
+  ]
+}
