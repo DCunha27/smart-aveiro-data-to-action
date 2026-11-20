@@ -35,7 +35,14 @@ No Windows: `python -m venv .venv` e `.venv\Scripts\pip install duckdb pytz pyar
 Precisa de Node.js. Em `web/`: `npm install` e `npm run build`; a API passa a servir a interface em `http://localhost:8000/app/`.
 Para desenvolver com recarga automática: API a correr em `:8000` e `npm run dev` em `web/`.
 Tem o ranking com mapa (sem mosaicos externos: funciona sem internet), o momento interativo do caso P e o monitor de piloto.
-Tem o diagnóstico com mapa, o momento interativo do caso P, o monitor de piloto, a velocidade (caso V) e o mapa de desvios do caso C.
+São cinco cenas, pela ordem do guião, com navegação por botões ou pelas setas do teclado:
+1. **Onde dói:** mapa com uma marca por local (as piores pulsam) e o ranking ao lado.
+2. **O remédio:** um cursor e quatro botões; 137 figuras mostram quem deixa de esperar.
+3. **A prova:** cada prova do monitor só mostra o veredicto depois de se carregar em "Correr".
+4. **Velocidade:** escolhe-se a hora do dia e dez carros mostram quantos passam acima do limite.
+5. **E se…?:** um interruptor entre hoje e o sentido único; a largura das ruas no mapa é o tráfego.
+
+As fichas abrem num painel lateral. Há tema escuro (por omissão) e claro.
 
 **Modo replay (plano B da demo):** `python -m uvicorn api.replay:app --port 8001` serve só os JSON de `results/`, sem Parquet nem SUMO; o mesmo acontece sozinho numa máquina sem os dados. Os JSON são gerados por `diagnose.ranking`, `diagnose.casos`, `diagnose.piloto` e `run.sumo_c`, e estão versionados. Em replay não funcionam o monitor com períodos à escolha (`/pilot/{caso}`) nem cenários novos; `tests/test_replay.py` cobre o resto.
 
