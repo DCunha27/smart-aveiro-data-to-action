@@ -85,7 +85,7 @@
     "Cenário: a espera de quem hoje espera mais de 5 s escala por 0.75; o fator real depende do ciclo cronometrado no local",
     "Banda do primeiro KPI: 100 se os peões sem espera medida não esperam; até 171 se esperam como os medidos (nulos: 41.5%)",
     "Modelo de mistura: 0011: 36.2% esperam, média 33.7 s, p95 90 s; 0012: 28.7% esperam, média 24.7 s, p95 69 s",
-    "Por confirmar no local: se há semáforo e botão; sem semáforo o caso fica em diagnóstico",
+    "Semáforo confirmado no cruzamento (em todos os vértices). Por confirmar no local: se há botão de peões, que decide entre encurtar o vermelho e encurtar o tempo de resposta ao botão",
     "Verde pedonal face ao DL 163/2006 (largura ÷ 0,4 m/s): precisa da largura medida no local",
     "Custo automóvel: Webster uniforme com 404 veíc/h medidos nas aproximações (17-18h, dias úteis), todos numa via, e 1800 veíc/h de saturação (pressuposto); modo sem campo: vermelho pedonal = 2 × espera média dos que esperam na 0011 (67 s); fase pedonal = p90 do tempo de travessia (20 s)",
     "Grau de saturação: 0.29 hoje, 0.31 no cenário"

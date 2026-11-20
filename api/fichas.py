@@ -35,12 +35,13 @@ FICHAS = {
     "P": {
         "titulo": "Espera pedonal no cruzamento Av. de Araújo e Silva × Av. Artur Ravara",
         "local": "Cruzamento Av. de Araújo e Silva × Av. Artur Ravara (passadeiras 0011 e 0012)",
-        "sinal": "Semáforo existente: alteração dos tempos, sem sinal novo",
+        "sinal": "Semáforos existentes em todos os vértices do cruzamento: alteração dos tempos, sem sinal novo",
         "rst": f"Sinalização luminosa; artigo aplicável do RST {POR_CONFERIR}",
         "ganha": ["Peões: menos espera longa e menos atravessamentos no vermelho"],
         "perde": ["Automobilistas nas aproximações: mais atraso por veículo (linha do quadro)",
                   "Autocarros e pesados nas aproximações: mesmo atraso; contagem por medir neste cruzamento"],
-        "verificar": ["Se há semáforo e botão (decide o remédio)", "Ciclo, verde e vermelho cronometrados em duas alturas"] + VERIFICAR,
+        "verificar": ["Se há botão de peões (decide entre encurtar o vermelho e o tempo de resposta ao botão)",
+                      "Ciclo, verde e vermelho cronometrados em duas alturas"] + VERIFICAR,
         "acessibilidade": "Verde pedonal ≥ largura ÷ 0,4 m/s (DL 163/2006, " + POR_CONFERIR
                           + "): precisa da largura medida no local.",
         "custo": "Centenas de euros: reprogramação do controlador",

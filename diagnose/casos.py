@@ -142,7 +142,8 @@ def caso_p(fator: float = 0.5, passadeiras=CRUZAMENTOS[CRUZAMENTO_P], campo: dic
         f"até {kpis[0]['banda'][1]} se esperam como os medidos (nulos: {hoje['nulos_pct']}%)",
         "Modelo de mistura: " + "; ".join(
             f"{m['passadeira']}: {m['pct_espera']}% esperam, média {m['media_s']} s, p95 {m['p95_s']:.0f} s" for m in mist),
-        "Por confirmar no local: se há semáforo e botão; sem semáforo o caso fica em diagnóstico",
+        "Semáforo confirmado no cruzamento (em todos os vértices). Por confirmar no local: se há botão de peões, "
+        "que decide entre encurtar o vermelho e encurtar o tempo de resposta ao botão",
         "Verde pedonal face ao DL 163/2006 (largura ÷ 0,4 m/s): precisa da largura medida no local",
     ] + avisos_custo
     piloto = {
