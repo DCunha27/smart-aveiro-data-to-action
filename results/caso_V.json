@@ -105,6 +105,7 @@
     "via_de_aprovacao": "deliberacao"
   },
   "avisos": [
+    "Autocarros medidos na avenida na semana: 691 (283 e 408 por sentido)",
     "8 troços de limite 30, uma fonte por troço: radar em 6 (206663 travessias), câmara nos restantes; a câmara dá valores mais baixos",
     "Velocidades lidas em m/s nas duas fontes (razão câmara/radar 0,99 em 39 troços); âncora no terreno: cronometrar 20 veículos numa distância conhecida",
     "O efeito da acalmia na velocidade não é estimado: fixa-se o alvo e mede-se com controlo",

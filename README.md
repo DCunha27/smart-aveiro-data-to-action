@@ -21,6 +21,16 @@ No Windows: `python -m venv .venv` e `.venv\Scripts\pip install duckdb pytz pyar
 | `python -m diagnose.piloto` | Monitor de piloto: placebo e efeito injetado |
 | `python -m pytest tests` | Números do `CLAUDE.md`, factos dos casos e esquemas JSON (precisa de `jsonschema`) |
 
+## API e ficha
+`pip install fastapi uvicorn jinja2 httpx` e depois `python -m uvicorn api.main:app --port 8000`. Abrir `http://localhost:8000`.
+| Endpoint | O que devolve |
+|---|---|
+| `GET /network` | GeoJSON dos 1 436 segmentos com `cobertura` |
+| `GET /diagnosis` | Ranking do M2 |
+| `POST /scenarios` | `{id, estado}`; o resultado fica em `GET /results/{id}` e em `results/cenarios/` (cache e replay) |
+| `GET /sheet/{id}` | Ficha de uma página em HTML; `id` de um cenário, ou `P`, `V`, `E` (`/sheet/P?fator=0.75`) |
+| `GET /pilot/{caso}?antes=a,b&depois=c,d&injetar=mde` | Monitor de piloto para os casos P e V |
+
 Os esquemas JSON estão descritos em `contracts/ESQUEMAS.md`.
 
 ## Pastas

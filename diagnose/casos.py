@@ -186,7 +186,10 @@ def caso_v(cenario: dict | None = None) -> dict:
         kpi("pct_acima_39kmh", "%", v["pct_acima_39"], None, v["n"], fonte, "medido"),
         kpi("v85", "km/h", v["v85_kmh"], None, v["n"], fonte, "medido"),
     ]
+    bus = dict(c.execute(f"""select sentido, count(*) from crossings x join ref_segments r using (segmento)
+                             where r.nome = '{RUA_V}' and categoria = 'D' group by 1""").fetchall())
     avisos = [
+        f"Autocarros medidos na avenida na semana: {sum(bus.values())} ({bus.get(0, 0)} e {bus.get(1, 0)} por sentido)",
         f"{v['trocos']} troços de limite 30, uma fonte por troço: radar em {v['trocos_radar']} "
         f"({v['n_radar']} travessias), câmara nos restantes; a câmara dá valores mais baixos",
         "Velocidades lidas em m/s nas duas fontes (razão câmara/radar 0,99 em 39 troços); "

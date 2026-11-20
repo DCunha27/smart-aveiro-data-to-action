@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha — {{ f.titulo }}</title>
+<style>
+  :root { --tinta:#1c2530; --suave:#5b6775; --linha:#d9dee4; --fundo:#f5f6f8; --acento:#0b5d7a; --aviso:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--tinta); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 24px auto; background:#fff; border:1px solid var(--linha); padding: 32px 40px; }
+  header p { margin:0; color:var(--suave); font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
+  h1 { font-size:24px; line-height:1.25; margin:4px 0 20px; }
+  h2 { font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--acento); margin:26px 0 8px;
+       border-top:1px solid var(--linha); padding-top:14px; }
+  .recomendacao { font-size:18px; line-height:1.4; border-left:4px solid var(--acento); padding:4px 0 4px 16px; margin:0; }
+  dl { display:grid; grid-template-columns: 170px 1fr; gap:6px 16px; margin:0; }
+  dt { color:var(--suave); } dd { margin:0; }
+  ul { margin:0; padding-left:20px; } li { margin:2px 0; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric: tabular-nums; }
+  th { text-align:left; font-weight:600; font-size:12px; color:var(--suave); border-bottom:1px solid var(--tinta); padding:6px 8px 6px 0; }
+  td { border-bottom:1px solid var(--linha); padding:7px 8px 7px 0; vertical-align:top; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  .tag { font-size:11px; border:1px solid var(--linha); border-radius:3px; padding:1px 6px; color:var(--suave); white-space:nowrap; }
+  .tag.pressuposto { color:var(--aviso); border-color:#e3c98a; background:#fdf6e3; }
+  .duas { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .piloto { background:var(--fundo); border:1px solid var(--linha); padding:14px 18px; }
+  .nota { color:var(--suave); font-size:13px; }
+  footer { margin-top:24px; color:var(--suave); font-size:12px; }
+  @media (max-width: 640px) { main { margin:0; padding:20px; border:0; } dl, .duas { grid-template-columns:1fr; } }
+  @media print { body { background:#fff; } main { border:0; margin:0; max-width:none; padding:0; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p>Ficha de decisão · Caso {{ r.caso }} · AKATON FC</p>
+    <h1>{{ f.titulo }}</h1>
+  </header>
+
+  <p class="recomendacao">{{ recomendacao }}</p>
+
+  <h2>Local e sinal</h2>
+  <dl>
+    <dt>Local</dt><dd>{{ f.local }}</dd>
+    <dt>Sinal ou medida</dt><dd>{{ f.sinal }}</dd>
+    <dt>Código RST</dt><dd>{{ f.rst }}</dd>
+  </dl>
+
+  <h2>O que os sensores mostram</h2>
+  <ul>{% for e in evidencia %}<li>{{ e }}</li>{% endfor %}</ul>
+
+  <h2>{{ "Efeito estimado" if tem_cenario else "Números de hoje" }}</h2>
+  <table>
+    <thead><tr>
+      <th>Indicador</th><th class="num">Hoje</th>
+      {% if tem_cenario %}<th class="num">Com a alteração</th>{% endif %}
+      <th class="num">Banda</th><th class="num">n</th><th>Fonte</th><th>Etiqueta</th>
+    </tr></thead>
+    <tbody>
+    {% for k in quadro %}
+      <tr>
+        <td>{{ k.rotulo }}</td>
+        <td class="num">{{ n(k.base) }} {{ k.unidade if k.unidade in ["%", "km/h"] else "" }}</td>
+        {% if tem_cenario %}<td class="num">{{ n(k.cenario) }} {{ k.unidade if k.unidade in ["%", "km/h"] and k.cenario is not none else "" }}</td>{% endif %}
+        <td class="num">{% if k.banda %}{{ n(k.banda[0]) }} a {{ n(k.banda[1]) }}{% else %}—{% endif %}</td>
+        <td class="num">{{ n(k.n) }}</td>
+        <td>{{ k.fonte | replace("camara", "câmara") | replace("_", " ") | replace("+", " e ") }}</td>
+        <td><span class="tag {{ k.proveniencia }}">{{ k.proveniencia }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="nota">Etiquetas:
+    {% for nome, texto in etiquetas.items() %}<b>{{ nome }}</b> = {{ texto }}{{ "; " if not loop.last else "." }}{% endfor %}</p>
+
+  <div class="duas">
+    <div>
+      <h2>Quem ganha</h2>
+      <ul>{% for x in f.ganha %}<li>{{ x }}</li>{% endfor %}</ul>
+      <h2>Quem perde</h2>
+      {% if f.perde %}<ul>{% for x in f.perde %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<p>Ninguém.</p>{% endif %}
+    </div>
+    <div>
+      <h2>A verificar no local</h2>
+      <ul>{% for x in f.verificar %}<li>{{ x }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+
+  {% if f.acessibilidade %}
+  <h2>Acessibilidade</h2>
+  <p>{{ f.acessibilidade }}</p>
+  {% endif %}
+
+  <h2>Custo e aprovação</h2>
+  <dl>
+    <dt>Classe de custo</dt><dd>{{ f.custo }} <span class="tag pressuposto">pressuposto</span></dd>
+    <dt>Via de aprovação</dt><dd>{{ f.aprovacao }}</dd>
+  </dl>
+
+  {% set p = r.piloto %}
+  {% if p and p.alvo is not none %}
+  <h2>Piloto reversível</h2>
+  <div class="piloto">
+    <dl>
+      <dt>Duração</dt><dd>{{ n(p.duracao_semanas) }} semanas</dd>
+      <dt>Indicador</dt><dd>{{ nomes.get(p.indicador, p.indicador) }}</dd>
+      <dt>Valor de hoje</dt><dd>{{ n(p.valor_hoje) }}%</dd>
+      <dt>Alvo</dt><dd>{{ n(p.alvo) }}%</dd>
+      <dt>Efeito mínimo detetável</dt>
+      <dd>{% if p.efeito_minimo_detetavel[0] == p.efeito_minimo_detetavel[1] %}cerca de {{ n(p.efeito_minimo_detetavel[0]) }} pontos
+          {% else %}entre {{ n(p.efeito_minimo_detetavel[0]) }} e {{ n(p.efeito_minimo_detetavel[1]) }} pontos{% endif %}</dd>
+      <dt>Controlo</dt><dd>{{ p.controlo | join("; ") or "Sem troço de controlo: compara-se antes e depois" }}</dd>
+      <dt>Reversão</dt><dd>{{ p.reversao }}</dd>
+    </dl>
+  </div>
+  {% endif %}
+
+  <h2>Limites e pressupostos</h2>
+  <ul>
+    {% for x in f.limites %}<li>{{ x }}</li>{% endfor %}
+    {% for x in r.avisos %}<li>{{ x }}</li>{% endfor %}
+  </ul>
+
+  <footer>Gerado a partir dos dados do ATCLL de 3 a 10 de novembro de 2026 · método: {{ r.metodo }} · validação: {{ r.validacao }}</footer>
+</main>
+</body>
+</html>

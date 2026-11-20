@@ -90,6 +90,6 @@ def segmentos_referencia(raw: Path) -> list[tuple]:
                 r["entityId"], r["name"], comp, r["oneway"] == "true",
                 float(r["totalLaneNumber"]),
                 float(json.loads(r["maxAllowedVelocity"])[0]),
-                co[0][0], co[0][1], co[-1][0], co[-1][1],
+                co[0][0], co[0][1], co[-1][0], co[-1][1], json.dumps(co),
             ))
     return linhas

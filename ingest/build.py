@@ -45,9 +45,9 @@ def gravar(c, tabela: str, destino: Path) -> int:
 def referencia(c, raw: Path) -> None:
     c.execute(
         "create table ref_segments(segmento varchar, nome varchar, comprimento_m double, oneway boolean,"
-        " vias double, vmax_ms double, lon0 double, lat0 double, lon1 double, lat1 double)"
+        " vias double, vmax_ms double, lon0 double, lat0 double, lon1 double, lat1 double, geometria varchar)"
     )
-    c.executemany("insert into ref_segments values (?,?,?,?,?,?,?,?,?,?)", segmentos_referencia(raw))
+    c.executemany("insert into ref_segments values (?,?,?,?,?,?,?,?,?,?,?)", segmentos_referencia(raw))
 
 
 def travessias(c, raw: Path, onde: str, rel: dict) -> None:
