@@ -42,6 +42,9 @@ def test_tudo_o_que_a_interface_pede(cliente):
     assert "periodos" in cliente.get("/cases/V").json()["detalhe"]
     assert cliente.get("/cases/C").json()["caso"] == "C"
     assert cliente.get("/cases/E").json()["caso"] == "E"
+    t = cliente.get("/traffic/hours").json()
+    assert len(t["horas"]) == 24 and len(t["segmentos"]) > 100
+    assert all(len(s["estado"]) == 24 for s in t["segmentos"])
 
 
 @pytest.mark.parametrize("caso", ["P", "V", "E", "C"])

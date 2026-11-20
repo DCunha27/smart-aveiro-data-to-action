@@ -87,8 +87,8 @@ export default function Diagnostico({ diagnostico, rede, irPara, abrirFicha }) {
           <p className="frase">{l.frase} <span className="tag">{escolhido.proveniencia}</span></p>
           <ul className="notas">{l.notas.map((t) => <li key={t}>{t}</li>)}</ul>
           {!escolhido.posicao && <p className="aviso-linha">{escolhido.avisos[0]}</p>}
-          {eCasoP && <button className="acao" onClick={() => irPara(1)}>Ver o remédio →</button>}
-          {eCasoV && <button className="acao" onClick={() => irPara(3)}>Ver a velocidade →</button>}
+          {eCasoP && <button className="acao" onClick={() => irPara(2)}>Ver o remédio →</button>}
+          {eCasoV && <button className="acao" onClick={() => irPara(4)}>Ver a velocidade →</button>}
           {escolhido.tipo === "parque" && (
             <button className="acao secundario" onClick={() => abrirFicha({ titulo: "Ficha — estacionamento", url: "/sheet/E" })}>
               Abrir a ficha do estacionamento

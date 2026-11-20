@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Central from "./cenas/Central.jsx";
 import Diagnostico from "./cenas/Diagnostico.jsx";
 import Remedio from "./cenas/Remedio.jsx";
 import Prova from "./cenas/Prova.jsx";
@@ -7,8 +8,10 @@ import Remate from "./cenas/Remate.jsx";
 import Painel from "./Painel.jsx";
 import { obter } from "./util.js";
 
-// As cinco cenas seguem o guião da demonstração.
+// O painel central abre a demonstração; as cinco cenas seguintes seguem o guião.
 const CENAS = [
+  { chave: "central", passo: "Painel", titulo: "Propostas de trânsito",
+    sub: "O estado do corredor instrumentado de Aveiro a cada hora, e o que propomos mudar." },
   { chave: "diagnostico", passo: "Onde dói", titulo: "Todos os locais medidos, por ordem de gravidade" },
   { chave: "remedio", passo: "O remédio", titulo: "E se o semáforo respondesse mais depressa ao botão de peões?" },
   { chave: "prova", passo: "A prova", titulo: "Como sabemos que o número mexeu a sério?" },
@@ -21,12 +24,13 @@ export default function App() {
   const [erro, setErro] = useState(null);
   const [cena, setCena] = useState(0);
   const [tema, setTema] = useState("escuro");
-  const [ficha, setFicha] = useState(null);       // {titulo, url} da ficha aberta no painel
+  const [ficha, setFicha] = useState(null);       // {titulo, url} da ficha aberta no painel lateral
 
   useEffect(() => {
     Promise.all([obter("/diagnosis"), obter("/network"), obter("/cases/P/grid"), obter("/pilot/provas"),
-      obter("/cases/V"), obter("/cases/C").catch(() => null)])   // o caso C pode ainda não estar calculado
-      .then(([diagnostico, rede, grelha, provas, casoV, casoC]) => setDados({ diagnostico, rede, grelha, provas, casoV, casoC }))
+      obter("/cases/V"), obter("/traffic/hours"), obter("/cases/C").catch(() => null)])   // o caso C pode não estar calculado
+      .then(([diagnostico, rede, grelha, provas, casoV, trafego, casoC]) =>
+        setDados({ diagnostico, rede, grelha, provas, casoV, trafego, casoC }))
       .catch((e) => setErro(String(e)));
   }, []);
 
@@ -52,17 +56,22 @@ export default function App() {
     <div className="viz-root" data-tema={tema}>
       <header className="barra">
         <div className="marca-projeto">
-          <b>AKATON FC</b>
-          <span>Do diagnóstico ao piloto</span>
+          <span className="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M9 3L5 21M15 3l4 18M12 5v3M12 11v3M12 17v3" />
+            </svg>
+          </span>
+          <div><b>AKATON FC</b><span>Do diagnóstico ao piloto</span></div>
         </div>
         <nav className="passos" aria-label="Cenas da demonstração">
           {CENAS.map((c, i) => (
             <button key={c.chave} className={i === cena ? "ativo" : i < cena ? "feito" : ""}
               aria-current={i === cena ? "step" : undefined} onClick={() => setCena(i)}>
-              <i>{i + 1}</i>{c.passo}
+              <i>{i === 0 ? "⌂" : i}</i>{c.passo}
             </button>
           ))}
         </nav>
+        <span className="selo"><i /> Dados medidos · 3–10 nov 2026</span>
         <button className="icone" onClick={() => setTema(tema === "escuro" ? "claro" : "escuro")}
           aria-label={tema === "escuro" ? "Mudar para tema claro" : "Mudar para tema escuro"} title="Mudar de tema">
           {tema === "escuro" ? "☀" : "☾"}
@@ -70,7 +79,12 @@ export default function App() {
       </header>
 
       <main className="cena" key={atual.chave}>
-        <h1>{atual.titulo}</h1>
+        <div className="titulo-cena">
+          <h1>{atual.titulo}</h1>
+          {atual.sub && <p>{atual.sub}</p>}
+        </div>
+        {atual.chave === "central" && <Central trafego={dados.trafego} rede={dados.rede} diagnostico={dados.diagnostico}
+          grelha={dados.grelha} casoV={dados.casoV} casoC={dados.casoC} {...comum} />}
         {atual.chave === "diagnostico" && <Diagnostico diagnostico={dados.diagnostico} rede={dados.rede} {...comum} />}
         {atual.chave === "remedio" && <Remedio grelha={dados.grelha} {...comum} />}
         {atual.chave === "prova" && <Prova provas={dados.provas} {...comum} />}

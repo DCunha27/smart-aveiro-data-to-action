@@ -1,4 +1,4 @@
-﻿"""Casos P, V, E e monitor de piloto contra os factos medidos e os esquemas JSON."""
+"""Casos P, V, E e monitor de piloto contra os factos medidos e os esquemas JSON."""
 import json
 import sys
 from pathlib import Path
@@ -111,6 +111,19 @@ def test_exemplos_e_fixtures_respeitam_os_esquemas():
     for f in (CONTRATOS / "fixtures").glob("resultados_*.json"):
         jsonschema.validate(le(f), esquema("resultados"))
     jsonschema.validate(json.loads(json.dumps(diagnostico(), default=str)), esquema("diagnosis"))
+
+
+def test_transito_por_hora():
+    from diagnose import trafego
+    t = trafego.trafego_por_hora()
+    horas = {x["hora"]: x for x in t["horas"]}
+    assert max(horas, key=lambda h: horas[h]["veic_h"]) == 17                 # a ponta maior é às 17h
+    assert horas[17]["pct_congestionado"] > horas[11]["pct_congestionado"]
+    # Os peões por hora somam o total diário do caso P: 137 hoje, 44 com metade do tempo de resposta.
+    # (as horas vêm arredondadas a uma casa, por isso a soma pode desviar-se uma unidade)
+    assert abs(sum(x["peoes_espera"] for x in t["horas"]) - 137) <= 1
+    assert abs(sum(x["peoes_espera_proposta"] for x in t["horas"]) - 44) <= 1
+    assert trafego.estado(0.9) == "fluido" and trafego.estado(0.7) == "moderado" and trafego.estado(0.5) == "congestionado"
 
 
 def test_cenario_de_exemplo_corre_o_caso_p():

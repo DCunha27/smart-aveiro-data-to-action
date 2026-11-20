@@ -54,6 +54,18 @@ def network() -> dict:
     return rede() if ao_vivo() else ler(RESULTADOS / "network.json")
 
 
+@app.get("/traffic/hours")
+def transito_por_hora() -> dict:
+    """Trânsito por hora do dia em cada troço com sensor, e peões à espera no cruzamento do caso P."""
+    ficheiro = RESULTADOS / "trafego_horas.json"
+    if not ficheiro.exists():
+        if not ao_vivo():
+            raise HTTPException(503, "sem Parquet nem trânsito pré-calculado")
+        from diagnose import trafego
+        ficheiro.write_text(json.dumps(trafego.trafego_por_hora(), ensure_ascii=False), encoding="utf-8")
+    return ler(ficheiro)
+
+
 @app.get("/cases/P/grid")
 def grelha_caso_p() -> list:
     """Caso P para reduções do vermelho de 0% a 70%: alimenta o momento interativo."""

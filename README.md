@@ -35,7 +35,9 @@ No Windows: `python -m venv .venv` e `.venv\Scripts\pip install duckdb pytz pyar
 Precisa de Node.js. Em `web/`: `npm install` e `npm run build`; a API passa a servir a interface em `http://localhost:8000/app/`.
 Para desenvolver com recarga automática: API a correr em `:8000` e `npm run dev` em `web/`.
 Tem o ranking com mapa (sem mosaicos externos: funciona sem internet), o momento interativo do caso P e o monitor de piloto.
-São cinco cenas, pela ordem do guião, com navegação por botões ou pelas setas do teclado:
+Abre num **painel central** ao estilo de sala de controlo: quatro indicadores, o mapa do trânsito pintado por estado (fluido, moderado, congestionado) na hora escolhida, as propostas com o seu efeito, um leitor que percorre as 24 horas, as horas críticas e a curva de peões à espera hoje e com a proposta. Os dados vêm de `python -m diagnose.trafego` (`results/trafego_horas.json`): o estado de cada troço compara a velocidade da hora com a melhor hora do próprio troço.
+
+Seguem-se cinco cenas, pela ordem do guião, com navegação por botões ou pelas setas do teclado:
 1. **Onde dói:** mapa com uma marca por local (as piores pulsam) e o ranking ao lado.
 2. **O remédio:** um cursor e quatro botões; 137 figuras mostram quem deixa de esperar.
 3. **A prova:** cada prova do monitor só mostra o veredicto depois de se carregar em "Correr".
