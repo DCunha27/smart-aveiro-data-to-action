@@ -3,7 +3,7 @@
   "metodo": "sumo",
   "estado": "ok",
   "erro": null,
-  "versao_modelo": "esqueleto-1 (procura aleatória)",
+  "versao_modelo": "calibrado-1 (routeSampler, 17-18h)",
   "validacao": "ilustrativo",
   "cenario": {
     "nome": "Sentido único na Av. 25 de Abril, com a via libertada para ciclovia",
@@ -32,22 +32,25 @@
     {
       "nome": "veic_h_no_sentido_fechado",
       "unidade": "veíc/h",
-      "base": 158,
+      "base": 397,
       "cenario": 0.0,
       "banda": null,
       "ruido": null,
       "n": 2,
       "acima_do_ruido": true,
       "fonte": "radar+camara",
-      "proveniencia": "simulado"
+      "proveniencia": "calibrado"
     },
     {
       "nome": "tempo_medio_de_viagem",
       "unidade": "min",
-      "base": 3.83,
-      "cenario": 3.9,
-      "banda": null,
-      "ruido": 0.46,
+      "base": 3.61,
+      "cenario": 3.51,
+      "banda": [
+        2.81,
+        3.75
+      ],
+      "ruido": 0.43,
       "n": 2,
       "acima_do_ruido": false,
       "fonte": "radar+camara",
@@ -56,100 +59,100 @@
     {
       "nome": "pct_arestas_medidas_geh_menor_5",
       "unidade": "%",
-      "base": 23.2,
+      "base": 58.9,
       "cenario": null,
       "banda": null,
       "ruido": null,
       "n": 56,
       "acima_do_ruido": null,
       "fonte": "radar+camara",
-      "proveniencia": "simulado"
+      "proveniencia": "calibrado"
     },
     {
-      "nome": "fluxo: Avenida 25 de Abril",
+      "nome": "fluxo: Rua de São Sebastião",
       "unidade": "veíc/h",
-      "base": 156,
-      "cenario": 3,
+      "base": 282,
+      "cenario": 704,
       "banda": [
-        2,
-        4
+        592,
+        772
       ],
-      "ruido": 19,
+      "ruido": 34,
       "n": 2,
       "acima_do_ruido": true,
       "fonte": "radar+camara",
       "proveniencia": "simulado"
     },
     {
-      "nome": "fluxo: Rua Dom Afonso V",
+      "nome": "fluxo: Rua de São Martinho",
       "unidade": "veíc/h",
-      "base": 115,
-      "cenario": 216,
-      "banda": [
-        215,
-        216
-      ],
-      "ruido": 14,
-      "n": 2,
-      "acima_do_ruido": true,
-      "fonte": "radar+camara",
-      "proveniencia": "simulado"
-    },
-    {
-      "nome": "fluxo: Avenida Francisco Sá Carneiro",
-      "unidade": "veíc/h",
-      "base": 104,
+      "base": 392,
       "cenario": 6,
       "banda": [
-        3,
-        8
+        0,
+        13
       ],
-      "ruido": 12,
+      "ruido": 47,
       "n": 2,
       "acima_do_ruido": true,
       "fonte": "radar+camara",
       "proveniencia": "simulado"
     },
     {
-      "nome": "fluxo: sem nome",
+      "nome": "fluxo: Avenida de Oita",
       "unidade": "veíc/h",
-      "base": 114,
-      "cenario": 208,
+      "base": 584,
+      "cenario": 931,
       "banda": [
-        204,
-        212
+        463,
+        1299
       ],
-      "ruido": 14,
+      "ruido": 210,
       "n": 2,
       "acima_do_ruido": true,
       "fonte": "radar+camara",
       "proveniencia": "simulado"
     },
     {
-      "nome": "fluxo: Rua Sebastião de Magalhães Lima",
+      "nome": "fluxo: Rua Eça de Queiroz",
       "unidade": "veíc/h",
-      "base": 81,
-      "cenario": 160,
+      "base": 206,
+      "cenario": 536,
       "banda": [
-        158,
-        163
+        300,
+        715
       ],
-      "ruido": 10,
+      "ruido": 62,
       "n": 2,
       "acima_do_ruido": true,
       "fonte": "radar+camara",
       "proveniencia": "simulado"
     },
     {
-      "nome": "fluxo: Rua Manuel Júlio Braga Alves",
+      "nome": "fluxo: Avenida de Santa Joana",
       "unidade": "veíc/h",
-      "base": 80,
-      "cenario": 160,
+      "base": 267,
+      "cenario": 584,
       "banda": [
-        156,
-        163
+        351,
+        743
       ],
-      "ruido": 10,
+      "ruido": 78,
+      "n": 2,
+      "acima_do_ruido": true,
+      "fonte": "radar+camara",
+      "proveniencia": "simulado"
+    },
+    {
+      "nome": "fluxo: Rua Passos Manuel",
+      "unidade": "veíc/h",
+      "base": 302,
+      "cenario": 0,
+      "banda": [
+        0,
+        0
+      ],
+      "ruido": 55,
       "n": 2,
       "acima_do_ruido": true,
       "fonte": "radar+camara",
@@ -160,118 +163,118 @@
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10087",
       "aresta_sumo": "-1070029006",
-      "cobertura": "medido",
-      "fluxo_base": 82,
-      "fluxo_cenario": 81,
+      "cobertura": "calibrado",
+      "fluxo_base": 72,
+      "fluxo_cenario": 71,
       "banda": [
-        77,
-        85
+        54,
+        71
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10566",
       "aresta_sumo": "-1077152280#0",
-      "cobertura": "medido",
-      "fluxo_base": 274,
-      "fluxo_cenario": 266,
+      "cobertura": "calibrado",
+      "fluxo_base": 97,
+      "fluxo_cenario": 48,
       "banda": [
-        258,
-        273
+        19,
+        69
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10091",
       "aresta_sumo": "-1078551827",
-      "cobertura": "medido",
-      "fluxo_base": 18,
-      "fluxo_cenario": 17,
+      "cobertura": "calibrado",
+      "fluxo_base": 40,
+      "fluxo_cenario": 40,
       "banda": [
-        15,
-        19
+        30,
+        41
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10529",
       "aresta_sumo": "-1209354576",
-      "cobertura": "medido",
-      "fluxo_base": 16,
-      "fluxo_cenario": 16,
+      "cobertura": "calibrado",
+      "fluxo_base": 25,
+      "fluxo_cenario": 25,
       "banda": [
         11,
-        20
+        34
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11394",
       "aresta_sumo": "-1277822562#1",
-      "cobertura": "medido",
-      "fluxo_base": 34,
-      "fluxo_cenario": 34,
+      "cobertura": "calibrado",
+      "fluxo_base": 30,
+      "fluxo_cenario": 30,
       "banda": [
-        32,
-        36
+        20,
+        31
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10647",
       "aresta_sumo": "-135664624#1",
-      "cobertura": "medido",
-      "fluxo_base": 30,
-      "fluxo_cenario": 30,
+      "cobertura": "calibrado",
+      "fluxo_base": 6,
+      "fluxo_cenario": 6,
       "banda": [
-        27,
-        32
+        5,
+        8
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10340",
       "aresta_sumo": "-1580315476#1",
-      "cobertura": "medido",
-      "fluxo_base": 440,
-      "fluxo_cenario": 472,
+      "cobertura": "calibrado",
+      "fluxo_base": 282,
+      "fluxo_cenario": 325,
       "banda": [
-        451,
-        492
+        235,
+        361
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10087",
       "aresta_sumo": "-158878484#3",
-      "cobertura": "medido",
-      "fluxo_base": 63,
-      "fluxo_cenario": 63,
+      "cobertura": "calibrado",
+      "fluxo_base": 71,
+      "fluxo_cenario": 70,
       "banda": [
-        43,
-        83
+        50,
+        71
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10172",
       "aresta_sumo": "-176451390",
-      "cobertura": "medido",
-      "fluxo_base": 276,
-      "fluxo_cenario": 261,
+      "cobertura": "calibrado",
+      "fluxo_base": 179,
+      "fluxo_cenario": 106,
       "banda": [
-        261,
-        261
+        90,
+        156
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11003",
       "aresta_sumo": "-176509600#4",
-      "cobertura": "medido",
-      "fluxo_base": 38,
-      "fluxo_cenario": 38,
+      "cobertura": "calibrado",
+      "fluxo_base": 282,
+      "fluxo_cenario": 396,
       "banda": [
-        30,
-        45
+        120,
+        442
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10956",
       "aresta_sumo": "-243526018#2",
-      "cobertura": "medido",
-      "fluxo_base": 112,
+      "cobertura": "calibrado",
+      "fluxo_base": 397,
       "fluxo_cenario": 0,
       "banda": [
         0,
@@ -281,8 +284,8 @@
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10955",
       "aresta_sumo": "-243526018#4",
-      "cobertura": "medido",
-      "fluxo_base": 61,
+      "cobertura": "calibrado",
+      "fluxo_base": 288,
       "fluxo_cenario": 0,
       "banda": [
         0,
@@ -292,8 +295,8 @@
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11167",
       "aresta_sumo": "-243526018#9",
-      "cobertura": "medido",
-      "fluxo_base": 54,
+      "cobertura": "calibrado",
+      "fluxo_base": 27,
       "fluxo_cenario": 0,
       "banda": [
         0,
@@ -303,184 +306,184 @@
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11237",
       "aresta_sumo": "-269974952",
-      "cobertura": "medido",
+      "cobertura": "calibrado",
       "fluxo_base": 16,
       "fluxo_cenario": 16,
       "banda": [
-        12,
-        19
+        11,
+        16
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10806",
       "aresta_sumo": "-34149627#1",
-      "cobertura": "medido",
-      "fluxo_base": 118,
-      "fluxo_cenario": 116,
+      "cobertura": "calibrado",
+      "fluxo_base": 65,
+      "fluxo_cenario": 64,
       "banda": [
-        114,
-        119
+        50,
+        70
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10065",
       "aresta_sumo": "-34149627#6",
-      "cobertura": "medido",
-      "fluxo_base": 32,
-      "fluxo_cenario": 31,
+      "cobertura": "calibrado",
+      "fluxo_base": 2,
+      "fluxo_cenario": 2,
       "banda": [
-        30,
-        32
+        0,
+        3
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10159",
       "aresta_sumo": "-41403156",
-      "cobertura": "medido",
-      "fluxo_base": 166,
-      "fluxo_cenario": 166,
+      "cobertura": "calibrado",
+      "fluxo_base": 31,
+      "fluxo_cenario": 14,
       "banda": [
-        164,
-        169
+        10,
+        35
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10103",
       "aresta_sumo": "-42772214#3",
-      "cobertura": "medido",
-      "fluxo_base": 440,
-      "fluxo_cenario": 471,
+      "cobertura": "calibrado",
+      "fluxo_base": 218,
+      "fluxo_cenario": 265,
       "banda": [
-        448,
-        494
+        136,
+        279
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10054",
       "aresta_sumo": "-493286526",
-      "cobertura": "medido",
-      "fluxo_base": 214,
-      "fluxo_cenario": 200,
+      "cobertura": "calibrado",
+      "fluxo_base": 224,
+      "fluxo_cenario": 186,
       "banda": [
-        194,
-        206
+        161,
+        204
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10421",
       "aresta_sumo": "-493286527#1",
-      "cobertura": "medido",
-      "fluxo_base": 150,
-      "fluxo_cenario": 138,
+      "cobertura": "calibrado",
+      "fluxo_base": 86,
+      "fluxo_cenario": 36,
       "banda": [
-        129,
-        146
+        26,
+        58
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10055",
       "aresta_sumo": "-494457224#2",
-      "cobertura": "medido",
-      "fluxo_base": 268,
-      "fluxo_cenario": 255,
+      "cobertura": "calibrado",
+      "fluxo_base": 282,
+      "fluxo_cenario": 208,
       "banda": [
-        255,
-        255
+        124,
+        286
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10093",
       "aresta_sumo": "-496434096",
-      "cobertura": "medido",
-      "fluxo_base": 28,
-      "fluxo_cenario": 28,
+      "cobertura": "calibrado",
+      "fluxo_base": 134,
+      "fluxo_cenario": 134,
       "banda": [
-        23,
-        33
+        104,
+        135
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10398",
       "aresta_sumo": "-538194726#2",
-      "cobertura": "medido",
-      "fluxo_base": 578,
-      "fluxo_cenario": 568,
+      "cobertura": "calibrado",
+      "fluxo_base": 128,
+      "fluxo_cenario": 144,
       "banda": [
-        567,
-        568
+        110,
+        173
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10026",
       "aresta_sumo": "-541689219",
-      "cobertura": "medido",
-      "fluxo_base": 380,
-      "fluxo_cenario": 381,
+      "cobertura": "calibrado",
+      "fluxo_base": 188,
+      "fluxo_cenario": 172,
       "banda": [
-        367,
-        395
+        111,
+        185
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10650",
       "aresta_sumo": "-541689237#1",
-      "cobertura": "medido",
-      "fluxo_base": 144,
-      "fluxo_cenario": 146,
+      "cobertura": "calibrado",
+      "fluxo_base": 94,
+      "fluxo_cenario": 77,
       "banda": [
-        144,
-        149
+        63,
+        87
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11190",
       "aresta_sumo": "-541689242",
-      "cobertura": "medido",
-      "fluxo_base": 173,
-      "fluxo_cenario": 171,
+      "cobertura": "calibrado",
+      "fluxo_base": 136,
+      "fluxo_cenario": 105,
       "banda": [
-        167,
-        175
+        13,
+        197
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10023",
       "aresta_sumo": "-541716009",
-      "cobertura": "medido",
-      "fluxo_base": 268,
-      "fluxo_cenario": 260,
+      "cobertura": "calibrado",
+      "fluxo_base": 178,
+      "fluxo_cenario": 124,
       "banda": [
-        255,
-        266
+        87,
+        148
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10487",
       "aresta_sumo": "-542401279",
-      "cobertura": "medido",
-      "fluxo_base": 34,
-      "fluxo_cenario": 34,
+      "cobertura": "calibrado",
+      "fluxo_base": 203,
+      "fluxo_cenario": 203,
       "banda": [
-        33,
-        36
+        162,
+        205
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10051",
       "aresta_sumo": "-556303397#1",
-      "cobertura": "medido",
-      "fluxo_base": 168,
-      "fluxo_cenario": 154,
+      "cobertura": "calibrado",
+      "fluxo_base": 98,
+      "fluxo_cenario": 47,
       "banda": [
-        149,
-        159
+        36,
+        68
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10084",
       "aresta_sumo": "-556492124#3",
-      "cobertura": "medido",
-      "fluxo_base": 158,
+      "cobertura": "calibrado",
+      "fluxo_base": 152,
       "fluxo_cenario": 0,
       "banda": [
         0,
@@ -490,349 +493,349 @@
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10179",
       "aresta_sumo": "-55806518#3",
-      "cobertura": "medido",
-      "fluxo_base": 428,
-      "fluxo_cenario": 437,
+      "cobertura": "calibrado",
+      "fluxo_base": 322,
+      "fluxo_cenario": 306,
       "banda": [
-        421,
-        453
+        194,
+        354
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10011",
       "aresta_sumo": "-794561702#3",
-      "cobertura": "medido",
-      "fluxo_base": 82,
-      "fluxo_cenario": 106,
+      "cobertura": "calibrado",
+      "fluxo_base": 300,
+      "fluxo_cenario": 314,
       "banda": [
-        101,
-        112
+        276,
+        342
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11311",
       "aresta_sumo": "-797673281",
-      "cobertura": "medido",
-      "fluxo_base": 100,
-      "fluxo_cenario": 99,
+      "cobertura": "calibrado",
+      "fluxo_base": 220,
+      "fluxo_cenario": 114,
       "banda": [
-        94,
-        104
+        73,
+        250
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10335",
       "aresta_sumo": "-846798136#3",
-      "cobertura": "medido",
-      "fluxo_base": 438,
-      "fluxo_cenario": 469,
+      "cobertura": "calibrado",
+      "fluxo_base": 58,
+      "fluxo_cenario": 121,
       "banda": [
-        449,
-        489
+        49,
+        170
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10617",
       "aresta_sumo": "-960101270#2",
-      "cobertura": "medido",
-      "fluxo_base": 16,
-      "fluxo_cenario": 16,
+      "cobertura": "calibrado",
+      "fluxo_base": 18,
+      "fluxo_cenario": 17,
       "banda": [
-        16,
-        17
+        12,
+        22
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10023",
       "aresta_sumo": "1077152280#1",
-      "cobertura": "medido",
-      "fluxo_base": 238,
-      "fluxo_cenario": 206,
+      "cobertura": "calibrado",
+      "fluxo_base": 170,
+      "fluxo_cenario": 160,
       "banda": [
-        194,
-        218
+        102,
+        194
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10091",
       "aresta_sumo": "1078551827",
-      "cobertura": "medido",
-      "fluxo_base": 236,
-      "fluxo_cenario": 238,
+      "cobertura": "calibrado",
+      "fluxo_base": 142,
+      "fluxo_cenario": 171,
       "banda": [
-        211,
-        266
+        38,
+        199
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11312",
       "aresta_sumo": "1082577672",
-      "cobertura": "medido",
-      "fluxo_base": 122,
-      "fluxo_cenario": 124,
+      "cobertura": "calibrado",
+      "fluxo_base": 66,
+      "fluxo_cenario": 64,
       "banda": [
-        111,
-        137
+        11,
+        129
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11362",
       "aresta_sumo": "1186574116#1",
-      "cobertura": "medido",
-      "fluxo_base": 168,
-      "fluxo_cenario": 174,
+      "cobertura": "calibrado",
+      "fluxo_base": 174,
+      "fluxo_cenario": 112,
       "banda": [
-        174,
-        175
+        28,
+        275
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10529",
       "aresta_sumo": "1209354576",
-      "cobertura": "medido",
-      "fluxo_base": 235,
-      "fluxo_cenario": 236,
+      "cobertura": "calibrado",
+      "fluxo_base": 144,
+      "fluxo_cenario": 172,
       "banda": [
-        209,
-        264
+        43,
+        202
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10977",
       "aresta_sumo": "121252904#0",
-      "cobertura": "medido",
-      "fluxo_base": 138,
-      "fluxo_cenario": 133,
+      "cobertura": "calibrado",
+      "fluxo_base": 285,
+      "fluxo_cenario": 281,
       "banda": [
-        133,
-        133
+        221,
+        287
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10865",
       "aresta_sumo": "127003529#0",
-      "cobertura": "medido",
-      "fluxo_base": 280,
-      "fluxo_cenario": 264,
+      "cobertura": "calibrado",
+      "fluxo_base": 242,
+      "fluxo_cenario": 162,
       "banda": [
-        264,
-        265
+        149,
+        205
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11394",
       "aresta_sumo": "1277822562#0",
-      "cobertura": "medido",
-      "fluxo_base": 26,
-      "fluxo_cenario": 26,
+      "cobertura": "calibrado",
+      "fluxo_base": 2,
+      "fluxo_cenario": 3,
       "banda": [
-        23,
-        29
+        2,
+        4
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11285",
       "aresta_sumo": "1299122927",
-      "cobertura": "medido",
-      "fluxo_base": 175,
-      "fluxo_cenario": 181,
+      "cobertura": "calibrado",
+      "fluxo_base": 279,
+      "fluxo_cenario": 223,
       "banda": [
-        178,
-        184
+        120,
+        349
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10806",
       "aresta_sumo": "1308263032#0",
-      "cobertura": "medido",
-      "fluxo_base": 84,
-      "fluxo_cenario": 84,
+      "cobertura": "calibrado",
+      "fluxo_base": 78,
+      "fluxo_cenario": 76,
       "banda": [
-        63,
-        105
+        60,
+        85
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11380",
       "aresta_sumo": "135412546",
-      "cobertura": "medido",
-      "fluxo_base": 102,
-      "fluxo_cenario": 100,
+      "cobertura": "calibrado",
+      "fluxo_base": 101,
+      "fluxo_cenario": 96,
       "banda": [
-        87,
-        113
+        82,
+        100
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10161",
       "aresta_sumo": "135430902",
-      "cobertura": "medido",
-      "fluxo_base": 342,
-      "fluxo_cenario": 329,
+      "cobertura": "calibrado",
+      "fluxo_base": 92,
+      "fluxo_cenario": 92,
       "banda": [
-        325,
-        333
+        77,
+        95
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10539",
       "aresta_sumo": "135430907",
-      "cobertura": "medido",
-      "fluxo_base": 34,
-      "fluxo_cenario": 33,
+      "cobertura": "calibrado",
+      "fluxo_base": 18,
+      "fluxo_cenario": 18,
       "banda": [
-        30,
-        36
+        14,
+        21
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10941",
       "aresta_sumo": "135441161#2",
-      "cobertura": "medido",
-      "fluxo_base": 208,
-      "fluxo_cenario": 222,
+      "cobertura": "calibrado",
+      "fluxo_base": 182,
+      "fluxo_cenario": 178,
       "banda": [
-        219,
-        225
+        131,
+        190
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10944",
       "aresta_sumo": "135441167#0",
-      "cobertura": "medido",
-      "fluxo_base": 258,
-      "fluxo_cenario": 254,
+      "cobertura": "calibrado",
+      "fluxo_base": 276,
+      "fluxo_cenario": 262,
       "banda": [
-        246,
-        263
+        171,
+        307
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10597",
       "aresta_sumo": "135641882#0",
-      "cobertura": "medido",
-      "fluxo_base": 47,
-      "fluxo_cenario": 47,
+      "cobertura": "calibrado",
+      "fluxo_base": 209,
+      "fluxo_cenario": 182,
       "banda": [
-        40,
-        54
+        168,
+        195
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10647",
       "aresta_sumo": "135664624#0",
-      "cobertura": "medido",
-      "fluxo_base": 36,
-      "fluxo_cenario": 36,
+      "cobertura": "calibrado",
+      "fluxo_base": 4,
+      "fluxo_cenario": 4,
       "banda": [
-        33,
-        38
+        2,
+        7
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10171",
       "aresta_sumo": "135667682#0",
-      "cobertura": "medido",
-      "fluxo_base": 192,
-      "fluxo_cenario": 178,
+      "cobertura": "calibrado",
+      "fluxo_base": 250,
+      "fluxo_cenario": 200,
       "banda": [
-        162,
-        193
+        141,
+        218
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10737",
       "aresta_sumo": "144458732#0",
-      "cobertura": "medido",
-      "fluxo_base": 145,
-      "fluxo_cenario": 146,
+      "cobertura": "calibrado",
+      "fluxo_base": 84,
+      "fluxo_cenario": 66,
       "banda": [
-        145,
-        148
+        56,
+        77
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10340",
       "aresta_sumo": "1580315476#0",
-      "cobertura": "medido",
-      "fluxo_base": 344,
-      "fluxo_cenario": 366,
+      "cobertura": "calibrado",
+      "fluxo_base": 184,
+      "fluxo_cenario": 268,
       "banda": [
-        366,
-        367
+        184,
+        336
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10335",
       "aresta_sumo": "1580315476#2",
-      "cobertura": "medido",
-      "fluxo_base": 330,
-      "fluxo_cenario": 354,
+      "cobertura": "calibrado",
+      "fluxo_base": 60,
+      "fluxo_cenario": 150,
       "banda": [
-        353,
-        354
+        81,
+        212
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11203",
       "aresta_sumo": "172547684",
-      "cobertura": "medido",
-      "fluxo_base": 205,
-      "fluxo_cenario": 206,
+      "cobertura": "calibrado",
+      "fluxo_base": 108,
+      "fluxo_cenario": 110,
       "banda": [
-        196,
-        216
+        65,
+        122
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10172",
       "aresta_sumo": "176451390",
-      "cobertura": "medido",
-      "fluxo_base": 188,
-      "fluxo_cenario": 176,
+      "cobertura": "calibrado",
+      "fluxo_base": 180,
+      "fluxo_cenario": 132,
       "banda": [
-        163,
-        189
+        93,
+        144
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11003",
       "aresta_sumo": "176509600#0",
-      "cobertura": "medido",
-      "fluxo_base": 29,
-      "fluxo_cenario": 27,
+      "cobertura": "calibrado",
+      "fluxo_base": 56,
+      "fluxo_cenario": 75,
       "banda": [
-        19,
-        35
+        59,
+        117
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11381",
       "aresta_sumo": "191500370#0",
-      "cobertura": "medido",
-      "fluxo_base": 16,
-      "fluxo_cenario": 16,
+      "cobertura": "calibrado",
+      "fluxo_base": 11,
+      "fluxo_cenario": 11,
       "banda": [
-        15,
-        18
+        6,
+        11
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10566",
       "aresta_sumo": "239129036#0",
-      "cobertura": "medido",
-      "fluxo_base": 240,
-      "fluxo_cenario": 207,
+      "cobertura": "calibrado",
+      "fluxo_base": 58,
+      "fluxo_cenario": 48,
       "banda": [
-        194,
-        220
+        14,
+        81
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10956",
       "aresta_sumo": "243526018#0",
-      "cobertura": "medido",
-      "fluxo_base": 82,
+      "cobertura": "calibrado",
+      "fluxo_base": 217,
       "fluxo_cenario": 0,
       "banda": [
         0,
@@ -842,8 +845,8 @@
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10955",
       "aresta_sumo": "243526018#3",
-      "cobertura": "medido",
-      "fluxo_base": 95,
+      "cobertura": "calibrado",
+      "fluxo_base": 203,
       "fluxo_cenario": 0,
       "banda": [
         0,
@@ -853,8 +856,8 @@
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11167",
       "aresta_sumo": "243526018#5",
-      "cobertura": "medido",
-      "fluxo_base": 20,
+      "cobertura": "calibrado",
+      "fluxo_base": 102,
       "fluxo_cenario": 0,
       "banda": [
         0,
@@ -864,349 +867,349 @@
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11237",
       "aresta_sumo": "269974952",
-      "cobertura": "medido",
-      "fluxo_base": 233,
-      "fluxo_cenario": 236,
+      "cobertura": "calibrado",
+      "fluxo_base": 139,
+      "fluxo_cenario": 168,
       "banda": [
-        208,
-        264
+        37,
+        197
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10913",
       "aresta_sumo": "329110997#0",
-      "cobertura": "medido",
-      "fluxo_base": 36,
-      "fluxo_cenario": 36,
+      "cobertura": "calibrado",
+      "fluxo_base": 28,
+      "fluxo_cenario": 28,
       "banda": [
-        32,
-        40
+        0,
+        55
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10065",
       "aresta_sumo": "34149627#2",
-      "cobertura": "medido",
-      "fluxo_base": 175,
-      "fluxo_cenario": 172,
+      "cobertura": "calibrado",
+      "fluxo_base": 14,
+      "fluxo_cenario": 14,
       "banda": [
-        144,
-        201
+        9,
+        14
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10044",
       "aresta_sumo": "34262404",
-      "cobertura": "medido",
-      "fluxo_base": 106,
-      "fluxo_cenario": 104,
+      "cobertura": "calibrado",
+      "fluxo_base": 353,
+      "fluxo_cenario": 378,
       "banda": [
-        104,
-        105
+        277,
+        399
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11410",
       "aresta_sumo": "358981122",
-      "cobertura": "medido",
-      "fluxo_base": 114,
-      "fluxo_cenario": 115,
+      "cobertura": "calibrado",
+      "fluxo_base": 138,
+      "fluxo_cenario": 138,
       "banda": [
-        110,
-        120
+        111,
+        142
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10381",
       "aresta_sumo": "411775061#4",
-      "cobertura": "medido",
-      "fluxo_base": 172,
-      "fluxo_cenario": 212,
+      "cobertura": "calibrado",
+      "fluxo_base": 274,
+      "fluxo_cenario": 600,
       "banda": [
-        210,
-        213
+        420,
+        713
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10159",
       "aresta_sumo": "41403155",
-      "cobertura": "medido",
-      "fluxo_base": 163,
-      "fluxo_cenario": 156,
+      "cobertura": "calibrado",
+      "fluxo_base": 49,
+      "fluxo_cenario": 42,
       "banda": [
-        151,
-        160
+        33,
+        44
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10103",
       "aresta_sumo": "42772214#0",
-      "cobertura": "medido",
-      "fluxo_base": 366,
-      "fluxo_cenario": 388,
+      "cobertura": "calibrado",
+      "fluxo_base": 394,
+      "fluxo_cenario": 460,
       "banda": [
-        385,
-        392
+        353,
+        481
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10871",
       "aresta_sumo": "493286524#0",
-      "cobertura": "medido",
-      "fluxo_base": 82,
-      "fluxo_cenario": 91,
+      "cobertura": "calibrado",
+      "fluxo_base": 404,
+      "fluxo_cenario": 406,
       "banda": [
-        88,
-        94
+        241,
+        467
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11308",
       "aresta_sumo": "493286525#0",
-      "cobertura": "medido",
-      "fluxo_base": 28,
-      "fluxo_cenario": 28,
+      "cobertura": "calibrado",
+      "fluxo_base": 479,
+      "fluxo_cenario": 467,
       "banda": [
-        27,
-        29
+        301,
+        565
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10054",
       "aresta_sumo": "493286526",
-      "cobertura": "medido",
-      "fluxo_base": 146,
-      "fluxo_cenario": 142,
+      "cobertura": "calibrado",
+      "fluxo_base": 317,
+      "fluxo_cenario": 270,
       "banda": [
-        122,
-        163
+        207,
+        280
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10421",
       "aresta_sumo": "493286527#0",
-      "cobertura": "medido",
-      "fluxo_base": 100,
-      "fluxo_cenario": 102,
+      "cobertura": "calibrado",
+      "fluxo_base": 192,
+      "fluxo_cenario": 143,
       "banda": [
-        101,
-        104
+        110,
+        154
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10055",
       "aresta_sumo": "494457224#0",
-      "cobertura": "medido",
-      "fluxo_base": 178,
-      "fluxo_cenario": 174,
+      "cobertura": "calibrado",
+      "fluxo_base": 618,
+      "fluxo_cenario": 572,
       "banda": [
-        154,
-        194
+        450,
+        583
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10093",
       "aresta_sumo": "496434096",
-      "cobertura": "medido",
-      "fluxo_base": 16,
-      "fluxo_cenario": 19,
+      "cobertura": "calibrado",
+      "fluxo_base": 32,
+      "fluxo_cenario": 32,
       "banda": [
-        17,
-        21
+        22,
+        33
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10177",
       "aresta_sumo": "504776812#0",
-      "cobertura": "medido",
-      "fluxo_base": 210,
-      "fluxo_cenario": 224,
+      "cobertura": "calibrado",
+      "fluxo_base": 116,
+      "fluxo_cenario": 111,
       "banda": [
-        219,
-        228
+        75,
+        121
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10555",
       "aresta_sumo": "504776814#0",
-      "cobertura": "medido",
-      "fluxo_base": 241,
-      "fluxo_cenario": 243,
+      "cobertura": "calibrado",
+      "fluxo_base": 280,
+      "fluxo_cenario": 258,
       "banda": [
-        241,
-        245
+        129,
+        384
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10102",
       "aresta_sumo": "538194726#0",
-      "cobertura": "medido",
-      "fluxo_base": 608,
-      "fluxo_cenario": 606,
+      "cobertura": "calibrado",
+      "fluxo_base": 210,
+      "fluxo_cenario": 187,
       "banda": [
-        601,
-        610
+        94,
+        250
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11401",
       "aresta_sumo": "538590273#0",
-      "cobertura": "medido",
-      "fluxo_base": 387,
-      "fluxo_cenario": 394,
+      "cobertura": "calibrado",
+      "fluxo_base": 676,
+      "fluxo_cenario": 693,
       "banda": [
-        391,
-        397
+        526,
+        826
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10419",
       "aresta_sumo": "538945663#6",
-      "cobertura": "medido",
-      "fluxo_base": 78,
-      "fluxo_cenario": 90,
+      "cobertura": "calibrado",
+      "fluxo_base": 300,
+      "fluxo_cenario": 300,
       "banda": [
-        86,
-        94
+        242,
+        302
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10415",
       "aresta_sumo": "538945664#0",
-      "cobertura": "medido",
-      "fluxo_base": 8,
-      "fluxo_cenario": 10,
+      "cobertura": "calibrado",
+      "fluxo_base": 122,
+      "fluxo_cenario": 122,
       "banda": [
-        10,
-        11
+        86,
+        132
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11328",
       "aresta_sumo": "538945664#3",
-      "cobertura": "medido",
-      "fluxo_base": 87,
-      "fluxo_cenario": 102,
+      "cobertura": "calibrado",
+      "fluxo_base": 134,
+      "fluxo_cenario": 134,
       "banda": [
-        99,
-        106
+        103,
+        134
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10026",
       "aresta_sumo": "541689219",
-      "cobertura": "medido",
-      "fluxo_base": 336,
-      "fluxo_cenario": 325,
+      "cobertura": "calibrado",
+      "fluxo_base": 220,
+      "fluxo_cenario": 188,
       "banda": [
-        323,
-        327
+        80,
+        289
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10160",
       "aresta_sumo": "541689229",
-      "cobertura": "medido",
-      "fluxo_base": 165,
-      "fluxo_cenario": 166,
+      "cobertura": "calibrado",
+      "fluxo_base": 26,
+      "fluxo_cenario": 9,
       "banda": [
-        164,
-        168
+        7,
+        31
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11200",
       "aresta_sumo": "541689234",
-      "cobertura": "medido",
-      "fluxo_base": 381,
-      "fluxo_cenario": 382,
+      "cobertura": "calibrado",
+      "fluxo_base": 144,
+      "fluxo_cenario": 127,
       "banda": [
-        370,
-        394
+        79,
+        138
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10922",
       "aresta_sumo": "541689235",
-      "cobertura": "medido",
-      "fluxo_base": 331,
-      "fluxo_cenario": 321,
+      "cobertura": "calibrado",
+      "fluxo_base": 274,
+      "fluxo_cenario": 241,
       "banda": [
-        320,
-        322
+        118,
+        344
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11199",
       "aresta_sumo": "541689236#1",
-      "cobertura": "medido",
-      "fluxo_base": 162,
-      "fluxo_cenario": 156,
+      "cobertura": "calibrado",
+      "fluxo_base": 52,
+      "fluxo_cenario": 45,
       "banda": [
-        152,
-        159
+        34,
+        46
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10650",
       "aresta_sumo": "541689237#0",
-      "cobertura": "medido",
-      "fluxo_base": 138,
-      "fluxo_cenario": 131,
+      "cobertura": "calibrado",
+      "fluxo_base": 193,
+      "fluxo_cenario": 186,
       "banda": [
-        131,
-        131
+        33,
+        332
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11190",
       "aresta_sumo": "541689242",
-      "cobertura": "medido",
-      "fluxo_base": 198,
-      "fluxo_cenario": 199,
+      "cobertura": "calibrado",
+      "fluxo_base": 97,
+      "fluxo_cenario": 94,
       "banda": [
-        190,
-        208
+        52,
+        107
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10528",
       "aresta_sumo": "541716005#0",
-      "cobertura": "medido",
-      "fluxo_base": 235,
-      "fluxo_cenario": 238,
+      "cobertura": "calibrado",
+      "fluxo_base": 180,
+      "fluxo_cenario": 208,
       "banda": [
-        203,
-        272
+        60,
+        254
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10487",
       "aresta_sumo": "542401272#0",
-      "cobertura": "medido",
-      "fluxo_base": 41,
-      "fluxo_cenario": 41,
+      "cobertura": "calibrado",
+      "fluxo_base": 90,
+      "fluxo_cenario": 90,
       "banda": [
-        40,
-        42
+        71,
+        91
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10051",
       "aresta_sumo": "556303397#0",
-      "cobertura": "medido",
-      "fluxo_base": 148,
-      "fluxo_cenario": 146,
+      "cobertura": "calibrado",
+      "fluxo_base": 293,
+      "fluxo_cenario": 226,
       "banda": [
-        127,
-        165
+        175,
+        232
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10084",
       "aresta_sumo": "556492124#0",
-      "cobertura": "medido",
-      "fluxo_base": 96,
+      "cobertura": "calibrado",
+      "fluxo_base": 292,
       "fluxo_cenario": 0,
       "banda": [
         0,
@@ -1216,100 +1219,100 @@
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10918",
       "aresta_sumo": "55805248#5",
-      "cobertura": "medido",
-      "fluxo_base": 188,
-      "fluxo_cenario": 202,
+      "cobertura": "calibrado",
+      "fluxo_base": 308,
+      "fluxo_cenario": 328,
       "banda": [
-        197,
-        206
+        217,
+        380
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10179",
       "aresta_sumo": "55806518#0",
-      "cobertura": "medido",
-      "fluxo_base": 534,
-      "fluxo_cenario": 550,
+      "cobertura": "calibrado",
+      "fluxo_base": 206,
+      "fluxo_cenario": 342,
       "banda": [
-        535,
-        565
+        118,
+        521
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11361",
       "aresta_sumo": "785972279#0",
-      "cobertura": "medido",
-      "fluxo_base": 7,
-      "fluxo_cenario": 7,
+      "cobertura": "calibrado",
+      "fluxo_base": 10,
+      "fluxo_cenario": 14,
       "banda": [
         5,
-        9
+        16
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10011",
       "aresta_sumo": "794561702#0",
-      "cobertura": "medido",
-      "fluxo_base": 104,
-      "fluxo_cenario": 102,
+      "cobertura": "calibrado",
+      "fluxo_base": 446,
+      "fluxo_cenario": 416,
       "banda": [
-        85,
-        118
+        263,
+        568
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11311",
       "aresta_sumo": "797673281",
-      "cobertura": "medido",
+      "cobertura": "calibrado",
       "fluxo_base": 121,
-      "fluxo_cenario": 122,
+      "fluxo_cenario": 118,
       "banda": [
-        113,
-        132
+        55,
+        174
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10553",
       "aresta_sumo": "844878488",
-      "cobertura": "medido",
-      "fluxo_base": 232,
-      "fluxo_cenario": 231,
+      "cobertura": "calibrado",
+      "fluxo_base": 240,
+      "fluxo_cenario": 266,
       "banda": [
-        209,
-        253
+        109,
+        299
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10532",
       "aresta_sumo": "917634353",
-      "cobertura": "medido",
-      "fluxo_base": 26,
-      "fluxo_cenario": 26,
+      "cobertura": "calibrado",
+      "fluxo_base": 154,
+      "fluxo_cenario": 155,
       "banda": [
-        23,
-        30
+        123,
+        155
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:11251",
       "aresta_sumo": "917634354",
-      "cobertura": "medido",
-      "fluxo_base": 14,
-      "fluxo_cenario": 17,
+      "cobertura": "calibrado",
+      "fluxo_base": 278,
+      "fluxo_cenario": 276,
       "banda": [
-        12,
-        22
+        212,
+        280
       ]
     },
     {
       "segmento": "urn:ngsi-ld:RoadSegment:10617",
       "aresta_sumo": "960101270#0",
-      "cobertura": "medido",
-      "fluxo_base": 14,
-      "fluxo_cenario": 14,
+      "cobertura": "calibrado",
+      "fluxo_base": 36,
+      "fluxo_cenario": 36,
       "banda": [
-        14,
-        15
+        26,
+        38
       ]
     }
   ],
@@ -1320,13 +1323,15 @@
   },
   "piloto": null,
   "avisos": [
-    "ILUSTRATIVO: procura aleatória, só escalada ao total medido. Ainda não há calibração (routeSampler) nem validação rotativa; os números mostram que a cadeia funciona, não para onde vai o tráfego",
-    "Ajuste da base: GEH < 5 em 23% das 56 arestas medidas com ≥ 100 veíc/h; erro relativo mediano 65% (critério: ≥ 70% e ≤ 30%)",
-    "Procura: 4993 veíc/h inseridos na caixa; 3 sementes, cada uma regenera a procura",
-    "Sentido fechado: 8 arestas reservadas a bicicletas e peões; 58 extremos de viagem reancorados por corrida",
+    "ILUSTRATIVO: validação rotativa em 4 ruas retiradas à vez (23 arestas): GEH < 5 em 30% (intervalo 16–51%; critério ≥ 70%), erro relativo mediano 73% (critério ≤ 30%); modelos nulos: procura aleatória 66%, vizinho mais próximo 84%; o modelo não bate os dois nulos com 95% de confiança",
+    "Calibração (routeSampler): GEH < 5 em 59% das 56 arestas medidas com ≥ 100 veíc/h, depois do reencaminhamento; erro relativo mediano 26%",
+    "Procura: 8361 viagens/h na caixa; 3 sementes (cada uma regenera a procura) x níveis ×0.8, ×1.0, ×1.25; valor central = nível ×1, banda = todos os níveis e sementes",
+    "Sentido fechado: 8 arestas reservadas a bicicletas e peões; 755 extremos de viagem reancorados por semente",
+    "Ruído = variação entre sementes da diferença emparelhada, com piso de 12% (variação entre dias úteis)",
     "Semáforos: plano por defeito do netconvert (pressuposto); tempos de viagem simulados, não validados",
-    "Sem tráfego de fundo nas arestas sem medição; um sentido único tende a aumentar velocidades: só com acalmia",
-    "Teleportes (semente 1: base 0.1%, cenário 0.9%; semente 2: base 0.1%, cenário 0.9%; semente 3: base 9.8%, cenário 14.5%). Sementes [3] acima de 2%: fora das médias, que usam 2 corridas",
-    "Tempo de cálculo: 214 s"
+    "Sem tráfego de fundo nas arestas sem medição: o custo do desvio pode estar subestimado",
+    "Um sentido único tende a aumentar velocidades: só é proposto com a acalmia do caso V",
+    "Corridas com mais de 2% de teleportes, fora das contas: semente 1 ×1.25: 5.8%; semente 2 ×1.25: 3.4%; semente 3 ×0.8: 2.7%; semente 3 ×1.0: 2.9%; semente 3 ×1.25: 2.4%",
+    "Tempo de cálculo: 630 s, 9 pares de corridas"
   ]
 }

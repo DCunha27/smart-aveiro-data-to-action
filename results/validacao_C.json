@@ -1,0 +1,246 @@
+{
+  "passou": false,
+  "resumo": "validação rotativa em 4 ruas retiradas à vez (23 arestas): GEH < 5 em 30% (intervalo 16–51%; critério ≥ 70%), erro relativo mediano 73% (critério ≤ 30%); modelos nulos: procura aleatória 66%, vizinho mais próximo 84%; o modelo não bate os dois nulos com 95% de confiança",
+  "criterio": {
+    "pct_geh_minimo": 70,
+    "erro_maximo": 0.3,
+    "confianca_nulos": 0.95
+  },
+  "n_arestas_retidas": 23,
+  "pct_geh_menor_5": 30.4,
+  "intervalo_binomial_95": [
+    15.6,
+    50.9
+  ],
+  "erro_relativo_mediano": 0.732,
+  "modelos_nulos": {
+    "procura_aleatoria": {
+      "erro_relativo_mediano": 0.655,
+      "pct_geh_menor_5": 30.4,
+      "prob_modelo_melhor": 0.339
+    },
+    "vizinho_mais_proximo": {
+      "erro_relativo_mediano": 0.845,
+      "pct_geh_menor_5": 13.0,
+      "prob_modelo_melhor": 0.562
+    }
+  },
+  "dobras": [
+    {
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "arestas_retidas": 9,
+      "pct_geh_menor_5": 55.6,
+      "erro_relativo_mediano": 0.254,
+      "pct_teleportes": 0.0
+    },
+    {
+      "rua": "Avenida da Universidade",
+      "arestas_retidas": 6,
+      "pct_geh_menor_5": 16.7,
+      "erro_relativo_mediano": 0.973,
+      "pct_teleportes": 0.0
+    },
+    {
+      "rua": "Rua Doutor Mário Sacramento",
+      "arestas_retidas": 5,
+      "pct_geh_menor_5": 20.0,
+      "erro_relativo_mediano": 1.569,
+      "pct_teleportes": 1.7
+    },
+    {
+      "rua": "Avenida Doutor Lourenço Peixinho",
+      "arestas_retidas": 3,
+      "pct_geh_menor_5": 0.0,
+      "erro_relativo_mediano": 1.0,
+      "pct_teleportes": 0.0
+    }
+  ],
+  "pontos": [
+    {
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "aresta": "494457224#0",
+      "medido": 521,
+      "modelo": 279,
+      "nulo_aleatorio": 180,
+      "nulo_vizinho": 37
+    },
+    {
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "aresta": "556303397#0",
+      "medido": 194,
+      "modelo": 188,
+      "nulo_aleatorio": 165,
+      "nulo_vizinho": 37
+    },
+    {
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "aresta": "127003529#0",
+      "medido": 271,
+      "modelo": 225,
+      "nulo_aleatorio": 283,
+      "nulo_vizinho": 9
+    },
+    {
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "aresta": "493286526",
+      "medido": 252,
+      "modelo": 188,
+      "nulo_aleatorio": 162,
+      "nulo_vizinho": 37
+    },
+    {
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "aresta": "-493286526",
+      "medido": 190,
+      "modelo": 186,
+      "nulo_aleatorio": 224,
+      "nulo_vizinho": 37
+    },
+    {
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "aresta": "-176451390",
+      "medido": 101,
+      "modelo": 226,
+      "nulo_aleatorio": 278,
+      "nulo_vizinho": 19
+    },
+    {
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "aresta": "493286527#0",
+      "medido": 119,
+      "modelo": 283,
+      "nulo_aleatorio": 107,
+      "nulo_vizinho": 296
+    },
+    {
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "aresta": "135667682#0",
+      "medido": 410,
+      "modelo": 236,
+      "nulo_aleatorio": 187,
+      "nulo_vizinho": 567
+    },
+    {
+      "rua": "Rua da Associação Humanitária dos Bombeiros Voluntários de Aveiro",
+      "aresta": "-494457224#2",
+      "medido": 253,
+      "modelo": 226,
+      "nulo_aleatorio": 271,
+      "nulo_vizinho": 37
+    },
+    {
+      "rua": "Avenida da Universidade",
+      "aresta": "538945663#6",
+      "medido": 296,
+      "modelo": 324,
+      "nulo_aleatorio": 73,
+      "nulo_vizinho": 11
+    },
+    {
+      "rua": "Avenida da Universidade",
+      "aresta": "538945664#3",
+      "medido": 128,
+      "modelo": 326,
+      "nulo_aleatorio": 83,
+      "nulo_vizinho": 11
+    },
+    {
+      "rua": "Avenida da Universidade",
+      "aresta": "1299122927",
+      "medido": 183,
+      "modelo": 356,
+      "nulo_aleatorio": 173,
+      "nulo_vizinho": 11
+    },
+    {
+      "rua": "Avenida da Universidade",
+      "aresta": "493286525#0",
+      "medido": 652,
+      "modelo": 0,
+      "nulo_aleatorio": 27,
+      "nulo_vizinho": 101
+    },
+    {
+      "rua": "Avenida da Universidade",
+      "aresta": "493286524#0",
+      "medido": 385,
+      "modelo": 124,
+      "nulo_aleatorio": 88,
+      "nulo_vizinho": 11
+    },
+    {
+      "rua": "Avenida da Universidade",
+      "aresta": "538945664#0",
+      "medido": 322,
+      "modelo": 0,
+      "nulo_aleatorio": 8,
+      "nulo_vizinho": 11
+    },
+    {
+      "rua": "Rua Doutor Mário Sacramento",
+      "aresta": "-1580315476#1",
+      "medido": 281,
+      "modelo": 722,
+      "nulo_aleatorio": 429,
+      "nulo_vizinho": 410
+    },
+    {
+      "rua": "Rua Doutor Mário Sacramento",
+      "aresta": "538194726#0",
+      "medido": 149,
+      "modelo": 740,
+      "nulo_aleatorio": 595,
+      "nulo_vizinho": 216
+    },
+    {
+      "rua": "Rua Doutor Mário Sacramento",
+      "aresta": "42772214#0",
+      "medido": 567,
+      "modelo": 152,
+      "nulo_aleatorio": 370,
+      "nulo_vizinho": 410
+    },
+    {
+      "rua": "Rua Doutor Mário Sacramento",
+      "aresta": "-42772214#3",
+      "medido": 240,
+      "modelo": 703,
+      "nulo_aleatorio": 427,
+      "nulo_vizinho": 410
+    },
+    {
+      "rua": "Rua Doutor Mário Sacramento",
+      "aresta": "1580315476#0",
+      "medido": 142,
+      "modelo": 137,
+      "nulo_aleatorio": 346,
+      "nulo_vizinho": 410
+    },
+    {
+      "rua": "Avenida Doutor Lourenço Peixinho",
+      "aresta": "917634353",
+      "medido": 151,
+      "modelo": 230,
+      "nulo_aleatorio": 29,
+      "nulo_vizinho": 127
+    },
+    {
+      "rua": "Avenida Doutor Lourenço Peixinho",
+      "aresta": "-496434096",
+      "medido": 130,
+      "modelo": 327,
+      "nulo_aleatorio": 32,
+      "nulo_vizinho": 127
+    },
+    {
+      "rua": "Avenida Doutor Lourenço Peixinho",
+      "aresta": "917634354",
+      "medido": 277,
+      "modelo": 0,
+      "nulo_aleatorio": 10,
+      "nulo_vizinho": 127
+    }
+  ],
+  "semente": 1,
+  "segundos": 178
+}

@@ -37,16 +37,19 @@ Para desenvolver com recarga automática: API a correr em `:8000` e `npm run dev
 Tem o ranking com mapa (sem mosaicos externos: funciona sem internet), o momento interativo do caso P e o monitor de piloto.
 Sem Parquet, a API serve os JSON de `results/` (modo replay), gerados por `diagnose.ranking`, `diagnose.casos` e `diagnose.piloto`.
 
-## Caso C (SUMO) — esqueleto com procura aleatória
-`pip install eclipse-sumo sumolib traci pyproj`. O resultado sai sempre como `ilustrativo` até haver calibração.
+## Caso C (SUMO)
+`pip install eclipse-sumo sumolib traci pyproj numpy scipy`. O caso só sai como `passou` se a validação rotativa for aprovada; senão sai como `ilustrativo`.
 | Comando | O que faz |
 |---|---|
 | `python -m model.build_network [--osm]` | OSM da caixa → plain-XML em `model/net/` (versionado) → `base.net.xml` |
 | `python -m model.segment_edge` | Segmentos do ATCLL → arestas SUMO, por distância e azimute → `contracts/segment_edge.csv` |
-| `python -m run.sumo_c` | Base e sentido único na Av. 25 de Abril, 3 sementes → `results/caso_C.json` (cerca de 3 min) |
+| `python -m model.build_demand [semente]` | Rotas candidatas → `routeSampler` contra as contagens das 17–18h → viagens calibradas |
+| `python -m run.validar` | Validação rotativa: retira uma rua de cada vez, recalibra e compara com dois modelos nulos → `results/validacao_C.json` (cerca de 3 min) |
+| `python -m run.sumo_c [--rapido]` | Base e sentido único na Av. 25 de Abril, 3 níveis de procura × 3 sementes → `results/caso_C.json` (cerca de 10 min; `--rapido` só o nível ×1) |
 
 O cenário é um patch sobre o plain-XML (as arestas fechadas ficam para bicicletas e peões), por isso os identificadores de aresta não mudam; `tests/test_modelo.py` confirma-o.
-Falta: calibração com `routeSampler`, validação rotativa rua a rua, modelos nulos, níveis de procura e tráfego de fundo.
+Estado: a validação rotativa não passa (ver `results/validacao_C.json`), por isso o caso C está `ilustrativo`.
+Falta: tráfego de fundo, regra de conservação na escolha das contagens, planos de semáforo reais e a janela das 8–9h.
 
 Os esquemas JSON estão descritos em `contracts/ESQUEMAS.md`.
 

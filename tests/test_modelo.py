@@ -61,5 +61,34 @@ def test_resultado_do_caso_c_respeita_o_esquema():
     r = json.loads(ficheiro.read_text(encoding="utf-8"))
     jsonschema.validate(r, json.loads((RAIZ / "contracts" / "resultados.schema.json").read_text(encoding="utf-8")))
     assert r["caso"] == "C" and r["metodo"] == "sumo"
-    assert r["validacao"] == "ilustrativo"          # procura aleatória: nunca "passou"
     assert len(r["arestas"]) > 80
+    # "passou" só com validação rotativa aprovada; senão o caso sai como ilustrativo.
+    validacao = RAIZ / "results" / "validacao_C.json"
+    aprovada = validacao.exists() and json.loads(validacao.read_text(encoding="utf-8"))["passou"]
+    if not aprovada:
+        assert r["validacao"] == "ilustrativo"
+
+
+def test_contagens_e_reducao_a_viagens(tmp_path):
+    from model import build_demand
+    medidos = sumo_c.fluxos_medidos()
+    fora = {e for e, v in medidos.items() if v["rua"] == "Avenida da Universidade"}
+    assert fora
+    n = build_demand.contagens(medidos, tmp_path / "c.xml", excluir=fora)
+    assert n == len(medidos) - len(fora)
+    texto = (tmp_path / "c.xml").read_text(encoding="utf-8")
+    assert all(f'id="{e}"' not in texto for e in fora)        # a rua retirada não entra na calibração
+    (tmp_path / "r.xml").write_text('<routes><vehicle id="b" depart="5.0"><route edges="x y z"/></vehicle>'
+                                    '<vehicle id="a" depart="1.0"><route edges="p q"/></vehicle></routes>')
+    assert build_demand.para_viagens(tmp_path / "r.xml", tmp_path / "t.xml") == 2
+    viagens = (tmp_path / "t.xml").read_text(encoding="utf-8")
+    assert viagens.index('id="a"') < viagens.index('id="b"') and 'from="x" to="z"' in viagens
+
+
+def test_estatistica_da_validacao():
+    from run import validar
+    assert validar.wilson(7, 23) == [15.6, 50.9]
+    assert validar.prob_melhor([0.1] * 20, [0.5] * 20) == 1.0
+    assert validar.prob_melhor([0.5] * 20, [0.1] * 20) == 0.0
+    ruas = validar.ruas_das_dobras(sumo_c.fluxos_medidos())
+    assert len(ruas) == 4 and "Avenida 25 de Abril" not in ruas      # a rua do caso nunca é retirada

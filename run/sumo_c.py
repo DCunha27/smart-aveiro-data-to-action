@@ -1,18 +1,20 @@
-"""Caso C — esqueleto SUMO de ponta a ponta, com procura ALEATÓRIA (ainda sem calibração).
+"""Caso C — sentido único na Av. 25 de Abril, simulado no SUMO com procura calibrada.
 
-Base e cenário de sentido único correm com a mesma procura (diferença emparelhada),
-3 sementes, e cada semente regenera a procura. O resultado sai sempre como `ilustrativo`:
-a procura aleatória só é escalada ao total medido (é o primeiro modelo nulo da validação).
+Base e cenário correm com a mesma procura (diferença emparelhada), em 3 níveis de procura
+x 3 sementes; cada semente regenera a procura (candidatas e routeSampler).
+A etiqueta de validação vem de results/validacao_C.json (`python -m run.validar`):
+sem validação aprovada, o caso sai como `ilustrativo`.
 
 Uso:
-    python -m run.sumo_c            # escreve results/caso_C.json
+    python -m run.sumo_c            # escreve results/caso_C.json (cerca de 10 min)
+    python -m run.sumo_c --rapido   # só o nível de procura x1 (cerca de 4 min)
 """
 from __future__ import annotations
 
 import json
-import math
 import shutil
 import statistics
+import sys
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -22,55 +24,32 @@ import sumolib
 
 from diagnose.casos import kpi
 from ingest.common import PARQUET, RAIZ, p
-from model import segment_edge
+from model import build_demand, segment_edge
 from model.build_network import plain_para_rede
 from model.common import CORRIDAS, PLAIN, REDE_BASE, binario, correr, ferramenta
+from model.medido import HORA, fluxos_medidos, geh
 
-VERSAO_MODELO = "esqueleto-1 (procura aleatória)"
-AQUECIMENTO_S, FIM_S = 900, 4500            # 15 min de aquecimento + 1 hora (17-18h)
-HORA = 17
+VERSAO_MODELO = "calibrado-1 (routeSampler, 17-18h)"
+AQUECIMENTO_S, FIM_S = 900, build_demand.FIM_S   # 15 min de aquecimento + 1 hora (17-18h)
 SEMENTES = (1, 2, 3)
-VEIC_H_INICIAL = 5000                       # só para a corrida que mede a escala
+NIVEIS = (0.8, 1.0, 1.25)                   # a âncora de nível da procura tem ±20%
 PISO_RUIDO = 0.12                           # CV entre dias úteis da contagem das 17h
 TELEPORTES_MAX = 0.02
+GEH_MINIMO_CALIBRACAO = 50                  # % de arestas de calibração com GEH < 5 (decisão da hora 12)
 RUA_C = "Avenida 25 de Abril"
+VALIDACAO = RAIZ / "results" / "validacao_C.json"
 
 
-# ------------------------------------------------------------------ o que os sensores mediram
-def fluxos_medidos() -> dict[str, dict]:
-    """veíc/h às 17-18h em dia útil por aresta SUMO (fonte única, corrigido pelo fator do dispositivo).
-
-    Vários segmentos na mesma aresta: fica o máximo.
-    """
-    por_segmento = {(s, d): v for s, d, v in duckdb.execute(f"""
-        select segmento, sentido_corredor, avg(h) from (
-            select segmento, sentido_corredor, dia, sum(n) / any_value(fator) h
-            from '{p(PARQUET / "edge_flows.parquet")}'
-            where hour(janela) = {HORA} and dayofweek(janela) between 1 and 5 and fator is not null
-            group by 1, 2, 3 having bool_and(disponivel))
-        group by 1, 2""").fetchall()}
-    saida: dict[str, dict] = {}
-    for x in segment_edge.ler():
-        v = por_segmento.get((x["segmento"], int(x["sentido_corredor"])))
-        if v is not None and x["confianca"] != "baixa" and v > saida.get(x["aresta_sumo"], {"veic_h": -1})["veic_h"]:
-            saida[x["aresta_sumo"]] = {"veic_h": v, "segmento": x["segmento"], "sentido": int(x["sentido_corredor"])}
-    return saida
-
-
-def geh(m: float, c: float) -> float:
-    return math.sqrt(2 * (m - c) ** 2 / (m + c)) if m + c > 0 else 0.0
-
-
-# ------------------------------------------------------------------ procura e simulação
+# ------------------------------------------------------------------ procura aleatória (modelo nulo) e simulação
 def gerar_procura(rede: Path, destino: Path, semente: int, veic_h: float) -> None:
-    """Viagens aleatórias com origens preferencialmente na fronteira da caixa."""
+    """Viagens aleatórias com origens preferencialmente na fronteira: é o modelo nulo da validação."""
     correr(ferramenta("randomTrips.py") + [
         "-n", rede, "-o", destino, "-b", 0, "-e", FIM_S, "-p", 3600 / veic_h,
         "--fringe-factor", 10, "--min-distance", 300, "--seed", semente, "--validate",
     ])
 
 
-def simular(rede: Path, viagens: Path, pasta: Path, semente: int) -> dict:
+def simular(rede: Path, viagens: Path, pasta: Path, semente: int, escala: float = 1.0) -> dict:
     """Uma corrida: reencaminhamento por dispositivo, contagens por aresta depois do aquecimento."""
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "saidas.add.xml").write_text(
@@ -78,7 +57,7 @@ def simular(rede: Path, viagens: Path, pasta: Path, semente: int) -> dict:
         f'excludeEmpty="true"/></additional>', encoding="utf-8")
     correr([
         binario("sumo"), "-n", rede, "-r", viagens, "-a", pasta / "saidas.add.xml",
-        "--begin", 0, "--end", FIM_S, "--seed", semente,
+        "--begin", 0, "--end", FIM_S, "--seed", semente, "--scale", escala,
         "--device.rerouting.probability", 1, "--device.rerouting.adaptation-interval", 10,
         "--ignore-route-errors", "--time-to-teleport", 300,
         "--statistic-output", pasta / "estatisticas.xml", "--duration-log.statistics",
@@ -161,8 +140,16 @@ def cenario_por_omissao() -> dict:
                             "sentido_corredor_mantido": 0}]}
 
 
+def estado_da_validacao() -> tuple[str, str]:
+    """('passou' | 'ilustrativo', frase para os avisos), a partir de results/validacao_C.json."""
+    if not VALIDACAO.exists():
+        return "ilustrativo", "Validação rotativa por correr (`python -m run.validar`)"
+    v = json.loads(VALIDACAO.read_text(encoding="utf-8"))
+    return ("passou" if v["passou"] else "ilustrativo"), v["resumo"]
+
+
 # ------------------------------------------------------------------ o caso
-def caso_c(cenario: dict | None = None, sementes=SEMENTES) -> dict:
+def caso_c(cenario: dict | None = None, sementes=SEMENTES, niveis=NIVEIS) -> dict:
     cenario = cenario or cenario_por_omissao()
     t0 = time.time()
     rede_base = sumolib.net.readNet(str(REDE_BASE))
@@ -173,46 +160,47 @@ def caso_c(cenario: dict | None = None, sementes=SEMENTES) -> dict:
     pasta = CORRIDAS / "caso_c"
     rede_cen = fechar_arestas(fechadas, pasta / "cenario" / "cenario")
 
-    # Escala da procura aleatória: uma corrida de ensaio e a razão medido ÷ simulado nas arestas medidas.
-    gerar_procura(REDE_BASE, pasta / "ensaio.trips.xml", 0, VEIC_H_INICIAL)
-    ensaio = simular(REDE_BASE, pasta / "ensaio.trips.xml", pasta / "ensaio", 0)
-    soma_m = sum(v["veic_h"] for v in medidos.values())
-    soma_s = sum(ensaio["fluxos"].get(e, 0) for e in medidos)
-    veic_h = VEIC_H_INICIAL * soma_m / max(soma_s, 1)
-
-    corridas = []
+    corridas, viagens_h, reanc = [], [], []
     for s in sementes:                       # cada semente regenera a procura
-        viagens = pasta / f"s{s}.trips.xml"
-        gerar_procura(REDE_BASE, viagens, s, veic_h)
-        reanc = reancorar(viagens, pasta / f"s{s}.cenario.trips.xml", fechadas, rede_base)
-        corridas.append({"semente": s, "reancoradas": reanc,
-                         "base": simular(REDE_BASE, viagens, pasta / f"s{s}_base", s),
-                         "cen": simular(rede_cen, pasta / f"s{s}.cenario.trips.xml", pasta / f"s{s}_cen", s)})
+        viagens, resumo = build_demand.calibrar(CORRIDAS / "procura", s, medidos)
+        viagens_cen = pasta / f"s{s}.cenario.trips.xml"
+        reanc.append(reancorar(viagens, viagens_cen, fechadas, rede_base))
+        viagens_h.append(resumo["viagens"] * 3600 / FIM_S)
+        for nivel in niveis:
+            corridas.append({"semente": s, "nivel": nivel,
+                             "base": simular(REDE_BASE, viagens, pasta / f"s{s}_n{nivel}_base", s, nivel),
+                             "cen": simular(rede_cen, viagens_cen, pasta / f"s{s}_n{nivel}_cen", s, nivel)})
 
-    # Corrida com mais de 2% de teleportes é inválida: sai das médias; com menos de 2 válidas o caso é inválido.
+    # Corrida com mais de 2% de teleportes é inválida: sai das contas.
     todas_as_corridas = corridas
-    invalidas = [c["semente"] for c in corridas
-                 if max(c["base"]["pct_teleportes"], c["cen"]["pct_teleportes"]) > TELEPORTES_MAX]
-    validas = [c for c in corridas if c["semente"] not in invalidas]
-    caso_invalido = len(validas) < 2
-    corridas = validas if not caso_invalido else corridas
+    pior = lambda c: max(c["base"]["pct_teleportes"], c["cen"]["pct_teleportes"])
+    invalidas = [c for c in corridas if pior(c) > TELEPORTES_MAX]
+    corridas = [c for c in corridas if pior(c) <= TELEPORTES_MAX]
+    centrais = [c for c in corridas if c["nivel"] == 1.0]      # nível x1: o valor central
+    caso_invalido = len(centrais) < 2
+    if caso_invalido:
+        corridas = centrais = [c for c in todas_as_corridas if c["nivel"] == 1.0] or todas_as_corridas
 
     media = lambda xs: sum(xs) / len(xs)
-    fb = lambda e: media([c["base"]["fluxos"].get(e, 0) for c in corridas])
-    fc = lambda e: media([c["cen"]["fluxos"].get(e, 0) for c in corridas])
-    difs = lambda e: [c["cen"]["fluxos"].get(e, 0) - c["base"]["fluxos"].get(e, 0) for c in corridas]
-    ruido = lambda e: max(PISO_RUIDO * fb(e), statistics.pstdev(difs(e)))
+    fb = lambda e: media([c["base"]["fluxos"].get(e, 0) for c in centrais])
+    fc = lambda e: media([c["cen"]["fluxos"].get(e, 0) for c in centrais])
+    difs = lambda e: [c["cen"]["fluxos"].get(e, 0) - c["base"]["fluxos"].get(e, 0) for c in centrais]
+    ruido = lambda e: max(PISO_RUIDO * fb(e), statistics.pstdev(difs(e)))        # entre sementes, com piso de 12%
+    banda = lambda e: [round(min(c["cen"]["fluxos"].get(e, 0) for c in corridas)),  # entre níveis e sementes
+                       round(max(c["cen"]["fluxos"].get(e, 0) for c in corridas))]
 
-    # Ajuste da base ao medido (GEH depois do reencaminhamento), nas arestas com >= 100 veíc/h medidos.
+    # Ajuste da base às arestas de calibração, depois do reencaminhamento.
     alvo = [e for e, v in medidos.items() if v["veic_h"] >= 100]
-    gehs = [geh(medidos[e]["veic_h"], fb(e)) for e in alvo]
-    pct_geh = 100 * sum(g < 5 for g in gehs) / max(len(gehs), 1)
+    pct_geh = 100 * sum(geh(medidos[e]["veic_h"], fb(e)) < 5 for e in alvo) / max(len(alvo), 1)
     erro_rel = statistics.median(abs(fb(e) - medidos[e]["veic_h"]) / medidos[e]["veic_h"] for e in alvo)
+    validacao, frase_validacao = estado_da_validacao()
+    if pct_geh < GEH_MINIMO_CALIBRACAO:
+        validacao = "ilustrativo"
 
     # Para onde vai o tráfego: por rua, a aresta aberta com a maior variação média.
-    todas = {e for c in corridas for e in (*c["base"]["fluxos"], *c["cen"]["fluxos"])} - fechadas
+    vistas = {e for c in centrais for e in (*c["base"]["fluxos"], *c["cen"]["fluxos"])} - fechadas
     por_rua: dict[str, str] = {}
-    for e in todas:
+    for e in vistas:
         if e.startswith(":") or not rede_base.hasEdge(e):
             continue
         rua = rede_base.getEdge(e).getName() or "sem nome"
@@ -220,27 +208,24 @@ def caso_c(cenario: dict | None = None, sementes=SEMENTES) -> dict:
             por_rua[rua] = e
     desvios = sorted(por_rua.items(), key=lambda kv: -abs(fc(kv[1]) - fb(kv[1])))[:6]
 
-    dur_b =media([c["base"]["duracao_media_s"] for c in corridas]) / 60
-    dur_c = media([c["cen"]["duracao_media_s"] for c in corridas]) / 60
-    dur_ruido = max(PISO_RUIDO * dur_b, statistics.pstdev(
-        [(c["cen"]["duracao_media_s"] - c["base"]["duracao_media_s"]) / 60 for c in corridas]))
-    retirado = max(fb(e) for e in fechadas)
-
-    n_corridas = len(corridas)
-    kpis = [kpi("veic_h_no_sentido_fechado", "veíc/h", round(retirado), 0.0, n_corridas, "radar+camara", "simulado"),
-            kpi("tempo_medio_de_viagem", "min", round(dur_b, 2), round(dur_c, 2), n_corridas, "radar+camara",
-                "simulado", ruido=round(dur_ruido, 2)),
-            kpi("pct_arestas_medidas_geh_menor_5", "%", round(pct_geh, 1), None, len(alvo), "radar+camara", "simulado")]
+    dur = lambda lado, cs: media([c[lado]["duracao_media_s"] for c in cs]) / 60
+    dur_ruido = max(PISO_RUIDO * dur("base", centrais), statistics.pstdev(
+        [(c["cen"]["duracao_media_s"] - c["base"]["duracao_media_s"]) / 60 for c in centrais]))
+    n = len(centrais)
+    medida_na_avenida = "radar+camara"
+    kpis = [kpi("veic_h_no_sentido_fechado", "veíc/h", round(max(fb(e) for e in fechadas)), 0.0, n, medida_na_avenida,
+                "calibrado"),
+            kpi("tempo_medio_de_viagem", "min", round(dur("base", centrais), 2), round(dur("cen", centrais), 2), n,
+                medida_na_avenida, "simulado", ruido=round(dur_ruido, 2),
+                banda=[round(min(c["cen"]["duracao_media_s"] for c in corridas) / 60, 2),
+                       round(max(c["cen"]["duracao_media_s"] for c in corridas) / 60, 2)]),
+            kpi("pct_arestas_medidas_geh_menor_5", "%", round(pct_geh, 1), None, len(alvo), medida_na_avenida, "calibrado")]
     for rua, e in desvios:
-        kpis.append(kpi(f"fluxo: {rua}", "veíc/h", round(fb(e)), round(fc(e)), n_corridas, "radar+camara", "simulado",
-                        banda=[round(min(c["cen"]["fluxos"].get(e, 0) for c in corridas)),
-                               round(max(c["cen"]["fluxos"].get(e, 0) for c in corridas))],
-                        ruido=round(ruido(e))))
+        kpis.append(kpi(f"fluxo: {rua}", "veíc/h", round(fb(e)), round(fc(e)), n, medida_na_avenida,
+                        "calibrado" if e in medidos else "simulado", banda=banda(e), ruido=round(ruido(e))))
 
-    arestas = [{"segmento": v["segmento"], "aresta_sumo": e, "cobertura": "medido",
-                "fluxo_base": round(fb(e)), "fluxo_cenario": round(fc(e)),
-                "banda": [round(min(c["cen"]["fluxos"].get(e, 0) for c in corridas)),
-                          round(max(c["cen"]["fluxos"].get(e, 0) for c in corridas))]}
+    arestas = [{"segmento": v["segmento"], "aresta_sumo": e, "cobertura": "calibrado",
+                "fluxo_base": round(fb(e)), "fluxo_cenario": round(fc(e)), "banda": banda(e)}
                for e, v in sorted(medidos.items())]
 
     alt = next(a for a in cenario["alteracoes"] if a["tipo"] == "sentido_unico")
@@ -251,40 +236,41 @@ def caso_c(cenario: dict | None = None, sementes=SEMENTES) -> dict:
         where r.nome = '{RUA_C}' and sentido = {fechado} and hour(ts) = {HORA} and dayofweek(ts) between 1 and 5""").fetchone()
 
     avisos = [
-        "ILUSTRATIVO: procura aleatória, só escalada ao total medido. Ainda não há calibração (routeSampler) "
-        "nem validação rotativa; os números mostram que a cadeia funciona, não para onde vai o tráfego",
-        f"Ajuste da base: GEH < 5 em {pct_geh:.0f}% das {len(alvo)} arestas medidas com ≥ 100 veíc/h; "
-        f"erro relativo mediano {100 * erro_rel:.0f}% (critério: ≥ 70% e ≤ 30%)",
-        f"Procura: {veic_h:.0f} veíc/h inseridos na caixa; {len(sementes)} sementes, cada uma regenera a procura",
+        ("VALIDADO: " if validacao == "passou" else "ILUSTRATIVO: ") + frase_validacao,
+        f"Calibração (routeSampler): GEH < 5 em {pct_geh:.0f}% das {len(alvo)} arestas medidas com ≥ 100 veíc/h, "
+        f"depois do reencaminhamento; erro relativo mediano {100 * erro_rel:.0f}%"
+        + ("" if pct_geh >= GEH_MINIMO_CALIBRACAO else f". Abaixo de {GEH_MINIMO_CALIBRACAO}%: ilustrativo"),
+        f"Procura: {media(viagens_h):.0f} viagens/h na caixa; {len(sementes)} sementes (cada uma regenera a procura) "
+        f"x níveis {', '.join(f'×{x}' for x in niveis)}; valor central = nível ×1, banda = todos os níveis e sementes",
         f"Sentido fechado: {len(fechadas)} arestas reservadas a bicicletas e peões; "
-        f"{media([c['reancoradas'] for c in corridas]):.0f} extremos de viagem reancorados por corrida",
+        f"{media(reanc):.0f} extremos de viagem reancorados por semente",
+        "Ruído = variação entre sementes da diferença emparelhada, com piso de 12% (variação entre dias úteis)",
         "Semáforos: plano por defeito do netconvert (pressuposto); tempos de viagem simulados, não validados",
-        "Sem tráfego de fundo nas arestas sem medição; um sentido único tende a aumentar velocidades: só com acalmia",
+        "Sem tráfego de fundo nas arestas sem medição: o custo do desvio pode estar subestimado",
+        "Um sentido único tende a aumentar velocidades: só é proposto com a acalmia do caso V",
     ]
     if sem_aresta:
         avisos.append(f"{len(sem_aresta)} segmentos do cenário sem aresta SUMO no sentido fechado")
     if invalidas:
-        pcts = "; ".join(f"semente {c['semente']}: base {100 * c['base']['pct_teleportes']:.1f}%, "
-                         f"cenário {100 * c['cen']['pct_teleportes']:.1f}%" for c in todas_as_corridas)
-        avisos.append(f"Teleportes ({pcts}). Sementes {invalidas} acima de 2%: "
-                      + ("menos de 2 corridas válidas, resultado inválido" if caso_invalido
-                         else f"fora das médias, que usam {n_corridas} corridas"))
+        lista = "; ".join(f"semente {c['semente']} ×{c['nivel']}: {100 * pior(c):.1f}%" for c in invalidas)
+        avisos.append(f"Corridas com mais de 2% de teleportes, fora das contas: {lista}"
+                      + (". Menos de 2 corridas válidas no nível ×1: resultado inválido" if caso_invalido else ""))
     return {
         "caso": "C", "metodo": "sumo", "estado": "invalido_teleportes" if caso_invalido else "ok", "erro": None,
-        "versao_modelo": VERSAO_MODELO, "validacao": "ilustrativo", "cenario": cenario, "kpis": kpis, "arestas": arestas,
+        "versao_modelo": VERSAO_MODELO, "validacao": validacao, "cenario": cenario, "kpis": kpis, "arestas": arestas,
         "afetados": {"autocarros_veic_h": round(bus or 0, 1), "pesados_veic_h": round(pesados or 0, 1),
                      "saidas_da_caixa": []},
-        "piloto": None, "avisos": avisos + [f"Tempo de cálculo: {time.time() - t0:.0f} s"],
+        "piloto": None, "avisos": avisos + [f"Tempo de cálculo: {time.time() - t0:.0f} s, {len(todas_as_corridas)} pares de corridas"],
     }
 
 
 def main() -> None:
-    r = caso_c()
+    r = caso_c(niveis=(1.0,) if "--rapido" in sys.argv else NIVEIS)
     (RAIZ / "results" / "caso_C.json").write_text(json.dumps(r, indent=2, ensure_ascii=False), encoding="utf-8")
     print(r["estado"], r["validacao"])
     for k in r["kpis"]:
         print(f"  {k['nome']}: {k['base']} -> {k['cenario']} {k['unidade']}  banda={k['banda']} ruído={k['ruido']} "
-              f"acima={k['acima_do_ruido']}")
+              f"acima={k['acima_do_ruido']} [{k['proveniencia']}]")
     for a in r["avisos"]:
         print(" -", a)
     print(" afetados:", r["afetados"])
