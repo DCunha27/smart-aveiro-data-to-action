@@ -1,0 +1,645 @@
+% AKATON FC — Relatório técnico
+% Compila com pdfLaTeX (o compilador por omissão do Overleaf). Ficheiro único, sem imagens externas.
+\documentclass[11pt,a4paper]{article}
+
+% Funciona com pdfLaTeX (Overleaf por omissão) e com XeLaTeX/LuaLaTeX.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}   % Latin Modern em OpenType: aceita os caracteres Unicode diretamente
+\fi
+\usepackage[portuguese]{babel}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{float}       % [H]: tabelas e figura ficam onde estão no texto
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={AKATON FC — Relatório técnico},
+  pdfsubject={Smart Aveiro: From Data to Action},
+}
+
+% Código em linha: aceita _, $ e chavetas sem escapes.
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+% Colunas de texto alinhadas à esquerda dentro de tabularx.
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}r}
+
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.25em,topsep=0.3em}
+\renewcommand{\arraystretch}{1.25}
+\definecolor{acento}{HTML}{2A78D6}
+\definecolor{quieto}{HTML}{52514E}
+
+\title{\textbf{AKATON FC — Relatório técnico}\\[0.4em]
+  \large Do diagnóstico ao piloto: simulador de sinalização do corredor instrumentado de Aveiro}
+\author{Aveiro Tech City Hackathon, Desafio \#1 «Smart Aveiro: From Data to Action»}
+\date{20 de novembro de 2026}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------------------
+\section{Resumo}
+
+O projeto leva os dados dos sensores do ATCLL (Aveiro) até uma decisão de sinalização: ordena os locais
+medidos, calcula o efeito de um remédio e gera uma ficha de uma página que termina num piloto reversível.
+Está construído de ponta a ponta e testado (75 testes automáticos), sobre uma semana de dados, de 3 a
+10 de novembro de 2026.
+
+Três dos quatro casos são cálculo direto sobre os dados e estão prontos para demonstração. O quarto, que
+usa simulação de tráfego, corre mas não passou a validação e sai com a etiqueta \code{ilustrativo}.
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{P{3.6cm}LP{3.3cm}}
+\toprule
+Caso & Resultado principal & Estado \\
+\midrule
+P — espera pedonal no cruzamento Av.\ de Araújo e Silva $\times$ Av.\ Artur Ravara &
+  Pelo menos 137 peões por dia esperam mais de 30\,s; com metade do tempo de resposta ao botão passam a 44 &
+  Pronto; tempos do semáforo estimados \\
+V — velocidade na Av.\ 25 de Abril (limite 30) &
+  De madrugada, 59,5\% das passagens acima de 30\,km/h e 28,5\% acima de 39\,km/h: 289 por noite &
+  Pronto; o efeito da acalmia não é estimado \\
+E — estacionamento &
+  Pico de ocupação entre 38\% e 83\%; 64 dos 264 lugares acima da necessidade &
+  Pronto; recomenda não mexer \\
+C — sentido único na Av.\ 25 de Abril &
+  397 veículos por hora desviados para ruas paralelas &
+  Ilustrativo: a validação não passou \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+O código está num repositório git local com 12 commits, sem remoto.
+
+% ---------------------------------------------------------------------------
+\section{Contexto e objetivo}
+
+O projeto responde ao Desafio \#1 do Aveiro Tech City Hackathon, «Smart Aveiro: From Data to Action». A
+plataforma ATCLL já tem \emph{dashboards} que mostram onde há problemas; o que falta é o remédio, o custo e
+a prova de que resultou.
+
+A resposta tem três passos:
+
+\begin{enumerate}
+  \item \textbf{Diagnóstico.} Ordenar todos os locais medidos (24 passadeiras, troços de limite 30,
+        10 parques), só com dados.
+  \item \textbf{Remédio.} Avaliar cada alteração pelo método mais simples que responde à pergunta: cálculo
+        sobre os dados quando chega, simulação só quando é preciso saber para onde vai o tráfego.
+  \item \textbf{Ação.} Uma ficha de uma página que acaba num piloto reversível, e um monitor que diz, nos
+        mesmos sensores, se o número mexeu.
+\end{enumerate}
+
+É um modelo de um corredor (115 segmentos com medição densa, 14,1\,km, em 1\,436), não um gémeo digital da
+cidade. O documento de desenho é o \code{ARQUITETURA.md} do repositório; a secção 9 desse documento regista
+onde a construção se afastou do plano.
+
+% ---------------------------------------------------------------------------
+\section{Dados}
+
+O \emph{dataset} é uma semana de eventos de sensores do ATCLL, de 3 de novembro de 2026 às 11:21 a 10 de
+novembro às 11:22 (UTC), em cinco CSV com cerca de 4\,GiB. O \code{documentJson} de cada linha é Extended
+JSON: números em \code{$numberDouble} ou \code{$numberInt}, datas em milissegundos.
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{P{4.3cm}P{2.2cm}LP{2.9cm}}
+\toprule
+Ficheiro & Linhas & O que é cada linha & Uso \\
+\midrule
+\code{roadsegments_stats.csv} (3,1\,GiB) & 1\,682\,214 & Uma travessia de veículo num segmento & Casos V e C, diagnóstico \\
+\code{smartcrosswalk.csv} & 131\,175 & Uma travessia pedonal, com espera e tempo de travessia & Caso P \\
+\code{smartparking.csv} & 262\,753 & Uma mudança de estado de um lugar & Caso E \\
+\code{touriststats_visits.csv} e \code{_transitions.csv} & 510\,304 e 26\,249 & Permanências e transições entre zonas & Não usado: são passagens de segundos \\
+\code{reference-entities/} & 1\,436 segmentos, 24 passadeiras & Geometria e atributos da rede & Referência \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{O que os dados mostraram}
+
+\begin{itemize}
+  \item \textbf{Cobertura concentrada.} Só 542 dos 1\,436 segmentos têm alguma observação e 115 têm pelo
+        menos 1\,000. As câmaras dão 883\,742 linhas, o radar 790\,981 e o V2X 7\,491; o V2X é amostra de
+        frota e fica fora das contagens.
+  \item \textbf{Unidades das câmaras.} A documentação diz km/h, mas nos 39 troços vistos por câmara e por
+        radar a razão das velocidades medianas é 0,99; 32 ficam perto de 1 e nenhum perto de 3,6. As
+        câmaras estão em m/s e não se convertem.
+  \item \textbf{Contagens discordantes.} No mesmo troço, a câmara conta em mediana 0,69 do que o radar
+        conta (de 0,09 a 2,1 entre o percentil 10 e o 90). Usa-se uma só fonte por segmento e um fator por
+        dispositivo.
+  \item \textbf{\code{duration} não é fiável.} Há 35\,258 linhas com duração nula ou negativa, e a
+        velocidade implícita dá valores absurdos. Não entra em nenhum indicador.
+  \item \textbf{\code{observedBy} é por segmento.} É uma lista de 0, 1 ou 2 dispositivos associada ao
+        segmento, e não identifica quem viu cada travessia. Cada lista conta como um dispositivo.
+  \item \textbf{Duplicados.} Há 6 linhas totalmente repetidas, removidas e contadas.
+  \item \textbf{Esperas bimodais.} No cruzamento do caso P, 36\% e 29\% dos peões esperam mais de 5\,s; os
+        outros passam logo. Uma fórmula de chegada uniforme não serve.
+  \item \textbf{Ruído do estacionamento.} 76\% das ocupações duram menos de 2 minutos, por oclusões e
+        oscilação do sensor.
+  \item \textbf{Ruído natural.} A contagem das 17h varia 12\% entre dias úteis (coeficiente de variação
+        mediano). Diferenças abaixo disto não são sinal.
+\end{itemize}
+
+Não existem no \emph{dataset}: origem-destino, viragens, planos de semáforo, sinistralidade, estacionamento
+na via e tipo de lugar.
+
+% ---------------------------------------------------------------------------
+\section{Arquitetura}
+
+O sistema tem dois caminhos que se juntam no mesmo JSON de resultados: cálculo direto sobre o Parquet para
+os casos P, V e E, e simulação SUMO para o caso C. A API serve esse JSON à interface e às fichas, ao vivo ou
+a partir de ficheiros pré-calculados (Figura~\ref{fig:arquitetura}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    caixa/.style={draw=quieto!60, rounded corners=3pt, minimum width=3.15cm, minimum height=1.05cm,
+                  align=center, inner sep=3pt},
+    destaque/.style={caixa, draw=acento, line width=1pt, fill=acento!10, minimum height=3.35cm},
+    seta/.style={-{Stealth[length=5pt]}, draw=quieto!70},
+    nota/.style={font=\footnotesize, text=quieto},
+  ]
+  % linha de cima: cálculo direto
+  \node[caixa] (dados) at (0,0)      {\textbf{Dataset ATCLL}\\\footnotesize 5 CSV, 4\,GiB};
+  \node[caixa] (m1)    at (3.95,0)   {\textbf{M1 Ingestão}\\\footnotesize DuckDB para Parquet};
+  \node[caixa] (m2)    at (7.9,0)    {\textbf{M2 Casos P, V, E}\\\footnotesize ranking e cálculo};
+  % linha de baixo: simulação
+  \node[caixa] (osm)   at (0,-2.3)   {\textbf{OpenStreetMap}\\\footnotesize caixa do corredor};
+  \node[caixa] (m3)    at (3.95,-2.3){\textbf{M3 Rede e procura}\\\footnotesize routeSampler};
+  \node[caixa] (m5)    at (7.9,-2.3) {\textbf{M5 Caso C (SUMO)}\\\footnotesize validação rotativa};
+  % resultados e saída
+  \node[destaque] (json) at (11.85,-1.15) {\textbf{Resultados JSON}\\\footnotesize n, banda, ruído,\\\footnotesize fonte e etiqueta};
+  \node[caixa] (api)   at (11.85,-4.6) {\textbf{M6 API}\\\footnotesize FastAPI};
+  \node[caixa] (ui)    at (7.9,-4.6)   {\textbf{Interface e fichas}\\\footnotesize React, Jinja};
+  % ligações
+  \draw[seta] (dados) -- (m1);
+  \draw[seta] (m1) -- (m2);
+  \draw[seta] (m2) -- (m2 -| json.west);
+  \draw[seta] (osm) -- (m3);
+  \draw[seta] (m3) -- (m5);
+  \draw[seta] (m5) -- (m5 -| json.west);
+  \draw[seta] (m1) -- node[nota, right] {contagens das 17--18h} (m3);
+  \draw[seta] (json) -- node[nota, left] {ao vivo ou \emph{replay}} (api);
+  \draw[seta] (api) -- (ui);
+\end{tikzpicture}
+\caption{Dois caminhos chegam ao mesmo JSON de resultados. Em cima, cálculo direto sobre os dados; em
+baixo, simulação SUMO para o caso C. As contagens medidas pelo M1 alimentam também a calibração da procura
+do caso C; os casos P, V e E não dependem do SUMO.}
+\label{fig:arquitetura}
+\end{figure}
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{P{3.4cm}P{2.1cm}LR}
+\toprule
+Módulo & Pasta & O que faz & Linhas \\
+\midrule
+M1 Ingestão & \code{ingest/} & CSV para Parquet em \emph{streaming}, contrato e testes de dados & 357 \\
+M2 Diagnóstico e casos & \code{diagnose/} & \emph{Ranking}, casos P, V e E, monitor de piloto & 618 \\
+M3 Modelo do corredor & \code{model/} & Rede SUMO, correspondência segmento-aresta, procura calibrada & 283 \\
+M4 Catálogo & \code{scenarios/} & Tipo de alteração para caso, medida e código do RST & 18\,+\,YAML \\
+M5 Execução & \code{run/} & Corridas do caso C e validação rotativa & 382 \\
+M6 API e fichas & \code{api/} & FastAPI, fichas em HTML, modo \emph{replay} & 355 \\
+M6 Interface & \code{web/} & React com MapLibre e Recharts & 725 \\
+Testes & \code{tests/} & 75 testes & 337 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{\emph{Stack}.} Python 3.12 com DuckDB 2.0, FastAPI e Jinja; SUMO 1.28 com \code{routeSampler};
+React 19, Vite 8, MapLibre 6 e Recharts 3. Sem serviços pagos. O mapa não usa mosaicos externos, por isso a
+demonstração funciona sem internet.
+
+\textbf{Contratos.} Quatro esquemas JSON em \code{contracts/} (cenário, resultados, diagnóstico e medições
+de campo), com exemplos gerados dos dados reais. Cada indicador sai com n, banda, ruído, fonte e uma de
+quatro etiquetas de proveniência: \code{medido}, \code{calibrado}, \code{simulado} ou \code{pressuposto}.
+
+% ---------------------------------------------------------------------------
+\section{Ingestão e diagnóstico}
+
+\subsection{M1 — Ingestão}
+
+A ingestão lê os CSV em \emph{streaming} com DuckDB e escreve Parquet em cerca de 25 segundos; o ficheiro
+de 3,1\,GiB nunca é carregado em memória. Aceita um intervalo de datas (\code{--desde}, \code{--ate}) e fixa
+o fuso em UTC, para que as horas deem o mesmo em qualquer máquina.
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{P{2.9cm}P{3.1cm}RL}
+\toprule
+Tabela & Grão & Linhas & Regras \\
+\midrule
+\code{crossings} & Uma travessia de veículo & 1\,682\,208 & Duplicados removidos e contados; velocidade nula ou negativa passa a nulo; \code{duration} inválida fica marcada \\
+\code{edge_flows} & Segmento $\times$ sentido $\times$ 15\,min & 211\,995 & Uma fonte por segmento, V2X fora; grelha completa para distinguir fluxo zero de sensor em baixo \\
+\code{crosswalk_waits} & Uma travessia pedonal & 131\,175 & Nulos contados por passadeira; travessias abaixo de 2\,s marcadas \\
+\code{parking_stays} & Uma estadia & 134\,829 & Nove afinações: fundir intervalos livres de 30, 60 ou 120\,s, depois descartar estadias abaixo de 2, 5 ou 10\,min \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Fonte única.} Cada segmento usa o radar se tiver pelo menos 500 travessias de radar, senão a câmara.
+É a regra que reproduz as 215\,057 travessias da Av.\ 25 de Abril medidas no perfil inicial.
+
+\textbf{Fator de deteção.} Para cada dispositivo de câmara, a razão de contagens contra o radar nos troços
+partilhados. Oito dispositivos ficam calibrados, um sai por estar fora do intervalo 0,3 a 3, e cinco sem
+troço partilhado recebem o fator mediano como \code{pressuposto}.
+
+\textbf{Testes de dados} (\code{python -m ingest.checks}):
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{P{4.2cm}L}
+\toprule
+Teste & Resultado \\
+\midrule
+Unidades emparelhadas & Passa: razão 0,988 em 39 troços \\
+Reconciliação de linhas & Passa: 1\,682\,214 = 1\,682\,208 + 6 duplicados \\
+Fonte única, V2X fora & Passa \\
+Disponibilidade & Aviso: a câmara do dispositivo 0030 tem dados em 20\% das janelas \\
+Conservação & Aviso: 109 de 130 pares de troços consecutivos diferem mais de 30\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+O aviso de conservação usa um emparelhamento simples (mesmo nome de rua e um extremo em comum), por isso
+parte das diferenças pode ser cruzamentos legítimos.
+
+\subsection{M2 — Diagnóstico}
+
+O diagnóstico ordena todos os locais medidos por três indicadores, cada linha com n, banda, percentagem sem
+medição e etiqueta.
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{P{3.6cm}P{4.2cm}L}
+\toprule
+\emph{Ranking} & Indicador & Primeiro lugar \\
+\midrule
+Passadeiras (24, mais o cruzamento agregado) & Peões por dia com espera acima de 30\,s & Cruzamento Av.\ de Araújo e Silva $\times$ Av.\ Artur Ravara: 137, até 234 se os não medidos esperam igual \\
+Troços e ruas de limite 30 & Passagens por dia acima de 30\,km/h & Av.\ 25 de Abril: 11\,084 \\
+Parques (10) & Pico de ocupação & Parque do dispositivo 0015: 83\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Quatro passadeiras (0019 a 0022) têm só 2 dias de dados e ficam fora do \emph{ranking}, com aviso.
+
+% ---------------------------------------------------------------------------
+\section{Casos de cálculo direto e monitor de piloto}
+
+Os casos P, V e E são consultas sobre o Parquet, sem simulação, e respondem em menos de um segundo.
+
+\subsection{Caso P — espera pedonal}
+
+O cruzamento Av.\ de Araújo e Silva $\times$ Av.\ Artur Ravara (passadeiras 0011 e 0012) tem 13\,857
+travessias na semana, 8\,109 com espera medida. A equipa confirmou no local que há semáforos em todos os
+vértices e botão de peões, por isso o remédio é encurtar o tempo máximo de resposta ao botão.
+
+\textbf{Modelo de mistura.} Dois parâmetros por passadeira: a fração que espera mais de 5\,s (36,2\% na
+0011, 28,7\% na 0012) e a distribuição de espera dos que esperam (média 33,7\,s e 24,7\,s; percentil 95 de
+90\,s e 69\,s). O remédio escala por um fator a espera de quem espera; os outros passam como hoje.
+
+\begin{table}[H]
+\small
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Tempo de resposta & Peões/dia com & Esperas & Horas de espera & Atraso por \\
+ao botão & espera $>$ 30\,s & $>$ 45\,s & por semana & automóvel \\
+\midrule
+Hoje     & 137 & 7,0\% & 23,2 & 2,8\,s \\
+$-25\%$  & 100 & 3,8\% & 17,9 & 3,5\,s \\
+$-50\%$  &  44 & 0,9\% & 12,6 & 4,6\,s \\
+$-67\%$  &   9 & 0,0\% &  9,0 & 5,9\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As três primeiras colunas são \code{medido}. O atraso por automóvel é \code{pressuposto}: fórmula de Webster
+com os 404 veículos por hora medidos nas aproximações, 1\,800 veículos por hora de saturação, e um vermelho
+pedonal estimado em 67\,s (duas vezes a espera média), porque não há cronometragem.
+
+\textbf{Piloto.} Quatro semanas; indicador: travessias com espera acima de 45\,s (hoje 7,0\%); efeito mínimo
+detetável de cerca de 0,9 pontos. Reversão medida nos sensores: velocidade média de aproximação às 17--18h
+abaixo de 14,5\,km/h (hoje 15,9 $\pm$ 0,7) em duas semanas seguidas.
+
+\subsection{Caso V — velocidade na Av.\ 25 de Abril}
+
+Nos 8 troços de limite 30 da avenida, com uma fonte por troço (radar em 6, câmara em 2), há 215\,055
+travessias sem duplicados.
+
+\begin{table}[H]
+\small
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Período & Passagens & Acima de 30\,km/h & Acima de 39\,km/h \\
+\midrule
+Todo o dia & 215\,055 & 36,1\% & 12,0\% \\
+00--06h    &   7\,080 & 59,5\% & 28,5\% \\
+16--20h    &  66\,540 & 29,0\% &  8,2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+De madrugada são 289 passagens por noite acima de 39\,km/h. O efeito da acalmia na velocidade não é
+estimado: fixa-se um alvo (18,5\%) e mede-se. De noite para noite o indicador vai de 16,0\% a 43,6\%
+(desvio-padrão de 8,4 pontos), por isso o piloto pede quatro semanas de linha de base e uma rua de controlo,
+a Av.\ Dr.\ Lourenço Peixinho. O efeito mínimo detetável fica entre 6,3 e 14,1 pontos, conforme a correlação
+com o controlo.
+
+\subsection{Caso E — estacionamento}
+
+Com as nove afinações de \emph{debouncing}, o pico de ocupação por parque fica entre 38\% e 83\%, e nenhum
+chega a 90\%. Pela regra de manter o pico até 85\% no limite superior, 64 dos 264 lugares excedem a
+necessidade, em 8 dos 10 parques. A recomendação é não mexer e repetir a medição no verão: é uma semana de
+novembro, e o ruído do sensor também parte estadias longas, o que faz da ocupação um mínimo provável.
+
+\subsection{Monitor de piloto}
+
+O monitor compara um indicador em dois períodos, nos mesmos sensores, e diz «mexeu» ou «não mexeu» com um
+teste binomial a 5\%. Três provas sobre a semana partida ao meio, sem intervenção:
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{LP{2.6cm}P{2.6cm}P{1.8cm}P{1.8cm}}
+\toprule
+Prova & Antes & Depois & Limiar & Veredicto \\
+\midrule
+Caso P, placebo & 7,02\% (n = 5\,173) & 7,08\% (n = 2\,936) & 1,16 pontos & Não mexeu \\
+Caso P, efeito injetado de 1,65 pontos & 7,02\% & 5,42\% & 1,16 pontos & Mexeu \\
+Caso V, placebo & 35,8\% (n = 2\,430) & 25,1\% (n = 4\,535) & 2,36 pontos & Mexeu \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+O placebo do caso V dispara sem intervenção. É a prova de que o indicador é ruidoso e a razão de o piloto de
+velocidade exigir linha de base e controlo.
+
+% ---------------------------------------------------------------------------
+\section{Caso C — simulação do sentido único}
+
+O caso C corre de ponta a ponta no SUMO, mas a validação não passou e o resultado sai como
+\code{ilustrativo}. A ficha recomenda manter os dois sentidos com a acalmia do caso V.
+
+\subsection{Como está construído}
+
+\begin{enumerate}
+  \item \textbf{Rede base.} OpenStreetMap da caixa do corredor (longitude $-8{,}661$ a $-8{,}639$, latitude
+        40,626 a 40,646), convertido para \emph{plain-XML}: 1\,320 arestas, 97\,km, 2 semáforos.
+  \item \textbf{Correspondência segmento-aresta.} Cada segmento denso do ATCLL é ligado a uma aresta SUMO
+        por distância e azimute. São 186 pares segmento $\times$ sentido em 110 arestas, 179 com confiança
+        alta. O sentido 0 segue a geometria do segmento: nos dados, os troços de sentido único só têm
+        sentido 0.
+  \item \textbf{Procura calibrada.} 12\,000 rotas candidatas (origens na fronteira e internas); o
+        \code{routeSampler} escolhe as que reproduzem as contagens das 17--18h em 105 arestas; as rotas são
+        reduzidas a viagens (origem, destino, partida). Dá cerca de 8\,400 viagens por hora.
+  \item \textbf{Cenário como \emph{patch}.} As 8 arestas do sentido fechado ficam reservadas a bicicletas e
+        peões no \emph{plain-XML}. As arestas continuam a existir, por isso os identificadores não mudam; um
+        teste confirma-o.
+  \item \textbf{Corridas.} Base e cenário com a mesma procura, reencaminhamento por dispositivo, 15 minutos
+        de aquecimento, 3 níveis de procura ($\times 0{,}8$, $\times 1$, $\times 1{,}25$) $\times$ 3
+        sementes. Demora cerca de 10 minutos.
+\end{enumerate}
+
+\subsection{Validação rotativa}
+
+Cada dobra retira uma rua inteira das contagens (nunca a Av.\ 25 de Abril), recalibra e compara o fluxo
+simulado com o medido nas arestas retiradas.
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{LP{4.4cm}P{4.2cm}}
+\toprule
+Medida & Resultado & Critério \\
+\midrule
+Arestas retidas com GEH $<$ 5 & 30\% de 23 (intervalo 16--51\%) & $\geq$ 70\% \\
+Erro relativo mediano & 73\% & $\leq$ 30\% \\
+Erro do modelo nulo «procura aleatória» & 66\% & O modelo tem de ser melhor \\
+Erro do modelo nulo «vizinho mais próximo» & 84\% & O modelo tem de ser melhor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Por rua retirada, o modelo só se aguenta na Rua dos Bombeiros Voluntários (erro mediano de 25\% em 9
+arestas). Nas outras três o erro vai de 97\% a 157\%. As contagens das outras ruas não chegam para prever o
+fluxo de uma rua que o modelo não viu.
+
+Nas arestas usadas para calibrar, o ajuste é razoável: GEH $<$ 5 em 59\% das 56 arestas com pelo menos 100
+veículos por hora, e erro mediano de 26\%. Com procura aleatória eram 23\% e 65\%.
+
+\subsection{O que o cenário dá}
+
+\begin{table}[H]
+\small
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Indicador (17--18h, simulado) & Base & Sentido único & Banda \\
+\midrule
+Veículos por hora no sentido que fecha & 397 & 0 & \\
+Rua de São Sebastião & 282 & 704 & 592 a 772 \\
+Av.\ de Oita & 584 & 931 & 463 a 1\,299 \\
+Rua Eça de Queiroz & 206 & 536 & 300 a 715 \\
+Av.\ de Santa Joana & 267 & 584 & 351 a 743 \\
+Tempo médio de viagem (min) & 3,6 & 3,5 & 2,8 a 3,8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No sentido que fecharia passam, em média medida, 4 autocarros e 12,8 pesados por hora.
+
+\subsection{Problemas conhecidos}
+
+\begin{itemize}
+  \item \textbf{Teleportes.} 5 dos 9 pares de corridas passaram o limite de 2\% e ficaram fora das contas.
+        O valor central usa 2 corridas e a banda 4. A rede bloqueia com procura alta, provavelmente por ter
+        só 2 semáforos com planos por defeito.
+  \item \textbf{Viagens reancoradas.} Cerca de 5\% das viagens acabam no sentido fechado e são movidas para a
+        aresta aberta mais próxima, em regra a outra faixa.
+  \item \textbf{Por fazer.} Tráfego de fundo, regra de conservação na escolha das contagens, planos de
+        semáforo reais e a janela das 8--9h.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{API, fichas, interface e modo \emph{replay}}
+
+\subsection{API}
+
+A API é FastAPI e serve tudo o que a interface e as fichas precisam.
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{P{5.4cm}L}
+\toprule
+\emph{Endpoint} & O que devolve \\
+\midrule
+\code{GET /network} & GeoJSON dos 1\,436 segmentos, com cobertura (\code{medido} a partir de 1\,000 observações) \\
+\code{GET /diagnosis} & \emph{Ranking} do M2 \\
+\code{POST /scenarios} & \texttt{\{id, estado\}}; valida o cenário contra o esquema e calcula em segundo plano \\
+\code{GET /results/{id}} & Resultados do cenário, um por caso tocado \\
+\code{GET /cases/{caso}} & Resultado do cenário por omissão de cada caso \\
+\code{GET /cases/P/grid} & Caso P para 15 reduções, de 0\% a 70\% \\
+\code{GET /sheet/{id}} & Ficha de uma página em HTML \\
+\code{GET /pilot/{caso}} e \code{/pilot/provas} & Monitor de piloto e as três provas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cada cenário calculado fica em \emph{cache} pelo \emph{hash} do cenário e da versão do cálculo. A validação
+contra o esquema também impede que texto arbitrário chegue ao SQL.
+
+\subsection{Fichas}
+
+A ficha é gerada no servidor com Jinja, num \emph{template} fixo: recomendação numa frase, local e medida,
+evidência em linguagem de munícipe, quadro de indicadores com banda e etiqueta, quem ganha e quem perde, o
+que verificar no local, custo, via de aprovação, piloto e limites. A medida e o código do RST vêm do
+catálogo \code{scenarios/catalogo.yaml}. Os códigos do RST estão vazios e a ficha escreve «a conferir»: não
+foram preenchidos de memória.
+
+\subsection{Interface}
+
+A interface é uma página React com cinco secções, pela ordem do guião da demonstração:
+
+\begin{enumerate}
+  \item \textbf{Diagnóstico.} \emph{Ranking} em três separadores ao lado do mapa da rede; clicar numa linha
+        foca o local.
+  \item \textbf{Remédio.} Um cursor escolhe a redução do tempo de resposta ao botão; quatro mosaicos e um
+        gráfico mudam de imediato.
+  \item \textbf{Prova.} As três provas do monitor de piloto.
+  \item \textbf{Velocidade.} Indicadores do caso V, por período do dia e noite a noite.
+  \item \textbf{Remate.} Estado da validação do caso C em destaque, ruas com maior variação e mapa de
+        desvios, onde a cor só aparece acima do ruído.
+\end{enumerate}
+
+As cores seguem uma paleta validada para daltonismo, em modo claro e escuro.
+
+\subsection{Modo \emph{replay}}
+
+Em modo \emph{replay} a API serve só os JSON de \code{results/}, sem Parquet nem SUMO, e cada pedido
+responde em cerca de 40\,ms. É o plano B da demonstração ao vivo. Arranca com
+\code{python -m uvicorn api.replay:app}, ou sozinho numa máquina sem os dados. Em \emph{replay} não
+funcionam o monitor com períodos à escolha nem cenários novos.
+
+% ---------------------------------------------------------------------------
+\section{Testes e reprodutibilidade}
+
+Os 75 testes passam em cerca de 20 segundos (\code{python -m pytest tests}). Usam os dados reais, e saltam
+sozinhos o que não é possível correr numa máquina sem dados ou sem SUMO.
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{P{3.3cm}RL}
+\toprule
+Ficheiro & Testes & O que confirma \\
+\midrule
+\code{test_numeros.py} & 21 & Os números de referência do \code{CLAUDE.md} e os testes de dados bloqueantes do M1 \\
+\code{test_casos.py} & 15 & Tabela do caso P, modelo de mistura, noites do caso V, lugares do caso E, monitor, esquemas JSON \\
+\code{test_api.py} & 10 & \emph{Endpoints} ao vivo, \emph{cache} de cenários, cenário inválido, fichas \\
+\code{test_replay.py} & 21 & Tudo o que a interface pede, sem tocar no Parquet \\
+\code{test_modelo.py} & 6 & Correspondência segmento-aresta, identificadores estáveis no cenário, estatística da validação \\
+\code{test_catalogo.py} & 2 & O catálogo cobre os tipos do esquema e não apresenta códigos por conferir \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Como reproduzir}
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{P{3.6cm}LP{1.6cm}}
+\toprule
+Passo & Comando & Duração \\
+\midrule
+Ingestão & \code{python -m ingest.build} & 25\,s \\
+Testes de dados & \code{python -m ingest.checks} & segundos \\
+Diagnóstico & \code{python -m diagnose.ranking} & segundos \\
+Casos P, V, E & \code{python -m diagnose.casos} & segundos \\
+Provas do monitor & \code{python -m diagnose.piloto} & segundos \\
+Rede e correspondência & \code{python -m model.build_network} e \code{python -m model.segment_edge} & 1\,min \\
+Validação do caso C & \code{python -m run.validar} & 3\,min \\
+Caso C & \code{python -m run.sumo_c} & 10\,min \\
+Interface & \code{npm install} e \code{npm run build} em \code{web/} & 1\,min \\
+API & \code{python -m uvicorn api.main:app --port 8000} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Os números de referência medidos no perfil inicial reproduzem-se todos. A única diferença é a contagem da
+Av.\ 25 de Abril: 215\,057 linhas no CSV, 215\,055 depois de remover duplicados.
+
+O estacionamento tinha um resultado não determinístico nos \emph{scripts} de perfil, por haver eventos do
+mesmo lugar no mesmo segundo. O desempate passou a ser a hora de chegada do evento, e o intervalo de 38\% a
+83\% manteve-se.
+
+% ---------------------------------------------------------------------------
+\section{Limitações, pressupostos e o que falta}
+
+A limitação principal é a base: uma semana de novembro. Chega para propor pilotos, não para decidir em
+definitivo.
+
+\subsection{Pressupostos que afetam números}
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{LP{4.2cm}P{4.2cm}}
+\toprule
+Pressuposto & Onde entra & Como se resolve \\
+\midrule
+Vermelho pedonal de 67\,s e fase pedonal de 20\,s & Atraso por automóvel no caso P & Valor programado no controlador, que a entidade gestora tem \\
+A espera de quem espera escala com o tempo de resposta ao botão & Tabela do caso P & Medir no piloto \\
+Os peões sem espera medida não esperam & Limite inferior do caso P (137 por dia; até 234 se esperam igual) & A banda já o mostra \\
+Saturação de 1\,800 veículos por hora por via & Atraso por automóvel & Contagem no local \\
+Correlação com a rua de controlo entre 0 e 0,8 & Efeito mínimo detetável do caso V & Quatro semanas de histórico \\
+Fator de deteção mediano para 5 dispositivos sem radar & Fluxos do caso C & Contagem manual de 15 minutos \\
+Planos de semáforo por defeito & Caso C & Planos reais \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Diferenças face ao desenho inicial}
+
+\begin{itemize}
+  \item O efeito mínimo detetável do caso V dá 6,3 a 14,1 pontos; o desenho dizia 6 a 20, e não foi possível
+        reconstituir os 20.
+  \item No monitor, com a semana partida ao meio, o efeito mínimo detetável do caso P é 1,65 pontos. O valor
+        de 1 ponto só vale para uma semana antes e quatro depois.
+  \item A fonte única é por segmento, não por segmento e sentido.
+\end{itemize}
+
+\subsection{O que falta}
+
+\begin{itemize}[label=$\square$]
+  \item Conferir os códigos do RST e o critério de 0,4\,m/s do DL 163/2006 no texto legal, e preencher o
+        catálogo.
+  \item Rever os textos fixos das fichas (quem ganha, quem perde, custo, via de aprovação).
+  \item Ver no mapa o troço 10021 (Rua de João Mendonça), o único par com correspondência de confiança
+        baixa.
+  \item Criar um remoto para o repositório, que só existe numa máquina.
+  \item Saber a duração do hackathon, os critérios do júri e se é permitido preparar antes.
+  \item Ensaiar a demonstração e gravar o vídeo de reserva.
+  \item Caso C: tráfego de fundo, regra de conservação, semáforos reais e janela das 8--9h, se houver tempo.
+\end{itemize}
+
+A interface compilada (\code{web/dist}) não está no git: numa máquina nova é preciso compilá-la antes da
+demonstração.
+
+\end{document}
