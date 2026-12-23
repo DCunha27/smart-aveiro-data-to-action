@@ -1,94 +1,92 @@
-# AKATON FC — simulador de sinalização do corredor instrumentado de Aveiro
+# Do diagnóstico ao piloto — AKATON FC
 
-Aveiro Tech City Hackathon, Desafio #1 "Smart Aveiro: From Data to Action".
+**Dos sensores de uma cidade a uma decisão de sinalização: o que fazer, quanto custa e como provar que resultou.**
 
-## Por onde começar
-1. Ler `ARQUITETURA.md` (o que construir) e `FACTOS_DOS_DADOS.md` (números medidos no dataset).
-2. Pôr os dados em `data/raw/` (ver `data/raw/LEIA-ME.md`).
-3. `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
-4. Confirmar que os dados leem bem: `python scripts_perfil/profile8.py data/raw`
-   (demora 1 a 2 minutos; tem de dar 215 057 travessias na Av. 25 de Abril e razão câmara/radar ≈ 0,99).
+Projeto do [Aveiro Tech City Hackathon 2026](https://techweek.aveirotechcity.pt), Desafio #1 «Smart Aveiro: From Data to Action» (Câmara Municipal de Aveiro e Instituto de Telecomunicações).
 
-## M1 e M2 (construídos)
-No Windows: `python -m venv .venv` e `.venv\Scripts\pip install duckdb pytz pyarrow pytest` chegam para estes dois módulos.
-| Comando | O que faz |
+> *English summary.* A decision-support tool built on one week of real sensor data from Aveiro's smart-city platform (1.7 M vehicle crossings, 131 k pedestrian crossings, 264 parking spots). It ranks every measured location, computes the effect and cost of a signalling change, and outputs a one-page decision sheet ending in a reversible pilot — plus a monitor that tells, from the same sensors, whether the number actually moved. Python, DuckDB, FastAPI, React, MapLibre, SUMO.
+
+![Painel central: trânsito por hora, propostas e indicadores](apresentacao/img/painel.png)
+
+## O problema
+
+A plataforma da cidade já tem dashboards que mostram onde há problemas. A quem decide falta o passo seguinte: **que alteração fazer, quanto custa e como saber, depois, se resultou.**
+
+## O que faz
+
+1. **Diagnóstico.** Ordena todos os locais medidos por gravidade (24 passadeiras, troços de limite 30, 10 parques), só com dados.
+2. **Remédio.** Calcula o efeito de uma alteração e o seu custo, pelo método mais simples que responde: cálculo direto quando chega, simulação de tráfego só quando é preciso saber para onde vão os carros.
+3. **Ação.** Gera uma ficha de decisão de uma página que termina num piloto reversível de 4 semanas, e um monitor que compara o antes e o depois nos mesmos sensores.
+
+## Resultados
+
+| Caso | O que os dados mostram | Estado |
+|---|---|---|
+| **Espera pedonal** num cruzamento com botão de peões | Pelo menos 137 pessoas por dia esperam mais de 30 s; com metade do tempo de resposta ao botão passam a 44, com cerca de 2 s de atraso por automóvel | Pronto |
+| **Velocidade** numa avenida de limite 30 | De madrugada, 59,5% das passagens acima de 30 km/h e 28,5% acima de 39 km/h: 289 por noite | Pronto |
+| **Estacionamento** | Pico de ocupação entre 38% e 83%; 64 dos 264 lugares acima da necessidade | Pronto |
+| **Sentido único** com ciclovia (simulação SUMO) | 397 veículos por hora desviados para ruas paralelas | Ilustrativo: não passou a validação |
+
+O último caso é o mais instrutivo. O modelo reproduz 59% das contagens onde foi calibrado, mas só 30% em ruas que não viu, contra um critério de 70%. O programa etiqueta-o sozinho como `ilustrativo` e a ficha recomenda não avançar. Preferimos dizer isto a prometer o que os dados não dão.
+
+## Capturas
+
+| O remédio: quem deixa de esperar | A prova: o número mexeu? |
 |---|---|
-| `python -m ingest.build [--desde AAAA-MM-DD --ate AAAA-MM-DD]` | M1: CSV → `data/parquet/` e `data/derived/` (cerca de 30 s) |
-| `python -m ingest.checks [--estrito]` | Testes de dados: unidades, reconciliação, disponibilidade, conservação |
-| `python -m diagnose.ranking` | M2: ranking de passadeiras, troços de limite 30 e parques → `results/diagnosis.json` |
-| `python -m diagnose.verificar` | Confronta com os números do `CLAUDE.md` |
-| `python -m diagnose.casos` | Casos P, V e E → `results/caso_*.json` e `contracts/fixtures/` |
-| `python -m diagnose.piloto` | Monitor de piloto: placebo e efeito injetado |
-| `python -m pytest tests` | Números do `CLAUDE.md`, factos dos casos e esquemas JSON (precisa de `jsonschema`) |
+| ![Pictograma de 137 pessoas e cursor de redução](apresentacao/img/remedio.png) | ![Três provas do monitor de piloto](apresentacao/img/prova.png) |
 
-## API e ficha
-`pip install fastapi uvicorn jinja2 httpx` e depois `python -m uvicorn api.main:app --port 8000`. Abrir `http://localhost:8000`.
-| Endpoint | O que devolve |
+| Onde dói: todos os locais medidos | E se a avenida fosse de sentido único? |
 |---|---|
-| `GET /network` | GeoJSON dos 1 436 segmentos com `cobertura` |
-| `GET /diagnosis` | Ranking do M2 |
-| `POST /scenarios` | `{id, estado}`; o resultado fica em `GET /results/{id}` e em `results/cenarios/` (cache e replay) |
-| `GET /sheet/{id}` | Ficha de uma página em HTML; `id` de um cenário, ou `P`, `V`, `E` (`/sheet/P?fator=0.75`) |
-| `GET /pilot/{caso}?antes=a,b&depois=c,d&injetar=mde` | Monitor de piloto para os casos P e V |
+| ![Mapa com marcas por local e ranking](apresentacao/img/onde_doi.png) | ![Mapa de fluxos antes e depois](apresentacao/img/remate.png) |
 
-## Interface React
-Precisa de Node.js. Em `web/`: `npm install` e `npm run build`; a API passa a servir a interface em `http://localhost:8000/app/`.
-Para desenvolver com recarga automática: API a correr em `:8000` e `npm run dev` em `web/`.
-Tem o ranking com mapa (sem mosaicos externos: funciona sem internet), o momento interativo do caso P e o monitor de piloto.
-Abre num **painel central** ao estilo de sala de controlo: quatro indicadores, o mapa do trânsito pintado por estado (fluido, moderado, congestionado) na hora escolhida, as propostas com o seu efeito, um leitor que percorre as 24 horas, as horas críticas e a curva de peões à espera hoje e com a proposta. Os dados vêm de `python -m diagnose.trafego` (`results/trafego_horas.json`): o estado de cada troço compara a velocidade da hora com a melhor hora do próprio troço.
+## Experimentar sem os dados
 
-Seguem-se cinco cenas, pela ordem do guião, com navegação por botões ou pelas setas do teclado:
-1. **Onde dói:** mapa com uma marca por local (as piores pulsam) e o ranking ao lado.
-2. **O remédio:** um cursor e quatro botões; 137 figuras mostram quem deixa de esperar.
-3. **A prova:** cada prova do monitor só mostra o veredicto depois de se carregar em "Correr".
-4. **Velocidade:** escolhe-se a hora do dia e dez carros mostram quantos passam acima do limite.
-5. **E se…?:** um interruptor entre hoje e o sentido único; a largura das ruas no mapa é o tráfego.
+O repositório traz os resultados pré-calculados, por isso a interface corre em **modo replay**, sem o dataset nem o simulador. Precisa de Python 3.12 e Node.js.
 
-As fichas abrem num painel lateral. Há tema escuro (por omissão) e claro.
+```bash
+python -m venv .venv
+.venv/Scripts/pip install -r requirements-demo.txt      # Linux e macOS: .venv/bin/pip
+cd web && npm install && npm run build && cd ..
+.venv/Scripts/python -m uvicorn api.replay:app --port 8001
+```
 
-**Modo replay (plano B da demo):** `python -m uvicorn api.replay:app --port 8001` serve só os JSON de `results/`, sem Parquet nem SUMO; o mesmo acontece sozinho numa máquina sem os dados. Os JSON são gerados por `diagnose.ranking`, `diagnose.casos`, `diagnose.piloto` e `run.sumo_c`, e estão versionados. Em replay não funcionam o monitor com períodos à escolha (`/pilot/{caso}`) nem cenários novos; `tests/test_replay.py` cobre o resto.
+Abrir `http://localhost:8001/app/`. Navega-se pelos passos no topo ou pelas setas do teclado.
 
-## Caso C (SUMO)
-`pip install eclipse-sumo sumolib traci pyproj numpy scipy`. O caso só sai como `passou` se a validação rotativa for aprovada; senão sai como `ilustrativo`.
-| Comando | O que faz |
-|---|---|
-| `python -m model.build_network [--osm]` | OSM da caixa → plain-XML em `model/net/` (versionado) → `base.net.xml` |
-| `python -m model.segment_edge` | Segmentos do ATCLL → arestas SUMO, por distância e azimute → `contracts/segment_edge.csv` |
-| `python -m model.build_demand [semente]` | Rotas candidatas → `routeSampler` contra as contagens das 17–18h → viagens calibradas |
-| `python -m run.validar` | Validação rotativa: retira uma rua de cada vez, recalibra e compara com dois modelos nulos → `results/validacao_C.json` (cerca de 3 min) |
-| `python -m run.sumo_c [--rapido]` | Base e sentido único na Av. 25 de Abril, 3 níveis de procura × 3 sementes → `results/caso_C.json` (cerca de 10 min; `--rapido` só o nível ×1) |
+Para reconstruir tudo a partir dos dados do desafio, ver [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md).
 
-O cenário é um patch sobre o plain-XML (as arestas fechadas ficam para bicicletas e peões), por isso os identificadores de aresta não mudam; `tests/test_modelo.py` confirma-o.
-Estado: a validação rotativa não passa (ver `results/validacao_C.json`), por isso o caso C está `ilustrativo`.
-Falta: tráfego de fundo, regra de conservação na escolha das contagens, planos de semáforo reais e a janela das 8–9h.
+## Como está construído
 
-## Catálogo de alterações (M4)
-`scenarios/catalogo.yaml` liga cada tipo de alteração ao caso, à medida e ao código do RST; as fichas leem daí a medida e o código. Os códigos estão vazios (`rst: null`) e a ficha escreve "a conferir" até alguém os conferir no texto legal e os preencher com a data.
+| Módulo | Pasta | O que faz |
+|---|---|---|
+| Ingestão | `ingest/` | 3,1 GiB de CSV para Parquet em *streaming* com DuckDB, em 25 s; testes de unidades, reconciliação e disponibilidade |
+| Diagnóstico e casos | `diagnose/` | Ranking, três casos de cálculo direto, monitor de piloto, trânsito por hora |
+| Modelo de tráfego | `model/`, `run/` | Rede SUMO a partir do OpenStreetMap, procura calibrada com `routeSampler`, validação rotativa rua a rua contra dois modelos nulos |
+| API e fichas | `api/` | FastAPI; fichas de decisão em HTML; modo replay |
+| Interface | `web/` | React, MapLibre e Recharts; mapa sem mosaicos externos, funciona sem internet |
+| Contratos | `contracts/` | Esquemas JSON de cenários e resultados |
 
-Os esquemas JSON estão descritos em `contracts/ESQUEMAS.md`.
+**Rigor.** Cada indicador sai com n, banda, ruído, fonte e uma de quatro etiquetas: `medido`, `calibrado`, `simulado` ou `pressuposto`. Há 76 testes automáticos; 18 deles exigem que a ingestão reproduza, com código independente, os números medidos no perfil inicial dos dados.
 
-## Pastas
-| Pasta | Módulo |
-|---|---|
-| `contracts/` | Exemplos dos JSON de cenário e de resultados; aqui entram os JSON Schema, fixtures e `segment_edge.csv` |
-| `ingest/` | M1 — CSV → Parquet, contrato de dados, testes |
-| `diagnose/` | M2 — ranking de diagnóstico; casos P, V, E; monitor de piloto |
-| `model/` | M3 — rede SUMO, procura, calibração, validação |
-| `scenarios/` | M4 — catálogo YAML, compilador de cenários |
-| `run/` | M5 — runner, cache, lote |
-| `api/`, `web/` | M6 — FastAPI, ficha (Jinja), React |
-| `results/` | JSON pré-calculados para o modo replay |
-| `scripts_perfil/` | Scripts DuckDB usados para medir os factos (ponto de partida) |
+**O que os dados ensinaram.** A documentação dizia que as câmaras reportavam em km/h; um teste emparelhado com o radar em 39 troços mostrou que estavam em m/s. Converter às cegas teria estragado todos os indicadores de velocidade.
 
-## Scripts de perfil
-Todos recebem a pasta dos dados como argumento: `python scripts_perfil/profileN.py data/raw`.
-| Script | O que mede |
-|---|---|
-| `profile.py`, `profile2.py` | Primeira passagem (cobertura, sensores, passadeiras, estacionamento). O `profile2.py` foi corrigido a meio; os seguintes substituem-nos |
-| `profile3.py` | Pontas horárias, ruas densas, ruído entre dias, estacionamento |
-| `profile4.py` | Localização das passadeiras críticas, distribuição de esperas |
-| `profile5.py` | Velocidade em troços de 30, disponibilidade das passadeiras, sensibilidade do estacionamento |
-| `profile6.py` | Horas de espera acima de um teto |
-| `profile7.py` | Av. 25 de Abril por período, sentidos, autocarros |
-| `profile8.py` | Teste emparelhado de unidades, caso V com fonte única, variação diária |
-| `profile9.py` | Modelo de mistura das esperas, indicador de reversão, testes placebo |
+Mais detalhe no [relatório técnico](relatorio/relatorio_tecnico.pdf), no [documento de arquitetura](ARQUITETURA.md) e na [apresentação](apresentacao/AKATON_FC_apresentacao.pptx).
+
+## Limites
+
+- Uma semana de dados (3 a 10 de novembro de 2026): chega para propor pilotos, não para decidir em definitivo.
+- Os tempos do semáforo são estimados a partir das esperas medidas, não cronometrados.
+- Os códigos do Regulamento de Sinalização do Trânsito nas fichas estão por conferir no texto legal.
+- A análise detalhada aponta para locais fixos; o diagnóstico é que corre sozinho sobre qualquer semana de dados.
+
+## Ferramentas e inteligência artificial
+
+Python (DuckDB, FastAPI, Jinja, pytest), SUMO, OpenStreetMap, React, Vite, MapLibre, Recharts, LaTeX.
+
+A implementação foi escrita com o [Claude Code](https://claude.com/claude-code) como assistente de programação e de documentação. A avaliação é feita por código determinístico e testado: quando a aplicação corre, não há modelo de linguagem envolvido.
+
+## Dados, créditos e direitos
+
+- **Dados:** plataforma ATCLL (Aveiro Tech City Living Lab), cedidos aos participantes do hackathon. O dataset original não está neste repositório; estão só resultados agregados e a geometria da rede necessária à demonstração.
+- **Rede viária da simulação:** © contribuidores do [OpenStreetMap](https://www.openstreetmap.org/copyright), licença ODbL.
+- **Propriedade intelectual:** nos termos do artigo 22.º das Normas de Participação, a propriedade intelectual dos projetos é das entidades que lançaram os desafios, com livre acesso de uso e adaptação sem fins comerciais e obrigação de partilha.
+- **Autoria:** equipa AKATON FC. Repositório mantido por [DCunha27](https://github.com/DCunha27).

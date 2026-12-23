@@ -2,7 +2,9 @@
 
 Uso:
     python apresentacao/montar.py
-Lê apresentacao/template_atc_hackathon_2026.pptx e apresentacao/img/*.png (ver capturar.py);
+Lê apresentacao/template_atc_hackathon_2026.pptx e apresentacao/img/*.png (ver capturar.py).
+O template é da organização do hackathon e não está no repositório: quem quiser remontar tem de o
+obter junto dela e pô-lo nessa pasta;
 escreve apresentacao/AKATON_FC_apresentacao.pptx. O guião vai nas notas de cada diapositivo.
 """
 from pathlib import Path

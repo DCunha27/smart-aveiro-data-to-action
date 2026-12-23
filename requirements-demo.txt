@@ -1,0 +1,8 @@
+# O mínimo para correr a interface em modo replay (sem o dataset nem o SUMO).
+# O ambiente completo está em requirements.txt.
+duckdb
+fastapi
+uvicorn
+jinja2
+jsonschema
+pyyaml

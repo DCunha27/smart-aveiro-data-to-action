@@ -21,3 +21,5 @@ model/osm/
 model/runs/
 results/cenarios_teste/
 apresentacao/img/_recorte_*.png
+# template da organizacao: nao e nosso para redistribuir
+apresentacao/template_atc_hackathon_2026.pptx
