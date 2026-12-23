@@ -84,9 +84,16 @@ Python (DuckDB, FastAPI, Jinja, pytest), SUMO, OpenStreetMap, React, Vite, MapLi
 
 A implementação foi escrita com o [Claude Code](https://claude.com/claude-code) como assistente de programação e de documentação. A avaliação é feita por código determinístico e testado: quando a aplicação corre, não há modelo de linguagem envolvido.
 
+## Equipa
+
+Projeto da equipa AKATON FC no Aveiro Tech City Hackathon 2026.
+
+- [@DCunha27](https://github.com/DCunha27)
+- [@guiponte](https://github.com/guiponte)
+
 ## Dados, créditos e direitos
 
 - **Dados:** plataforma ATCLL (Aveiro Tech City Living Lab), cedidos aos participantes do hackathon. O dataset original não está neste repositório; estão só resultados agregados e a geometria da rede necessária à demonstração.
 - **Rede viária da simulação:** © contribuidores do [OpenStreetMap](https://www.openstreetmap.org/copyright), licença ODbL.
 - **Propriedade intelectual:** nos termos do artigo 22.º das Normas de Participação, a propriedade intelectual dos projetos é das entidades que lançaram os desafios, com livre acesso de uso e adaptação sem fins comerciais e obrigação de partilha.
-- **Autoria:** equipa AKATON FC. Repositório mantido por [DCunha27](https://github.com/DCunha27).
+- **Autoria:** equipa AKATON FC ([DCunha27](https://github.com/DCunha27) e [guiponte](https://github.com/guiponte)). Repositório mantido por [DCunha27](https://github.com/DCunha27).
